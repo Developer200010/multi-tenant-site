@@ -87,3 +87,12 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
 .orbit-spin { animation: orbit-spin 80s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }
+
+/* Digital Heroes footer credit — gentle heartbeat */
+@keyframes dh-heartbeat {
+  0%, 60%, 100% { transform: scale(1); }
+  15%, 45% { transform: scale(1.22); }
+  30% { transform: scale(1.05); }
+}
+.dh-heart { animation: dh-heartbeat 1.6s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .dh-heart { animation: none; } }

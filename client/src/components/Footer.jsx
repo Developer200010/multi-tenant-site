@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
+import DigitalHeroesCredit from './DigitalHeroesCredit';
 
 const columns = [
   { key: 'guests', links: [['search', '/search'], ['storefronts', '/storefronts'], ['myBookings', '/my-bookings'], ['help', '/#how-it-works']] },
@@ -37,6 +38,7 @@ export default function Footer() {
           <LanguageSwitcher />
         </div>
       </div>
+      <DigitalHeroesCredit tone="light" />
     </footer>
   );
 }

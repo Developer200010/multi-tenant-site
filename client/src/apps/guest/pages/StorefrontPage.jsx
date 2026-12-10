@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { PageLoader, useToast } from '../../../components/ui';
 import LanguageSwitcher from '../../../components/LanguageSwitcher';
+import DigitalHeroesCredit from '../../../components/DigitalHeroesCredit';
 import { publicApi } from '../../../services/catalog';
 import { getErrorMessage } from '../../../services/api';
 import { useAuth } from '../../../store/AuthContext';
@@ -254,6 +255,7 @@ function SiteFooter({ sf, onNav }) {
           </div>
         </div>
       </div>
+      <DigitalHeroesCredit tone="dark" />
     </footer>
   );
 }
