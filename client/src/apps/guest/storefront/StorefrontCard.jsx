@@ -17,7 +17,7 @@ export function StorefrontAvatar({ sf, className = 'h-14 w-14 text-lg', ring = '
 export default function StorefrontCard({ sf }) {
   const { t } = useTranslation();
   return (
-    <Link to={`/s/${sf.slug}`} className="group block overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100 transition duration-300 hover:-translate-y-1 hover:shadow-float">
+    <Link to={`/s/${sf.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100 transition duration-300 hover:-translate-y-1 hover:shadow-float">
       <div className="relative aspect-[16/9] overflow-hidden bg-gray-100">
         {sf.cover
           ? <img src={sf.cover} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
@@ -30,7 +30,7 @@ export default function StorefrontCard({ sf }) {
           <Store className="h-3.5 w-3.5" /> {t('sf.card.stays', { count: sf.properties })}
         </span>
       </div>
-      <div className="relative px-5 pb-5">
+      <div className="relative flex min-h-[154px] flex-1 flex-col px-5 pb-5">
         <div className="-mt-8 flex items-end justify-between gap-3">
           <StorefrontAvatar sf={sf} className="h-16 w-16 text-xl" />
           {sf.rating > 0 && (
@@ -42,8 +42,8 @@ export default function StorefrontCard({ sf }) {
           <BadgeCheck className="h-4 w-4 shrink-0 text-brand" aria-label={t('sf.verified')} />
         </h3>
         <p className="mt-0.5 truncate text-xs text-gray-500">@{sf.slug}</p>
-        {sf.tagline && <p className="mt-2 line-clamp-2 text-sm text-gray-600">{sf.tagline}</p>}
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-gray-100 pt-3 text-sm">
+        <p className="mt-2 min-h-5 truncate text-sm text-gray-600">{sf.tagline || '\u00a0'}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 pt-3 text-sm">
           <span className="flex min-w-0 items-center gap-1 text-gray-500"><MapPin className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{[sf.city, sf.region].filter(Boolean).join(', ') || '—'}</span></span>
           {sf.priceFrom > 0 && <span className="shrink-0 text-gray-600">{t('sf.card.from')} <b className="text-ink">{formatMoney(sf.priceFrom)}</b></span>}
         </div>
