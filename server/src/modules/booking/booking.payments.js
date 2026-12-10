@@ -37,7 +37,7 @@ export async function createCheckoutSession(booking, { language } = {}) {
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
     ...checkoutLook({ language: lng }),
-    payment_method_types: ['card'], // cards + Apple Pay / Google Pay / Link; hides unrelated local methods
+    allowed_payment_method_types: ['card'], // cards + Apple Pay / Google Pay / Link; hides unrelated local methods
     custom_text: { submit: { message: c.hold(env.bookingHoldMinutes) } },
     customer_email: booking.guest.email,
     client_reference_id: String(booking._id),

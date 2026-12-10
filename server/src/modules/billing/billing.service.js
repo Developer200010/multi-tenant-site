@@ -94,7 +94,7 @@ export async function startCheckout(tenantId, { plan: planCode, billingCycle }) 
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
     ...checkoutLook({ language: owner?.language }),
-    payment_method_types: ['card'],
+    allowed_payment_method_types: ['card'],
     custom_text: {
       submit: { message: owner?.language === 'it'
         ? `Piano ${plan.name} di Domia. Si rinnova automaticamente; puoi disdire in qualsiasi momento da Piano e fatturazione.`
