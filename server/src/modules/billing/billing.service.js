@@ -6,7 +6,7 @@ import ApiError from '../../utils/ApiError.js';
 import logger from '../../utils/logger.js';
 import env from '../../config/env.js';
 import { CURRENCY } from '../../config/plans.js';
-import { getStripe, stripeEnabled, idOf } from '../../config/stripe.js';
+import { getStripe, stripeEnabled, idOf, checkoutLook } from '../../config/stripe.js';
 import * as plans from './plans.service.js';
 
 // B2B subscriptions with Stripe Billing.
@@ -90,8 +90,16 @@ export async function startCheckout(tenantId, { plan: planCode, billingCycle }) 
   }
 
   const metadata = { kind: 'subscription', tenantId: String(tenant._id), planCode: plan.code, cycle: billingCycle };
+  const owner = await User.findOne({ tenantId: tenant._id, role: 'owner' }).select('language').lean();
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
+    ...checkoutLook({ language: owner?.language }),
+    payment_method_types: ['card'],
+    custom_text: {
+      submit: { message: owner?.language === 'it'
+        ? `Piano ${plan.name} di Domia. Si rinnova automaticamente; puoi disdire in qualsiasi momento da Piano e fatturazione.`
+        : `Domia ${plan.name} plan. Renews automatically; cancel any time from Plan & billing.` },
+    },
     customer,
     client_reference_id: String(tenant._id),
     line_items: [{ price: priceId, quantity: 1 }],

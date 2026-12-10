@@ -2,7 +2,7 @@ import Booking from '../../models/Booking.js';
 import Room from '../../models/Room.js';
 import env from '../../config/env.js';
 import logger from '../../utils/logger.js';
-import { getStripe, stripeEnabled, idOf } from '../../config/stripe.js';
+import { getStripe, stripeEnabled, idOf, checkoutLook } from '../../config/stripe.js';
 import { runInTransaction } from '../../utils/transaction.js';
 import * as inv from './inventory.js';
 
@@ -13,13 +13,32 @@ export const historyEntry = (auth, action, note) => ({
   at: new Date(), actorId: auth?.userId, role: auth?.role || 'system', action, ...(note && { note: String(note).slice(0, 500) }),
 });
 
-export async function createCheckoutSession(booking) {
+// Texts shown on the Stripe page, in the guest's language
+const COPY = {
+  en: {
+    nights: (n) => `${n} night${n === 1 ? '' : 's'}`, guests: (n) => `${n} guest${n === 1 ? '' : 's'}`,
+    hold: (m) => `Your room is held for ${m} minutes while you pay. You will return to Domia to see your confirmation.`,
+  },
+  it: {
+    nights: (n) => `${n} nott${n === 1 ? 'e' : 'i'}`, guests: (n) => `${n} ospit${n === 1 ? 'e' : 'i'}`,
+    hold: (m) => `La camera è bloccata per ${m} minuti durante il pagamento. Tornerai su Domia per vedere la conferma.`,
+  },
+};
+const day = (iso, lng) => new Intl.DateTimeFormat(lng === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  .format(new Date(`${iso}T00:00:00Z`));
+
+export async function createCheckoutSession(booking, { language } = {}) {
   const stripe = getStripe();
+  const lng = language === 'it' ? 'it' : 'en';
+  const c = COPY[lng];
   const expiresAt = Math.floor(Date.now() / 1000) + env.bookingHoldMinutes * 60 + 60;
   const metadata = { kind: 'booking', bookingId: String(booking._id), reference: booking.reference, tenantId: String(booking.tenantId) };
-  const nights = `${booking.nights} night${booking.nights === 1 ? '' : 's'}`;
+  const guests = (booking.guests?.adults || 0) + (booking.guests?.children || 0);
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
+    ...checkoutLook({ language: lng }),
+    payment_method_types: ['card'], // cards + Apple Pay / Google Pay / Link; hides unrelated local methods
+    custom_text: { submit: { message: c.hold(env.bookingHoldMinutes) } },
     customer_email: booking.guest.email,
     client_reference_id: String(booking._id),
     line_items: [{
@@ -28,8 +47,8 @@ export async function createCheckoutSession(booking) {
         currency: booking.pricing.currency || 'eur',
         unit_amount: booking.pricing.total,
         product_data: {
-          name: `${booking.property.name} — ${booking.room.name}`,
-          description: `${booking.checkIn} → ${booking.checkOut} · ${nights} · Ref. ${booking.reference}`,
+          name: booking.property.name,
+          description: [booking.room.name, `${day(booking.checkIn, lng)} → ${day(booking.checkOut, lng)}`, c.nights(booking.nights), c.guests(guests), `Ref. ${booking.reference}`].join(' · '),
           ...(booking.property.cover?.startsWith('http') && { images: [booking.property.cover] }),
         },
       },

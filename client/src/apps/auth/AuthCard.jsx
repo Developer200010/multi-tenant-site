@@ -120,25 +120,31 @@ function BrandPanel({ variant }) {
 
 // Framed card on a soft gradient: logo + form on the left, orbit illustration on the right (lg+).
 // `icon` shows a small app-style tile above the title.
-export default function AuthCard({ variant = 'guest', title, subtitle, icon: Icon, children, footer }) {
+export default function AuthCard({ variant = 'guest', title, subtitle, icon: Icon, children, footer, actions = null, showHome = true, contentWidth = 'max-w-[34rem]' }) {
   const { t } = useTranslation();
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-linear-to-br from-brand-light via-sand to-brand-accent-light">
-      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -right-32 h-[28rem] w-[28rem] rounded-full bg-brand-accent/20 blur-3xl" />
+    // Below lg: edge-to-edge white screen that is its own (scrollbar-less) scroll container.
+    // lg+: framed card on a soft gradient.
+    <div className="scrollbar-none relative flex h-dvh flex-col overflow-y-auto overflow-x-hidden overscroll-contain bg-white
+      lg:h-auto lg:min-h-screen lg:overflow-hidden lg:bg-linear-to-br lg:from-brand-light lg:via-sand lg:to-brand-accent-light">
+      <div className="pointer-events-none absolute -left-32 -top-32 hidden h-96 w-96 rounded-full bg-brand/15 blur-3xl lg:block" />
+      <div className="pointer-events-none absolute -bottom-40 -right-32 hidden h-112 w-md rounded-full bg-brand-accent/20 blur-3xl lg:block" />
 
-      <main className="relative flex flex-1 items-center justify-center px-3 py-6 sm:px-6 sm:py-10">
-        <div className="w-full max-w-[1200px] rounded-[28px] bg-white/60 p-2 shadow-[0_24px_80px_rgb(15_76_92/0.18)] ring-1 ring-white backdrop-blur animate-fade-up">
-          <div className="grid min-h-[640px] gap-2 rounded-[22px] bg-white lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <main className="relative flex flex-1 lg:items-center lg:justify-center lg:px-6 lg:py-10">
+        <div className="w-full animate-fade-up lg:h-[min(820px,calc(100vh-3rem))] lg:max-w-300 lg:rounded-[28px] lg:bg-white/60 lg:p-2 lg:shadow-[0_24px_80px_rgb(15_76_92/0.18)] lg:ring-1 lg:ring-white lg:backdrop-blur">
+          <div className="grid min-h-full gap-2 bg-white lg:h-full lg:min-h-0 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:rounded-[22px]">
             {/* Form side */}
-            <div className="flex flex-col px-5 py-6 sm:px-10 lg:px-12">
+            <div className="flex min-h-0 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] scrollbar-modern sm:px-10 lg:overflow-y-auto lg:px-12 lg:py-6">
               <div className="flex items-center justify-between gap-3">
                 <Logo />
-                <LanguageSwitcher />
+                <div className="flex items-center gap-2">
+                  <LanguageSwitcher />
+                  {actions}
+                </div>
               </div>
 
-              <div className="flex flex-1 items-center justify-center py-10">
-                <div className="@container w-full max-w-[34rem]">
+              <div className="flex flex-1 items-center justify-center py-8 lg:py-10">
+                <div className={`@container w-full ${contentWidth}`}>
                   {Icon && (
                     <div className="relative mx-auto mb-5 flex h-24 w-56 items-center justify-center">
                       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(15_76_92/0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgb(15_76_92/0.08)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_72%)]" />
@@ -154,11 +160,11 @@ export default function AuthCard({ variant = 'guest', title, subtitle, icon: Ico
                 </div>
               </div>
 
-              <div className="text-center">
+              {showHome && <div className="text-center">
                 <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-brand">
                   <House className="h-3.5 w-3.5" /> {t('auth.backHome')}
                 </Link>
-              </div>
+              </div>}
             </div>
 
             <BrandPanel variant={variant} />

@@ -136,7 +136,7 @@ export default function StorefrontDetail() {
             <InfoList items={[
               [t('sf.admin.business'), s.tenant ? <Link to={`/super-admin/owners/${s.tenant.id}`} className="text-brand hover:underline">{s.tenant.name}</Link> : '—'],
               s.tenant && [t('admin.owners.cols.status'), <OwnerStatusBadge status={s.tenant.status} />],
-              s.tenant?.plan && [t('admin.owners.detail.subscription'), t(`plans.items.${s.tenant.plan}.name`)],
+              s.tenant?.plan && [t('admin.owners.detail.subscription'), s.tenant.planName || s.tenant.plan],
               s.owner && [t('sf.admin.contactPerson'), `${s.owner.firstName} ${s.owner.lastName}`],
               s.owner && [t('sf.contact.email'), s.owner.email],
             ]} />

@@ -24,6 +24,8 @@ export default function Owners() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
+  const [plans, setPlans] = useState([]);
+  useEffect(() => { adminApi.plans().then((d) => setPlans(d.items)).catch(() => {}); }, []);
   const [approving, setApproving] = useState(null);
 
   const update = (patch) => {
@@ -76,7 +78,7 @@ export default function Owners() {
         <div className="flex gap-2">
           <SearchInput className="w-full lg:w-72" value={q} onChange={(v) => update({ q: v })} placeholder={t('admin.owners.search')} />
           <Select className="w-40" value={plan} onChange={(e) => update({ plan: e.target.value })} placeholder={t('admin.owners.allPlans')}
-            options={['starter', 'professional', 'premium'].map((p) => ({ value: p, label: t(`plans.items.${p}.name`) }))} />
+            options={plans.map((p) => ({ value: p.code, label: p.name }))} />
         </div>
       </div>
 
@@ -127,7 +129,7 @@ export default function Owners() {
                   <td className="px-5 py-3.5">
                     {o.subscription?.plan ? (
                       <div>
-                        <p className="font-medium">{t(`plans.items.${o.subscription.plan}.name`)}</p>
+                        <p className="font-medium">{o.subscription.planName || o.subscription.plan}</p>
                         <p className="text-xs text-gray-500">{o.subscription.complimentary ? t('admin.owners.complimentary') : t(`plans.${o.subscription.billingCycle}`)}</p>
                       </div>
                     ) : <span className="text-gray-400">—</span>}

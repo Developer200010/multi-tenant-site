@@ -198,7 +198,7 @@ export async function createForGuest(auth, data) {
 
   if (!online) return { booking, checkoutUrl: null };
   try {
-    const session = await pay.createCheckoutSession(booking);
+    const session = await pay.createCheckoutSession(booking, { language: user.language });
     return { booking: await Booking.findById(booking._id), checkoutUrl: session.url };
   } catch (err) {
     // Payment page could not be opened: give the rooms back

@@ -53,7 +53,7 @@ export default function Payments() {
                   <tr key={p._id}>
                     <td className="whitespace-nowrap px-5 py-3 text-gray-600">{formatDate(p.createdAt, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
                     <td className="px-5 py-3">{p.tenant ? <Link to={`/super-admin/owners/${p.tenant.id}`} className="font-medium hover:underline">{p.tenant.name}</Link> : <span className="text-gray-400">{t('admin.payments.deleted')}</span>}</td>
-                    <td className="px-5 py-3">{t(`plans.items.${p.plan}.name`)} · {t(`plans.${p.billingCycle}`)}</td>
+                    <td className="px-5 py-3">{p.planName || p.plan} · {t(`plans.${p.billingCycle}`)}</td>
                     <td className="px-5 py-3 font-mono text-xs uppercase">{p.card?.brand} •••• {p.card?.last4}</td>
                     <td className="px-5 py-3 font-mono text-xs text-gray-500">{p.reference}</td>
                     <td className="px-5 py-3">

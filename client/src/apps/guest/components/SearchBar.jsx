@@ -39,8 +39,8 @@ function Counter({ label, sub, value, min = 0, max = 16, onChange }) {
 // Field shell: label on top, control below (Airbnb segmented style)
 function Field({ label, children, className = '' }) {
   return (
-    <label className={`flex flex-col justify-center rounded-full px-6 py-2.5 transition hover:bg-gray-100 focus-within:bg-white focus-within:shadow-float ${className}`}>
-      <span className="text-[11px] font-bold uppercase tracking-wide text-ink">{label}</span>
+    <label className={`flex min-w-0 flex-col justify-center rounded-2xl px-3 py-2 transition hover:bg-gray-100 focus-within:bg-white focus-within:shadow-float md:rounded-full md:px-6 md:py-2.5 ${className}`}>
+      <span className="truncate text-[10px] font-bold uppercase tracking-wide text-ink md:text-[11px]">{label}</span>
       {children}
     </label>
   );
@@ -94,15 +94,18 @@ export default function SearchBar({ compact = false }) {
 
   const filtered = SUGGESTIONS.filter((s) => s.toLowerCase().includes(where.toLowerCase()));
   const inputCls = 'w-full bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400';
+  // Compact date inputs on mobile; tapping anywhere opens the native picker.
+  const dateCls = `${inputCls} min-w-0 cursor-pointer text-xs md:text-sm [&::-webkit-calendar-picker-indicator]:hidden md:[&::-webkit-calendar-picker-indicator]:block`;
+  const openPicker = (e) => { try { e.currentTarget.showPicker?.(); } catch { /* unsupported */ } };
 
   return (
     <form
       onSubmit={submit}
-      className={`relative flex flex-col gap-1 rounded-3xl border border-gray-200 bg-white p-2 shadow-float
-        md:flex-row md:items-center md:gap-0 md:rounded-full ${compact ? 'md:max-w-4xl' : ''}`}
+      className={`relative flex flex-col rounded-3xl border border-gray-200 bg-white p-2 shadow-float
+        md:flex-row md:items-center md:rounded-full ${compact ? 'md:mx-auto md:max-w-4xl' : ''}`}
     >
-      <div className="relative md:flex-[1.4]" ref={whereRef}>
-        <Field label={t('search.where')}>
+      <div className="relative flex items-center border-b border-gray-100 pb-1 md:flex-[1.4] md:border-0 md:pb-0" ref={whereRef}>
+        <Field label={t('search.where')} className="flex-1">
           <input
             value={where}
             onChange={(e) => { setWhere(e.target.value); setSuggestOpen(true); }}
@@ -125,37 +128,42 @@ export default function SearchBar({ compact = false }) {
             ))}
           </ul>
         )}
+        <button type="submit"
+          className="ml-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-accent text-white transition hover:brightness-95 md:hidden"
+          aria-label={t('search.submit')}>
+          <Search className="h-5 w-5" strokeWidth={2.5} />
+        </button>
       </div>
       <span className="hidden h-8 w-px bg-gray-200 md:block" />
-      <div className="grid grid-cols-2 md:contents">
+      <div className="grid grid-cols-3 divide-x divide-gray-100 pt-1 md:contents md:divide-x-0">
         <Field label={t('search.checkIn')} className="md:flex-1">
-          <input type="date" value={checkIn} min={today()} onChange={(e) => onCheckIn(e.target.value)} className={inputCls} />
+          <input type="date" value={checkIn} min={today()} onChange={(e) => onCheckIn(e.target.value)} onClick={openPicker} className={dateCls} />
         </Field>
         <span className="hidden h-8 w-px bg-gray-200 md:block" />
         <Field label={t('search.checkOut')} className="md:flex-1">
-          <input type="date" value={checkOut} min={checkIn ? addDays(checkIn, 1) : today()} onChange={(e) => setCheckOut(e.target.value)} className={inputCls} />
+          <input type="date" value={checkOut} min={checkIn ? addDays(checkIn, 1) : today()} onChange={(e) => setCheckOut(e.target.value)} onClick={openPicker} className={dateCls} />
         </Field>
-      </div>
-      <span className="hidden h-8 w-px bg-gray-200 md:block" />
-      <div className="relative flex items-center md:flex-[1.2]" ref={guestsRef}>
+        <span className="hidden h-8 w-px bg-gray-200 md:block" />
+        <div className="relative flex min-w-0 items-center md:min-w-44 md:flex-[1.2] lg:min-w-64" ref={guestsRef}>
         <button type="button" onClick={() => setGuestsOpen((o) => !o)}
-          className="flex flex-1 flex-col rounded-full px-6 py-2.5 text-left transition hover:bg-gray-100">
-          <span className="text-[11px] font-bold uppercase tracking-wide">{t('search.guests')}</span>
-          <span className="text-sm text-gray-700">{guestLabel}</span>
+          className="flex min-w-0 flex-1 flex-col rounded-2xl px-3 py-2 text-left transition hover:bg-gray-100 md:rounded-full md:px-6 md:py-2.5">
+          <span className="truncate text-[10px] font-bold uppercase tracking-wide md:text-[11px]">{t('search.guests')}</span>
+          <span className="truncate text-xs text-gray-700 md:text-sm">{guestLabel}</span>
         </button>
         <button type="submit"
-          className="ml-2 flex items-center gap-2 rounded-full bg-brand-accent px-4 py-3.5 font-semibold text-white transition hover:brightness-95 md:px-5"
+          className="ml-2 hidden items-center gap-2 rounded-full bg-brand-accent px-5 py-3.5 font-semibold text-white transition hover:brightness-95 md:flex"
           aria-label={t('search.submit')}>
           <Search className="h-5 w-5" strokeWidth={2.5} />
           <span className="md:hidden lg:inline">{t('search.submit')}</span>
         </button>
         {guestsOpen && (
-          <div className="absolute right-0 top-full z-30 mt-3 w-80 divide-y divide-gray-100 rounded-3xl bg-white px-6 py-2 shadow-float animate-fade-up">
+          <div className="absolute right-0 top-full z-30 mt-3 w-[min(20rem,calc(100vw-2rem))] divide-y divide-gray-100 rounded-3xl bg-white px-6 py-2 shadow-float animate-fade-up">
             <Counter label={t('search.adults')} sub={t('search.adultsSub')} min={1} value={guests.adults} onChange={(v) => setGuests((g) => ({ ...g, adults: v }))} />
             <Counter label={t('search.children')} sub={t('search.childrenSub')} value={guests.children} onChange={(v) => setGuests((g) => ({ ...g, children: v }))} />
             <Counter label={t('search.pets')} sub={t('search.petsSub')} max={4} value={guests.pets} onChange={(v) => setGuests((g) => ({ ...g, pets: v }))} />
           </div>
         )}
+        </div>
       </div>
     </form>
   );

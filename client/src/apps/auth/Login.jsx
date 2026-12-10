@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
 import { Mail, UserPlus, Building2, LogIn } from 'lucide-react';
 import AuthCard, { OrDivider, pillPrimary, pillOutline } from './AuthCard';
@@ -10,6 +10,7 @@ import { getErrorMessage, getFieldErrors } from '../../services/api';
 export default function Login() {
   const { t } = useTranslation();
   const { login } = useAuth();
+  const location = useLocation(); // keeps "come back to the booking" when switching to sign-up
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
@@ -60,7 +61,7 @@ export default function Login() {
       <OrDivider />
 
       <div className="space-y-3">
-        <Link to="/signup?type=guest" className={pillOutline}><UserPlus className="h-4 w-4" /> {t('auth.login.signupLink')}</Link>
+        <Link to="/signup?type=guest" state={location.state} className={pillOutline}><UserPlus className="h-4 w-4" /> {t('auth.login.signupLink')}</Link>
         <Link to="/signup?type=owner" className={pillOutline}><Building2 className="h-4 w-4" /> {t('nav.listProperty')}</Link>
       </div>
     </AuthCard>

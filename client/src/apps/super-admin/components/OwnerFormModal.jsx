@@ -7,7 +7,6 @@ import { adminApi } from '../../../services/catalog';
 import { getErrorMessage, getFieldErrors } from '../../../services/api';
 
 const STATUSES = ['pending_payment', 'pending_review', 'active', 'rejected', 'suspended'];
-const PLANS = ['starter', 'professional', 'premium'];
 
 // Readable random password for admin-created accounts
 function generatePassword() {
@@ -19,7 +18,7 @@ function generatePassword() {
 
 const blank = {
   firstName: '', lastName: '', email: '', phone: { country: 'IT', number: '' }, password: '', propertyName: '',
-  status: 'active', plan: 'starter', billingCycle: 'monthly', language: 'it', notes: '',
+  status: 'active', plan: '', billingCycle: 'monthly', language: 'it', notes: '',
 };
 
 // Create or edit a B2B owner. `owner` = detail object from the API when editing.
@@ -28,6 +27,12 @@ export default function OwnerFormModal({ open, owner, onClose, onSaved }) {
   const toast = useToast();
   const editing = !!owner;
   const [form, setForm] = useState(blank);
+  const [plans, setPlans] = useState([]); // DB catalogue (Super Admin → Subscriptions)
+  useEffect(() => { adminApi.plans().then((d) => setPlans(d.items)).catch(() => setPlans([])); }, []);
+  // New owners start on the first active plan (as before), the admin can change it
+  useEffect(() => {
+    if (open && !owner && plans.length) setForm((f) => (f.plan ? f : { ...f, plan: plans.find((p) => p.active)?.code || '' }));
+  }, [open, owner, plans]);
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
 
@@ -114,7 +119,8 @@ export default function OwnerFormModal({ open, owner, onClose, onSaved }) {
           <Input label={t('auth.propertyName')} value={form.propertyName} onChange={set('propertyName')} error={errors.propertyName} />
           <div className="grid gap-4 sm:grid-cols-3">
             <Select label={t('admin.owners.form.status')} value={form.status} onChange={set('status')} options={STATUSES.map((s) => ({ value: s, label: t(`ownerStatus.${s}`) }))} />
-            <Select label={t('admin.owners.form.plan')} value={form.plan} onChange={set('plan')} placeholder={t('admin.owners.form.noPlan')} options={PLANS.map((p) => ({ value: p, label: t(`plans.items.${p}.name`) }))} />
+            <Select label={t('admin.owners.form.plan')} value={form.plan} onChange={set('plan')} placeholder={t('admin.owners.form.noPlan')} options={plans.map((p) => ({ value: p.code, label: `${p.name}${p.active ? '' : ` (${t('plansAdmin.inactiveBadge')})`}` }))}
+              hint={owner?.subscription?.stripeSubscriptionId ? t('subsAdmin.changeStripe') : undefined} />
             <Select label={t('admin.owners.form.cycle')} value={form.billingCycle} onChange={set('billingCycle')} options={['monthly', 'yearly'].map((c) => ({ value: c, label: t(`plans.${c}`) }))} disabled={!form.plan} />
           </div>
           <p className="rounded-xl bg-sand px-3 py-2 text-xs text-gray-600">{t('admin.owners.form.planNote')}</p>

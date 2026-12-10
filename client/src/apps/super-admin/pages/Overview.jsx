@@ -59,8 +59,11 @@ export default function Overview() {
   if (error) return <p className="rounded-xl bg-red-50 p-4 text-red-700">{error}</p>;
   if (!data) return <PageLoader />;
 
-  const planTotal = Object.values(data.subscriptions.planMix).reduce((a, b) => a + b, 0) || 1;
-  const planColors = { starter: 'bg-sun', professional: 'bg-brand-accent', premium: 'bg-brand' };
+  // Plans come from the database: colour them by position
+  const planMix = Array.isArray(data.subscriptions.planMix) ? data.subscriptions.planMix : [];
+  const planTotal = planMix.reduce((a, p) => a + p.count, 0) || 1;
+  const PALETTE = ['bg-sun', 'bg-brand-accent', 'bg-brand', 'bg-violet-500', 'bg-blue-500', 'bg-green-600'];
+  const colorOf = (i) => PALETTE[i % PALETTE.length];
 
   return (
     <div className="mx-auto max-w-7xl animate-fade-up">
@@ -92,7 +95,7 @@ export default function Overview() {
                       {p.owner?.firstName} {p.owner?.lastName} · {p.owner?.email} · {t('admin.overview.submitted', { date: formatDate(p.submittedAt, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) })}
                     </p>
                   </div>
-                  {p.plan && <Badge tone="brand">{t(`plans.items.${p.plan}.name`)}</Badge>}
+                  {p.plan && <Badge tone="brand">{p.planName || p.plan}</Badge>}
                   <div className="flex gap-2">
                     <Link to={`/super-admin/owners/${p.id}`} className="rounded-xl border border-gray-300 px-3 py-2 text-sm font-semibold hover:bg-gray-50">{t('admin.review')}</Link>
                     <button onClick={() => approve(p.id)} disabled={approving === p.id}
@@ -108,15 +111,15 @@ export default function Overview() {
 
         <Panel title={t('admin.overview.planMix')}>
           <div className="flex h-3 overflow-hidden rounded-full bg-gray-100">
-            {Object.entries(data.subscriptions.planMix).map(([plan, n]) => (
-              <div key={plan} className={planColors[plan]} style={{ width: `${(n / planTotal) * 100}%` }} />
+            {planMix.map((p, i) => (
+              <div key={p.code} className={colorOf(i)} style={{ width: `${(p.count / planTotal) * 100}%` }} />
             ))}
           </div>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {Object.entries(data.subscriptions.planMix).map(([plan, n]) => (
-              <li key={plan} className="flex items-center justify-between">
-                <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${planColors[plan]}`} />{t(`plans.items.${plan}.name`)}</span>
-                <span className="font-semibold">{n}</span>
+            {planMix.map((p, i) => (
+              <li key={p.code} className="flex items-center justify-between">
+                <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${colorOf(i)}`} />{p.name}</span>
+                <span className="font-semibold">{p.count}</span>
               </li>
             ))}
           </ul>

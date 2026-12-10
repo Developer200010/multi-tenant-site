@@ -11,8 +11,9 @@ export default function StayCard({ stay }) {
   const savePct = stay.compareAtFrom > stay.priceFrom && stay.priceFrom ? Math.round((1 - stay.priceFrom / stay.compareAtFrom) * 100) : 0;
 
   return (
-    <Link to={stay.href || `/p/${stay.slug}`} className="group block">
-      <div className="relative aspect-[4/3.6] overflow-hidden rounded-2xl bg-gray-100">
+    <Link to={stay.href || `/p/${stay.slug}`}
+      className="group flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-2 shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-float">
+      <div className="relative aspect-[4/3.6] overflow-hidden rounded-xl bg-gray-100">
         {stay.cover
           ? <img src={stay.cover} alt={stay.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
           : <span className="flex h-full items-center justify-center text-gray-300"><ImageOff className="h-8 w-8" /></span>}
@@ -24,7 +25,7 @@ export default function StayCard({ stay }) {
           <Heart className={`h-6 w-6 drop-shadow ${saved ? 'fill-brand-accent text-brand-accent' : 'fill-black/30 text-white'}`} strokeWidth={2} />
         </button>
       </div>
-      <div className="mt-3 space-y-0.5">
+      <div className="space-y-0.5 px-2 pb-2 pt-3">
         <div className="flex items-start justify-between gap-2">
           <h3 className="truncate font-semibold">{stay.name}</h3>
           {stay.rating > 0

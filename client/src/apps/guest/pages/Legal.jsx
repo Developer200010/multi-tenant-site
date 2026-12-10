@@ -6,6 +6,7 @@ import { LEGAL } from '../data/legal';
 import { publicApi } from '../../../services/catalog';
 import { getVisitorId } from '../../../utils/visitor';
 import { formatDate } from '../../../utils/format';
+import BackButton from '../../../components/BackButton';
 
 const FALLBACK = { terms: { version: '1.0', updatedAt: '2026-12-09' }, privacy: { version: '1.0', updatedAt: '2026-12-09' } };
 const SOURCES = ['signup-owner', 'signup-guest', 'footer', 'admin'];
@@ -55,7 +56,8 @@ export default function Legal({ doc }) {
   return (
     <div className="bg-sand/60">
       <header className="border-b border-gray-200/70 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 sm:py-16">
+          <div className="mb-6 md:hidden"><BackButton fallback="/me" /></div>
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-light text-brand"><Icon className="h-6 w-6" /></span>
           <h1 className="mt-5 font-display text-4xl font-semibold sm:text-5xl">{content.title}</h1>
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-gray-600">

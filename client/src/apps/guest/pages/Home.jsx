@@ -34,7 +34,7 @@ function Hero() {
   return (
     <section>
       <div className="relative">
-        <div className="relative h-[540px] overflow-hidden sm:h-[640px]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className="relative h-155 overflow-hidden sm:h-180" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           {HERO_SLIDES.map((s, i) => (
             <img
               key={s.image}
@@ -50,7 +50,7 @@ function Hero() {
           <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/15 to-black/55" />
 
           {/* Location + slide controls */}
-          <div className="absolute right-4 top-4 z-10 flex items-center gap-3 rounded-full bg-black/25 py-1.5 pl-3 pr-2 text-xs font-medium text-white backdrop-blur sm:right-8 sm:top-6">
+          <div className="absolute right-4 top-24 z-10 flex items-center gap-3 rounded-full bg-black/25 py-1.5 pl-3 pr-2 text-xs font-medium text-white backdrop-blur sm:right-8 sm:top-28">
             <span className="hidden items-center gap-1.5 sm:flex"><MapPin className="h-3.5 w-3.5" />{HERO_SLIDES[slide].place}</span>
             <span className="flex items-center gap-1.5">
               {HERO_SLIDES.map((s, i) => (
@@ -65,7 +65,7 @@ function Hero() {
               ))}
             </span>
           </div>
-          <div className="relative flex h-full flex-col items-center justify-center px-4 pb-28 text-center text-white">
+          <div className="relative flex h-full flex-col items-center justify-center px-4 pt-20 pb-28 text-center text-white">
             <span className="mb-5 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur animate-fade-up">
               {t('hero.badge')}
             </span>
@@ -109,7 +109,6 @@ function HostStorefronts() {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-accent">{t('sf.home.eyebrow')}</p>
           <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">{t('sf.home.title')}</h2>
-          <p className="mt-2 text-gray-600">{t('sf.home.subtitle')}</p>
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => scroll(-1)} aria-label={t('common.prev')} className="hidden rounded-full border border-gray-300 p-2 hover:bg-gray-50 sm:block"><ChevronLeft className="h-4 w-4" /></button>
@@ -119,9 +118,9 @@ function HostStorefronts() {
           </Link>
         </div>
       </div>
-      <div ref={row} className="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0">
+      <div ref={row} className="scrollbar-none -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:scroll-px-0 sm:gap-6 sm:px-0">
         {(data ? data.items : Array.from({ length: 3 }, (_, i) => ({ skeleton: i }))).map((sf) => (
-          <div key={sf.id || sf.skeleton} className="w-[85%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+          <div key={sf.id || sf.skeleton} className="w-[72%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
             {sf.skeleton !== undefined ? <StorefrontCardSkeleton /> : <StorefrontCard sf={sf} />}
           </div>
         ))}
@@ -158,7 +157,6 @@ function FeaturedStays() {
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-display text-3xl font-semibold sm:text-4xl">{t('featured.title')}</h2>
-          <p className="mt-2 text-gray-600">{t('featured.subtitle')}</p>
         </div>
         {result && !result.demo && result.total > 8 && (
           <Link to={`/search${theme ? `?theme=${theme}` : ''}`} className="text-sm font-semibold text-brand hover:underline">{t('featured.viewAll', { count: result.total })}</Link>
@@ -168,12 +166,12 @@ function FeaturedStays() {
         <CategoryBar themes={meta?.themes} value={theme} onChange={setTheme} />
       </div>
       {!cards ? (
-        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {Array.from({ length: 4 }, (_, i) => <div key={i} className="aspect-[4/3.6] animate-pulse rounded-2xl bg-gray-100" />)}
+        <div className={railCls}>
+          {Array.from({ length: 4 }, (_, i) => <div key={i} className={`${railItemCls} aspect-[4/3.6] animate-pulse rounded-2xl bg-gray-100`} />)}
         </div>
       ) : cards.length ? (
-        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {cards.map((s) => <StayCard key={s.slug} stay={s} />)}
+        <div className={railCls}>
+          {cards.map((s) => <div key={s.slug} className={railItemCls}><StayCard stay={s} /></div>)}
         </div>
       ) : (
         <p className="rounded-2xl bg-gray-50 py-16 text-center text-gray-500">{t('featured.empty')}</p>
@@ -181,6 +179,11 @@ function FeaturedStays() {
     </section>
   );
 }
+
+// Phones: swipeable rail (smaller cards, next one peeks in, no scrollbar). sm+: regular grid.
+const railCls = `-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-5 pt-1 scrollbar-none
+  sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 sm:pt-0 lg:grid-cols-3 xl:grid-cols-4`;
+const railItemCls = 'w-[72%] shrink-0 snap-start sm:w-auto';
 
 export default function Home() {
   return (

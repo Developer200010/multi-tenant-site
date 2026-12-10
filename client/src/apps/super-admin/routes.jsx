@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, Hotel, Users, Shapes, CreditCard, History, FileCheck2, Store } from 'lucide-react';
+import { LayoutDashboard, Building2, Hotel, Users, Shapes, CreditCard, History, FileCheck2, Store, CalendarCheck, BadgeEuro } from 'lucide-react';
 import { Navigate } from 'react-router-dom';
 import PanelLayout from '../../components/layouts/PanelLayout';
 import { RequireAuth } from '../../routes/guards';
@@ -14,12 +14,18 @@ import Payments from './pages/Payments';
 import AuditLog from './pages/AuditLog';
 import Consents from './pages/Consents';
 import AdminLogin from './pages/AdminLogin';
+import Subscriptions from './pages/Subscriptions';
+import AdminBookings from './pages/Bookings';
+import AdminBookingDetail from './pages/BookingDetail';
+import TravellerDetail from './pages/TravellerDetail';
 
 const BASE = '/super-admin';
 
 const navItems = [
   { to: BASE, labelKey: 'nav.dashboard', icon: LayoutDashboard, end: true },
   { to: `${BASE}/owners`, labelKey: 'nav.b2bOwners', icon: Building2 },
+  { to: `${BASE}/bookings`, labelKey: 'nav.bookings', icon: CalendarCheck },
+  { to: `${BASE}/subscriptions`, labelKey: 'nav.subscriptions', icon: BadgeEuro },
   { to: `${BASE}/storefronts`, labelKey: 'sf.title', icon: Store },
   { to: `${BASE}/properties`, labelKey: 'nav.properties', icon: Hotel },
   { to: `${BASE}/travellers`, labelKey: 'nav.travellers', icon: Users },
@@ -46,6 +52,10 @@ const superAdminRoutes = [
         { path: 'storefronts/:id', element: <StorefrontDetail /> },
         { path: 'properties', element: <Properties /> },
         { path: 'travellers', element: <Travellers /> },
+        { path: 'travellers/:id', element: <TravellerDetail /> },
+        { path: 'bookings', element: <AdminBookings /> },
+        { path: 'bookings/:id', element: <AdminBookingDetail /> },
+        { path: 'subscriptions', element: <Subscriptions /> },
         { path: 'categories', element: <Categories /> },
         { path: 'payments', element: <Payments /> },
         { path: 'consents', element: <Consents /> },

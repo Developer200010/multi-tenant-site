@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
 import { Luggage, Building2, ArrowLeft, ArrowRight, Mail, Home, Check, Loader2, CircleCheck, UserPlus } from 'lucide-react';
 import AuthCard, { OrDivider, pillPrimary, pillOutline } from './AuthCard';
@@ -49,6 +49,7 @@ export default function Signup() {
   const { t, i18n } = useTranslation();
   const { registerGuest, registerOwner } = useAuth();
   const [params, setParams] = useSearchParams();
+  const location = useLocation(); // carries "return to my booking" through login/sign-up
   const type = ['guest', 'owner'].includes(params.get('type')) ? params.get('type') : null;
   const isOwner = type === 'owner';
 
@@ -125,7 +126,7 @@ export default function Signup() {
     }
   };
   const set = (field) => (e) => update(field, e.target.type === 'checkbox' ? e.target.checked : e.target.value);
-  const chooseType = (tp) => { setParams(tp ? { type: tp } : {}); setErrors({}); setTouched({}); setFormError(''); };
+  const chooseType = (tp) => { setParams(tp ? { type: tp } : {}, { state: location.state }); setErrors({}); setTouched({}); setFormError(''); };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -182,7 +183,7 @@ export default function Signup() {
         icon={UserPlus}
         title={t('auth.signup.chooseTitle')}
         subtitle={t('auth.signup.chooseSubtitle')}
-        footer={<>{t('auth.signup.haveAccount')}{' '}<Link to="/login" className="font-semibold text-brand hover:underline">{t('nav.login')}</Link></>}
+        footer={<>{t('auth.signup.haveAccount')}{' '}<Link to="/login" state={location.state} className="font-semibold text-brand hover:underline">{t('nav.login')}</Link></>}
       >
         <div className="space-y-3">
           <TypeCard
@@ -210,7 +211,7 @@ export default function Signup() {
   return (
     <AuthCard
       variant={type}
-      footer={<>{t('auth.signup.haveAccount')}{' '}<Link to="/login" className="font-semibold text-brand hover:underline">{t('nav.login')}</Link></>}
+      footer={<>{t('auth.signup.haveAccount')}{' '}<Link to="/login" state={location.state} className="font-semibold text-brand hover:underline">{t('nav.login')}</Link></>}
     >
       <button onClick={() => chooseType(null)} className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-ink">
         <ArrowLeft className="h-4 w-4" /> {t('common.back')}

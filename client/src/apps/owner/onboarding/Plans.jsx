@@ -43,14 +43,14 @@ export default function Plans() {
       {data.plans.length === 0 ? (
         <div className="mt-10 rounded-3xl bg-white ring-1 ring-gray-200"><EmptyState icon={PackageOpen} title={t('plans.none')} text={t('plans.noneText')} /></div>
       ) : (
-        <div className="mt-10 grid items-stretch gap-6 @3xl:grid-cols-3 @3xl:gap-4">
+        <div className="mt-6 space-y-3">
           {data.plans.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} cycle={cycle} onChoose={choose} />
+            <PlanCard key={plan.id} plan={plan} cycle={cycle} onChoose={choose} compact />
           ))}
         </div>
       )}
 
-      <p className="mt-8 flex items-center gap-2 text-sm text-gray-500">
+      <p className="mt-5 flex items-center gap-2 text-xs text-gray-500">
         <ShieldCheck className="h-4 w-4 text-brand" /> {t('plans.guarantee')}
       </p>
     </div>

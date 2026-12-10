@@ -9,11 +9,36 @@ export function planLimitsText(t, limits) {
   return [fmt(limits.storefronts, 'storefronts'), fmt(limits.properties, 'properties'), fmt(limits.rooms, 'rooms')];
 }
 
-export default function PlanCard({ plan, cycle, current, onChoose, cta, loading, disabled }) {
+export default function PlanCard({ plan, cycle, current, onChoose, cta, loading, disabled, compact = false }) {
   const { t } = useTranslation();
   const amount = plan.prices[cycle];
   const offered = amount !== null && amount !== undefined;
   const other = cycle === 'yearly' ? plan.prices.monthly : plan.prices.yearly;
+
+  if (compact) {
+    return (
+      <div className={`relative flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-white px-4 py-3 transition ${plan.popular ? 'ring-2 ring-brand-accent shadow-card' : 'ring-1 ring-gray-200 shadow-sm'} ${current ? 'ring-2 ring-brand' : ''}`}>
+        {plan.popular && !current && <span className="absolute -top-2.5 left-4 rounded-full bg-brand-accent px-2.5 py-0.5 text-[10px] font-bold text-white">{t('plans.popular')}</span>}
+        {current && <span className="absolute -top-2.5 left-4 rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-bold text-white">{t('billing.currentPlan')}</span>}
+        <div className="min-w-[7rem] flex-1">
+          <h2 className="text-base font-bold">{plan.name}</h2>
+          <p className="mt-0.5 line-clamp-1 text-xs text-gray-500">{plan.description}</p>
+        </div>
+        <div className="min-w-[7rem] text-left sm:text-center">
+          {offered ? <p><span className="font-display text-2xl font-semibold">{formatMoney(amount, plan.currency)}</span><span className="ml-1 text-xs text-gray-500">/{t(cycle === 'yearly' ? 'plans.year' : 'plans.month')}</span></p>
+            : <span className="text-xs font-medium text-gray-500">{t('plans.cycleNotOffered')}</span>}
+          <p className="text-[10px] text-gray-500">{offered && cycle === 'yearly' && t('plans.perMonthEquiv', { amount: formatMoney(Math.round(amount / 12), plan.currency, { decimals: 2 }) })}</p>
+        </div>
+        <div className="hidden min-w-[8rem] flex-1 rounded-xl bg-sand px-3 py-2 text-[11px] font-semibold text-gray-700 sm:block">
+          {planLimitsText(t, plan.limits).join(' · ')}
+        </div>
+        <div className="hidden min-w-[13rem] flex-[1.5] items-center gap-x-3 gap-y-1 text-[11px] text-gray-600 lg:flex">
+          {plan.features.slice(0, 3).map((f) => <span key={f} className="inline-flex items-center gap-1"><Check className={`h-3.5 w-3.5 shrink-0 ${plan.popular ? 'text-brand-accent' : 'text-brand'}`} />{f}</span>)}
+        </div>
+        {onChoose && <Button onClick={() => onChoose(plan)} variant={plan.popular ? 'accent' : 'secondary'} size="sm" className="shrink-0" loading={loading} disabled={disabled || !offered}>{cta || t('plans.choose', { plan: plan.name })}</Button>}
+      </div>
+    );
+  }
 
   return (
     <div className={`relative flex flex-col rounded-3xl bg-white p-6 transition ${plan.popular ? 'shadow-float ring-2 ring-brand-accent' : 'shadow-card ring-1 ring-gray-200'} ${current ? 'ring-2 ring-brand' : ''}`}>

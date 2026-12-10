@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Users, Ban, RotateCcw, Trash2, FileCheck2 } from 'lucide-react';
-import { Badge, Modal, Pagination, SearchInput, FilterTabs, EmptyState, Loader, ConfirmDialog, useToast } from '../../../components/ui';
+import { Users, Ban, RotateCcw, Trash2, FileCheck2, Plus, Pencil } from 'lucide-react';
+import { Badge, Button, Modal, Pagination, SearchInput, FilterTabs, EmptyState, Loader, ConfirmDialog, useToast } from '../../../components/ui';
 import { adminApi } from '../../../services/catalog';
 import { getErrorMessage } from '../../../services/api';
 import { formatDate } from '../../../utils/format';
 import { PageHeader, Initials, ConsentBadge } from '../components/AdminUI';
 import ConsentPanel from '../components/ConsentPanel';
+import TravellerFormModal from '../components/TravellerFormModal';
 
 export default function Travellers() {
   const { t } = useTranslation();
@@ -21,6 +22,7 @@ export default function Travellers() {
   const [toDelete, setToDelete] = useState(null);
   const [busy, setBusy] = useState(false);
   const [consentOf, setConsentOf] = useState(null); // { user, consent }
+  const [editing, setEditing] = useState(undefined); // undefined = closed, null = new
 
   const update = (patch) => {
     const next = new URLSearchParams(params);
@@ -62,7 +64,8 @@ export default function Travellers() {
 
   return (
     <div className="mx-auto max-w-7xl animate-fade-up">
-      <PageHeader title={t('admin.travellers.title')} subtitle={t('admin.travellers.subtitle')} />
+      <PageHeader title={t('admin.travellers.title')} subtitle={t('admin.travellers.subtitle')}
+        actions={<Button onClick={() => setEditing(null)}><Plus className="h-4 w-4" /> {t('travellerAdmin.new')}</Button>} />
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <FilterTabs tabs={tabs} value={status} onChange={(v) => update({ status: v })} />
         <SearchInput className="w-full lg:w-72" value={q} onChange={(v) => update({ q: v })} placeholder={t('admin.travellers.search')} />
@@ -89,7 +92,7 @@ export default function Travellers() {
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
                         <Initials first={u.firstName} last={u.lastName} />
-                        <div><p className="font-semibold">{u.firstName} {u.lastName}</p><p className="text-xs text-gray-500">{u.email}</p></div>
+                        <div><Link to={`/super-admin/travellers/${u.id}`} className="font-semibold hover:underline">{u.firstName} {u.lastName}</Link><p className="text-xs text-gray-500">{u.email}</p><p className="text-[11px] text-gray-400">{t('travellerAdmin.bookingsCount', { count: u.bookings?.total || 0 })}</p></div>
                       </div>
                     </td>
                     <td className="px-5 py-3"><Badge tone={u.status === 'active' ? 'green' : 'red'} dot>{t(`userStatus.${u.status}`)}</Badge></td>
@@ -104,6 +107,7 @@ export default function Travellers() {
                         {u.status === 'active'
                           ? <button onClick={() => setStatus(u, 'suspended')} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100" title={t('admin.suspend')}><Ban className="h-4 w-4" /></button>
                           : <button onClick={() => setStatus(u, 'active')} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100" title={t('admin.reactivate')}><RotateCcw className="h-4 w-4" /></button>}
+                        <button onClick={() => setEditing(u)} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100" title={t('common.edit')}><Pencil className="h-4 w-4" /></button>
                         <button onClick={() => openConsent(u)} className="rounded-lg p-2 text-gray-500 hover:bg-gray-100" title={t('consent.title')}><FileCheck2 className="h-4 w-4" /></button>
                         <button onClick={() => setToDelete(u)} className="rounded-lg p-2 text-gray-500 hover:bg-red-50 hover:text-red-600" title={t('common.delete')}><Trash2 className="h-4 w-4" /></button>
                       </div>
@@ -119,6 +123,8 @@ export default function Travellers() {
         title={consentOf ? `${t('consent.title')} — ${consentOf.user.firstName} ${consentOf.user.lastName}` : ''}>
         {consentOf?.consent ? <ConsentPanel consent={consentOf.consent} framed={false} /> : <div className="py-10 text-center text-brand"><Loader /></div>}
       </Modal>
+      <TravellerFormModal open={editing !== undefined} traveller={editing} onClose={() => setEditing(undefined)}
+        onSaved={() => { toast(t(editing ? 'admin.owners.updatedToast' : 'travellerAdmin.createdToast'), 'success'); load(); }} />
       <ConfirmDialog open={!!toDelete} onClose={() => setToDelete(null)} onConfirm={remove} loading={busy}
         title={t('admin.travellers.deleteTitle')} message={t('admin.travellers.deleteText', { email: toDelete?.email })} confirmLabel={t('common.delete')} />
     </div>

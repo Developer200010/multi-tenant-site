@@ -3,17 +3,16 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next';
 import {
   Star, MapPin, Share2, Heart, Grid3x3, Users, BedDouble, Ruler, Clock, ShieldCheck, Baby, PawPrint, Cigarette,
-  PartyPopper, Check, X, Phone, Mail, Globe, Eye, Languages, ExternalLink, Building2, Info, BadgeCheck, Store,
+  PartyPopper, Check, X, ChevronDown, Phone, Mail, Globe, Eye, Languages, ExternalLink, Building2, Info, BadgeCheck, Store,
 } from 'lucide-react';
 import { StorefrontAvatar } from '../storefront/StorefrontCard';
 import { PageLoader, Modal, useToast } from '../../../components/ui';
 import { publicApi } from '../../../services/catalog';
-import { formatMoney, formatDate, todayIso, addDaysIso } from '../../../utils/format';
+import { formatMoney, formatDate, formatDay } from '../../../utils/format';
 import { useAuth } from '../../../store/AuthContext';
+import DateRangePicker, { GuestPicker } from '../../../components/booking/DateRangePicker';
 import { amenityIcon, categoryIcon } from '../../../utils/icons';
 
-const today = todayIso;
-const addDays = addDaysIso;
 
 function PhotoGrid({ photos, name, onShowAll }) {
   const { t } = useTranslation();
@@ -49,14 +48,17 @@ function Section({ title, children, id }) {
 
 function BookingCard({ property, rooms, selectedRoom, setSelectedRoom, slug }) {
   const { t } = useTranslation();
-  const toast = useToast();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const [params] = useSearchParams();
+  const [switchTo, setSwitchTo] = useState(null); // checkout URL to resume after switching account
   const [avail, setAvail] = useState(null); // { [roomId]: units free } for the chosen dates
   const [checkIn, setCheckIn] = useState(params.get('checkIn') || '');
   const [checkOut, setCheckOut] = useState(params.get('checkOut') || '');
-  const [guests, setGuests] = useState((Number(params.get('adults')) || 2) + (Number(params.get('children')) || 0));
+  const [adults, setAdults] = useState(Math.max(1, Number(params.get('adults')) || 2));
+  const [children, setChildren] = useState(Math.max(0, Number(params.get('children')) || 0));
+  const [open, setOpen] = useState(null); // 'dates' | 'guests'
+  const guests = adults + children;
   const room = rooms.find((r) => r.id === selectedRoom) || rooms[0];
   const nights = checkIn && checkOut ? Math.max(0, Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000)) : 0;
   const price = room?.basePrice || property.priceFrom;
@@ -78,10 +80,10 @@ function BookingCard({ property, rooms, selectedRoom, setSelectedRoom, slug }) {
   const soldOut = avail && room && avail[room.id] === 0;
 
   const reserve = () => {
-    if (!checkIn || !checkOut || nights < 1) { toast(t('book.chooseDates'), 'info'); return; }
-    const target = `/book/${slug}?${new URLSearchParams({ room: room.id, checkIn, checkOut, adults: String(guests), children: '0' })}`;
+    if (!checkIn || !checkOut || nights < 1) { setOpen('dates'); return; }
+    const target = `/book/${slug}?${new URLSearchParams({ room: room.id, checkIn, checkOut, adults: String(adults), children: String(children) })}`;
     if (!user) { navigate('/login', { state: { from: target } }); return; }
-    if (user.role !== 'guest') { toast(t('book.travellerOnly'), 'info'); return; }
+    if (user.role !== 'guest') { setSwitchTo(target); return; }
     navigate(target);
   };
 
@@ -94,31 +96,42 @@ function BookingCard({ property, rooms, selectedRoom, setSelectedRoom, slug }) {
       </div>
       {savings > 0 && <p className="mt-1 text-sm font-semibold text-green-700">{t('propertyPage.directSave', { amount: formatMoney(savings) })}</p>}
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-gray-300">
-        <div className="grid grid-cols-2 divide-x divide-gray-300">
-          <label className="block px-3 py-2.5">
-            <span className="text-[10px] font-bold uppercase">{t('search.checkIn')}</span>
-            <input type="date" value={checkIn} min={today()} onChange={(e) => { setCheckIn(e.target.value); if (!checkOut || checkOut <= e.target.value) setCheckOut(addDays(e.target.value, 2)); }} className="block w-full bg-transparent text-sm outline-none" />
-          </label>
-          <label className="block px-3 py-2.5">
-            <span className="text-[10px] font-bold uppercase">{t('search.checkOut')}</span>
-            <input type="date" value={checkOut} min={checkIn ? addDays(checkIn, 1) : today()} onChange={(e) => setCheckOut(e.target.value)} className="block w-full bg-transparent text-sm outline-none" />
-          </label>
-        </div>
-        <div className="grid grid-cols-2 divide-x divide-gray-300 border-t border-gray-300">
-          <label className="block px-3 py-2.5">
-            <span className="text-[10px] font-bold uppercase">{t('search.guests')}</span>
-            <select value={guests} onChange={(e) => setGuests(Number(e.target.value))} className="block w-full bg-transparent text-sm outline-none">
-              {Array.from({ length: Math.max(property.maxGuests, 1) }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{t('search.guestsCount', { count: n })}</option>)}
+      <div className="relative mt-5">
+        <div className="rounded-2xl border border-gray-300">
+          <button type="button" onClick={() => setOpen(open === 'dates' ? null : 'dates')}
+            className={`grid w-full grid-cols-2 divide-x divide-gray-300 rounded-t-2xl text-left transition hover:bg-gray-50 ${open === 'dates' ? 'ring-2 ring-ink' : ''}`}>
+            <span className="block px-3.5 py-2.5">
+              <span className="block text-[10px] font-bold uppercase tracking-wide">{t('search.checkIn')}</span>
+              <span className={`block text-sm ${checkIn ? 'font-medium' : 'text-gray-400'}`}>{checkIn ? formatDay(checkIn, { day: 'numeric', month: 'short', year: 'numeric' }) : t('dates.add')}</span>
+            </span>
+            <span className="block px-3.5 py-2.5">
+              <span className="block text-[10px] font-bold uppercase tracking-wide">{t('search.checkOut')}</span>
+              <span className={`block text-sm ${checkOut ? 'font-medium' : 'text-gray-400'}`}>{checkOut ? formatDay(checkOut, { day: 'numeric', month: 'short', year: 'numeric' }) : t('dates.add')}</span>
+            </span>
+          </button>
+          <button type="button" onClick={() => setOpen(open === 'guests' ? null : 'guests')}
+            className={`flex w-full items-center justify-between border-t border-gray-300 px-3.5 py-2.5 text-left transition hover:bg-gray-50 ${open === 'guests' ? 'ring-2 ring-ink' : ''}`}>
+            <span>
+              <span className="block text-[10px] font-bold uppercase tracking-wide">{t('search.guests')}</span>
+              <span className="block text-sm font-medium">{t('search.guestsCount', { count: guests })}</span>
+            </span>
+            <ChevronDown className={`h-4 w-4 transition ${open === 'guests' ? 'rotate-180' : ''}`} />
+          </button>
+          <label className="block border-t border-gray-300 px-3.5 py-2.5">
+            <span className="block text-[10px] font-bold uppercase tracking-wide">{t('propertyPage.room')}</span>
+            <select value={room?.id || ''} onChange={(e) => setSelectedRoom(e.target.value)} className="block w-full truncate bg-transparent text-sm font-medium outline-none">
+              {rooms.map((r) => <option key={r.id} value={r.id} disabled={r.maxGuests < guests || avail?.[r.id] === 0}>{r.name}{avail?.[r.id] === 0 ? ` — ${t('book.soldOut')}` : r.maxGuests < guests ? ` — ${t('book.tooManyGuests')}` : ''}</option>)}
             </select>
           </label>
-          <label className="block px-3 py-2.5">
-            <span className="text-[10px] font-bold uppercase">{t('propertyPage.room')}</span>
-            <select value={room?.id || ''} onChange={(e) => setSelectedRoom(e.target.value)} className="block w-full truncate bg-transparent text-sm outline-none">
-              {rooms.map((r) => <option key={r.id} value={r.id} disabled={r.maxGuests < guests || avail?.[r.id] === 0}>{r.name}{avail?.[r.id] === 0 ? ` — ${t('book.soldOut')}` : ''}</option>)}
-            </select>
-          </label>
         </div>
+        {open === 'dates' && (
+          <DateRangePicker className="absolute left-0 right-0 top-full mt-2 sm:left-auto sm:right-0" checkIn={checkIn} checkOut={checkOut}
+            onChange={(v) => { setCheckIn(v.checkIn); setCheckOut(v.checkOut); }} onClose={() => setOpen(null)} />
+        )}
+        {open === 'guests' && (
+          <GuestPicker className="absolute left-0 right-0 top-full mt-2" adults={adults} children={children} max={Math.max(property.maxGuests, 1)}
+            onChange={(v) => { setAdults(v.adults); setChildren(v.children); }} onClose={() => setOpen(null)} />
+        )}
       </div>
 
       {soldOut && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-700">{t('book.roomSoldOut')}</p>}
@@ -138,6 +151,16 @@ function BookingCard({ property, rooms, selectedRoom, setSelectedRoom, slug }) {
           <div className="flex justify-between border-t border-gray-200 pt-3 text-base font-bold"><dt>{t('propertyPage.total')}</dt><dd>{formatMoney(total)}</dd></div>
         </dl>
       )}
+      <Modal open={!!switchTo} onClose={() => setSwitchTo(null)} title={t('book.switchTitle')}>
+        <p className="text-sm text-gray-600">{t('book.switchText', { email: user?.email })}</p>
+        <p className="mt-2 text-sm text-gray-600">{t('book.switchKeep')}</p>
+        <div className="mt-5 grid gap-2 sm:grid-cols-2">
+          <button type="button" onClick={async () => { const from = switchTo; setSwitchTo(null); await logout(); navigate('/login', { state: { from } }); }}
+            className="rounded-xl border border-ink px-4 py-2.5 text-sm font-semibold hover:bg-gray-50">{t('book.switchLogin')}</button>
+          <button type="button" onClick={async () => { const from = switchTo; setSwitchTo(null); await logout(); navigate('/signup?type=guest', { state: { from } }); }}
+            className="rounded-xl bg-brand-accent px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95">{t('book.switchSignup')}</button>
+        </div>
+      </Modal>
     </div>
   );
 }

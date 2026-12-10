@@ -17,6 +17,7 @@ import AccountLayout from './account/AccountLayout';
 import MyBookings from './account/MyBookings';
 import AccountBookingDetail from './account/AccountBookingDetail';
 import Profile from './account/Profile';
+import MobileProfile from './account/MobileProfile';
 
 const guestRoutes = [
   // Auth pages (full-screen, no site header)
@@ -41,6 +42,7 @@ const guestRoutes = [
       { index: true, element: <Home /> },
       { path: 'search', element: <Search /> },
       { path: 'storefronts', element: <Storefronts /> },
+      { path: 'me', element: <MobileProfile /> },
       { path: 'p/:slug', element: <PropertyPage /> },
       { path: 'terms', element: <Legal key="terms" doc="terms" /> },
       { path: 'privacy', element: <Legal key="privacy" doc="privacy" /> },

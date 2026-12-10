@@ -19,7 +19,7 @@ export default function AccountBookingDetail() {
 
   return (
     <div className="animate-fade-up">
-      <Link to="/account/bookings" className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-ink"><ArrowLeft className="h-4 w-4" /> {t('account.trips')}</Link>
+      <Link to="/account/bookings" className="mb-5 hidden items-center gap-1.5 text-sm md:inline-flex font-medium text-gray-500 hover:text-ink"><ArrowLeft className="h-4 w-4" /> {t('account.trips')}</Link>
       {error ? <p className="rounded-xl bg-red-50 p-4 text-red-700">{error}</p> : !booking ? <PageLoader /> : <GuestBookingView booking={booking} onChange={setBooking} />}
     </div>
   );

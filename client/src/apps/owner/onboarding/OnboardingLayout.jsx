@@ -1,7 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LogOut } from 'lucide-react';
-import AuthLayout from '../../auth/AuthLayout';
+import AuthCard from '../../auth/AuthCard';
 import OnboardingSteps from './OnboardingSteps';
 import { useAuth } from '../../../store/AuthContext';
 
@@ -18,7 +18,6 @@ export default function OnboardingLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const step = currentStep(pathname, tenant);
-  const width = pathname.includes('status') ? 'max-w-xl' : 'max-w-4xl';
 
   const logoutButton = (
     <button
@@ -30,9 +29,9 @@ export default function OnboardingLayout() {
   );
 
   return (
-    <AuthLayout variant="owner" width={width} actions={logoutButton} showHome={false}>
+    <AuthCard variant="owner" showHome={false} actions={logoutButton} contentWidth="max-w-[42rem]">
       <OnboardingSteps current={step} className="mb-8 max-w-xl" />
       <Outlet />
-    </AuthLayout>
+    </AuthCard>
   );
 }

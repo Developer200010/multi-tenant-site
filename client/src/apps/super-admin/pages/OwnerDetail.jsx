@@ -185,7 +185,7 @@ export default function OwnerDetail() {
                     {o.payments.map((p) => (
                       <tr key={p._id}>
                         <td className="whitespace-nowrap px-5 py-3">{dateTime(p.createdAt)}</td>
-                        <td className="px-5 py-3">{t(`plans.items.${p.plan}.name`)} · {t(`plans.${p.billingCycle}`)}</td>
+                        <td className="px-5 py-3">{p.planName || p.plan} · {t(`plans.${p.billingCycle}`)}</td>
                         <td className="px-5 py-3 font-mono text-xs uppercase">{p.card?.brand} •••• {p.card?.last4}</td>
                         <td className="px-5 py-3"><Badge tone={p.status === 'succeeded' ? 'green' : p.status === 'refunded' ? 'blue' : 'red'}>{t(`paymentStatus.${p.status}`)}</Badge></td>
                         <td className="px-5 py-3 text-right font-semibold">{formatMoney(p.amount, p.currency, { decimals: 2 })}</td>
@@ -229,7 +229,7 @@ export default function OwnerDetail() {
 
           <Panel title={t('admin.owners.detail.subscription')}>
             <InfoList items={[
-              [t('checkout.plan'), sub.plan ? t(`plans.items.${sub.plan}.name`) : '—'],
+              [t('checkout.plan'), sub.plan ? (sub.planName || sub.plan) : '—'],
               [t('admin.owners.form.cycle'), sub.billingCycle ? t(`plans.${sub.billingCycle}`) : '—'],
               [t('admin.owners.detail.subStatus'), <Badge tone={sub.status === 'active' ? 'green' : 'gray'}>{t(`subStatus.${sub.status || 'none'}`)}</Badge>],
               [t('checkout.success.renews'), sub.currentPeriodEnd ? formatDate(sub.currentPeriodEnd) : '—'],

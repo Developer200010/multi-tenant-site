@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SlidersHorizontal, Star, MapPin, X, ImageOff, SearchX, Check } from 'lucide-react';
@@ -14,7 +14,7 @@ const SORTS = ['recommended', 'priceAsc', 'priceDesc', 'rating', 'newest'];
 
 function Check2({ checked, onChange, children, count }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 py-1 text-sm text-gray-700 hover:text-ink">
+    <label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-sm lg:py-1 text-gray-700 hover:text-ink">
       <span className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border ${checked ? 'border-brand bg-brand text-white' : 'border-gray-300 bg-white'}`}>
         {checked && <Check className="h-3 w-3" strokeWidth={3} />}
       </span>
@@ -96,17 +96,69 @@ function Filters({ meta, params, set, toggleIn }) {
   );
 }
 
+// Below lg: filters open in a drawer — bottom sheet on phones, side panel from the left on tablets/small desktops.
+function FilterDrawer({ closing, onClose, activeFilters, onClear, total, loading, children }) {
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    const { overflow: prev, paddingRight: prevPad } = document.body.style;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth; // avoid layout jump on desktop
+    document.body.style.overflow = 'hidden';
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      document.body.style.paddingRight = prevPad;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-60" role="dialog" aria-modal="true" aria-label={t('searchPage.filters.title')}>
+      <div onClick={() => onClose()} className={`absolute inset-0 bg-black/40 backdrop-blur-[2px] ${closing ? 'animate-fade-out' : 'animate-fade-in'}`} />
+      <div className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl bg-white shadow-float
+        md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-110 md:rounded-none md:rounded-l-3xl
+        ${closing ? 'animate-sheet-down md:animate-slide-out-right' : 'animate-sheet-up md:animate-slide-in-right'}`}>
+        <span className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-gray-300 md:hidden" aria-hidden />
+        <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-5 py-3.5 md:py-5">
+          <h2 className="flex items-center gap-2 text-lg font-semibold">
+            <SlidersHorizontal className="h-5 w-5" /> {t('searchPage.filters.title')}
+            {activeFilters > 0 && <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white">{activeFilters}</span>}
+          </h2>
+          <button type="button" onClick={() => onClose()} aria-label={t('searchPage.filters.close')}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition hover:bg-gray-100 hover:text-ink">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">{children}</div>
+        <div className="flex shrink-0 items-center gap-3 border-t border-gray-100 px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <button type="button" onClick={onClear} disabled={activeFilters === 0}
+            className="px-1 text-sm font-semibold text-ink underline underline-offset-4 disabled:text-gray-300 disabled:no-underline">
+            {t('searchPage.filters.clear')}
+          </button>
+          <button type="button" onClick={() => onClose()}
+            className={`flex-1 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110 ${loading ? 'opacity-70' : ''}`}>
+            {t('searchPage.filters.show', { count: total })}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ResultCard({ p, lng, nights }) {
   const { t } = useTranslation();
   const savePct = p.compareAtFrom > p.priceFrom && p.priceFrom ? Math.round((1 - p.priceFrom / p.compareAtFrom) * 100) : 0;
   return (
     <Link to={`/p/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:shadow-float sm:flex-row">
-      <div className="relative aspect-[4/3] shrink-0 bg-gray-100 sm:aspect-auto sm:w-64">
-        {p.cover ? <img src={p.cover} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+      {/* Image is absolutely positioned so its intrinsic size can't stretch the box past its aspect ratio */}
+      <div className="relative aspect-16/10 shrink-0 overflow-hidden bg-gray-100 sm:aspect-auto sm:min-h-52 sm:w-64">
+        {p.cover ? <img src={p.cover} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
           : <span className="flex h-full items-center justify-center text-gray-300"><ImageOff className="h-8 w-8" /></span>}
         {p.featured && <span className="absolute left-3 top-3 rounded-full bg-brand-accent px-2.5 py-1 text-[11px] font-bold text-white">{t('searchPage.featured')}</span>}
       </div>
-      <div className="flex flex-1 flex-col gap-4 p-5 sm:flex-row">
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:flex-row sm:gap-4 sm:p-5">
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-accent">{(p.subcategory || p.category)?.name?.[lng]}</p>
           <h3 className="mt-1 flex items-center gap-2 text-lg font-semibold group-hover:text-brand">
@@ -115,14 +167,14 @@ function ResultCard({ p, lng, nights }) {
           </h3>
           <p className="mt-1 flex items-center gap-1 text-sm text-gray-500"><MapPin className="h-3.5 w-3.5" />{[p.city, p.region].filter(Boolean).join(', ')}</p>
           {p.tagline && <p className="mt-2 line-clamp-2 text-sm text-gray-600">{p.tagline}</p>}
-          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5">
-            {p.amenities.slice(0, 5).map((a) => {
+          <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1.5 sm:mt-3">
+            {p.amenities.slice(0, 5).map((a, i) => {
               const Icon = amenityIcon(a);
-              return <span key={a} className="inline-flex items-center gap-1 text-xs text-gray-600"><Icon className="h-3.5 w-3.5" />{t(`amenities.${a}`)}</span>;
+              return <span key={a} className={`items-center gap-1 text-xs text-gray-600 ${i >= 3 ? 'hidden sm:inline-flex' : 'inline-flex'}`}><Icon className="h-3.5 w-3.5" />{t(`amenities.${a}`)}</span>;
             })}
           </div>
         </div>
-        <div className="flex shrink-0 flex-row items-end justify-between gap-2 border-t border-gray-100 pt-4 sm:w-44 sm:flex-col sm:border-0 sm:pt-0 sm:text-right">
+        <div className="flex shrink-0 flex-row items-end justify-between gap-2 border-t border-gray-100 pt-3 sm:w-44 sm:flex-col sm:border-0 sm:pt-0 sm:text-right">
           {p.rating?.average > 0
             ? <span className="rounded-lg bg-brand px-2 py-1 text-sm font-bold text-white">{p.rating.average.toFixed(1)}</span>
             : <span className="rounded-lg bg-brand-light px-2 py-1 text-xs font-bold text-brand">{t('stay.new')}</span>}
@@ -131,7 +183,7 @@ function ResultCard({ p, lng, nights }) {
             {p.priceFrom > 0 && (
               <>
                 <p className="text-xs text-gray-500">{nights > 1 ? t('searchPage.nightsFrom', { count: nights }) : t('searchPage.from')}</p>
-                <p className="text-2xl font-bold">{formatMoney(p.priceFrom * Math.max(1, nights))}</p>
+                <p className="text-xl font-bold sm:text-2xl">{formatMoney(p.priceFrom * Math.max(1, nights))}</p>
                 <p className="text-xs text-gray-500">{t('searchPage.noFees')}</p>
               </>
             )}
@@ -150,7 +202,11 @@ export default function Search() {
   const [params, setParams] = useSearchParams();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [showFilters, setShowFilters] = useState(false);
+  const [drawer, setDrawer] = useState('closed'); // closed | open | closing
+  const closeDrawer = useCallback(() => {
+    setDrawer((d) => (d === 'open' ? 'closing' : d));
+    setTimeout(() => setDrawer((d) => (d === 'closing' ? 'closed' : d)), 200);
+  }, []);
 
   const where = params.get('where') || '';
   const guests = (Number(params.get('adults')) || 0) + (Number(params.get('children')) || 0);
@@ -178,6 +234,7 @@ export default function Search() {
     const cur = list(params.get(key));
     set({ [key]: (cur.includes(value) ? cur.filter((x) => x !== value) : [...cur, value]).join(',') });
   };
+  const chipCls = 'inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium transition hover:bg-gray-200';
   const activeFilters = ['type', 'theme', 'amenities', 'stars', 'minPrice', 'maxPrice'].filter((k) => params.get(k)).length;
   const clearFilters = () => set({ type: '', theme: '', amenities: '', stars: '', minPrice: '', maxPrice: '' });
 
@@ -185,48 +242,74 @@ export default function Search() {
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <SearchBar compact />
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
-        <aside className={`${showFilters ? 'block' : 'hidden'} lg:block`}>
-          <div className="rounded-2xl border border-gray-200 p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-semibold">{t('searchPage.filters.title')}</h2>
-              {activeFilters > 0 && <button onClick={clearFilters} className="text-sm font-semibold text-brand hover:underline">{t('searchPage.filters.clear')}</button>}
-            </div>
-            {meta ? <Filters key={query} meta={meta} params={params} set={set} toggleIn={toggleIn} /> : <div className="h-64 animate-pulse rounded-xl bg-gray-100" />}
-          </div>
-        </aside>
+      {drawer !== 'closed' && (
+        <FilterDrawer closing={drawer === 'closing'} onClose={closeDrawer} activeFilters={activeFilters} onClear={clearFilters}
+          total={data?.total ?? 0} loading={loading}>
+          {meta ? <Filters key={query} meta={meta} params={params} set={set} toggleIn={toggleIn} /> : <div className="h-64 animate-pulse rounded-xl bg-gray-100" />}
+        </FilterDrawer>
+      )}
 
-        <div className="min-w-0">
-          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold">
-                {where ? t('searchPage.titleWhere', { count: data?.total ?? 0, where }) : t('searchPage.title', { count: data?.total ?? 0 })}
-              </h1>
-              <p className="mt-1 text-sm text-gray-500">{t('searchPage.subtitle')}</p>
-            </div>
-            <div className="flex gap-2">
-              <button onClick={() => setShowFilters((s) => !s)} className="inline-flex items-center gap-2 rounded-xl border border-gray-300 px-3.5 py-2 text-sm font-semibold lg:hidden">
-                <SlidersHorizontal className="h-4 w-4" /> {t('searchPage.filters.title')}{activeFilters > 0 && ` (${activeFilters})`}
+      <div className="mx-auto mt-10 max-w-5xl">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              {where ? t('searchPage.titleWhere', { count: data?.total ?? 0, where }) : t('searchPage.title', { count: data?.total ?? 0 })}
+            </h1>
+            <p className="mt-1 text-sm text-gray-500">{t('searchPage.subtitle')}</p>
+          </div>
+          <div className="flex shrink-0 gap-2">
+            <button onClick={() => setDrawer('open')} aria-haspopup="dialog"
+              className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition hover:shadow-card
+                ${activeFilters > 0 ? 'border-ink bg-gray-50' : 'border-gray-300 hover:border-gray-500'}`}>
+              <SlidersHorizontal className="h-4 w-4" /> {t('searchPage.filters.title')}
+              {activeFilters > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[11px] font-bold text-white">{activeFilters}</span>}
+            </button>
+            <Select className="w-full min-w-0 sm:w-52" aria-label={t('searchPage.sort')} value={params.get('sort') || 'recommended'} onChange={(e) => set({ sort: e.target.value === 'recommended' ? '' : e.target.value })}
+              options={SORTS.map((s) => ({ value: s, label: t(`searchPage.sorts.${s}`) }))} />
+          </div>
+        </div>
+
+        {/* Quick theme chips — one-tap filtering without opening the drawer */}
+        {meta?.themes?.length > 0 && (
+          <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+            {meta.themes.map((c) => {
+              const Icon = categoryIcon(c.icon);
+              const on = list(params.get('theme')).includes(c.slug);
+              return (
+                <button key={c.id} onClick={() => toggleIn('theme', c.slug)} aria-pressed={on}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition
+                    ${on ? 'border-ink bg-ink text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-400 hover:text-ink'}`}>
+                  <Icon className="h-4 w-4" />{c.name[lng]}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {activeFilters > 0 && meta && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {(params.get('minPrice') || params.get('maxPrice')) && (
+              <button onClick={() => set({ minPrice: '', maxPrice: '' })} className={chipCls}>
+                {params.get('minPrice') ? formatMoney(Number(params.get('minPrice'))) : formatMoney(0)} – {params.get('maxPrice') ? formatMoney(Number(params.get('maxPrice'))) : '∞'} <X className="h-3 w-3" />
               </button>
-              <Select className="w-52" aria-label={t('searchPage.sort')} value={params.get('sort') || 'recommended'} onChange={(e) => set({ sort: e.target.value === 'recommended' ? '' : e.target.value })}
-                options={SORTS.map((s) => ({ value: s, label: t(`searchPage.sorts.${s}`) }))} />
-            </div>
+            )}
+            {params.get('stars') && (
+              <button onClick={() => set({ stars: '' })} className={chipCls}>
+                {params.get('stars')}{params.get('stars') !== '5' && '+'} <Star className="h-3 w-3 fill-sun text-sun" /> <X className="h-3 w-3" />
+              </button>
+            )}
+            {list(params.get('type')).map((slug) => {
+              const c = meta.types.flatMap((x) => [x, ...x.children]).find((x) => x.slug === slug);
+              return <button key={slug} onClick={() => toggleIn('type', slug)} className={chipCls}>{c?.name[lng] || slug} <X className="h-3 w-3" /></button>;
+            })}
+            {list(params.get('amenities')).map((a) => (
+              <button key={a} onClick={() => toggleIn('amenities', a)} className={chipCls}>{t(`amenities.${a}`)} <X className="h-3 w-3" /></button>
+            ))}
+            <button onClick={clearFilters} className="ml-1 text-xs font-semibold text-ink underline underline-offset-4 hover:text-brand">{t('searchPage.filters.clear')}</button>
           </div>
+        )}
 
-          {activeFilters > 0 && meta && (
-            <div className="mb-5 flex flex-wrap gap-2">
-              {list(params.get('type')).map((slug) => {
-                const c = meta.types.flatMap((x) => [x, ...x.children]).find((x) => x.slug === slug);
-                return <button key={slug} onClick={() => toggleIn('type', slug)} className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium hover:bg-gray-200">{c?.name[lng] || slug} <X className="h-3 w-3" /></button>;
-              })}
-              {list(params.get('theme')).map((slug) => (
-                <button key={slug} onClick={() => toggleIn('theme', slug)} className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium hover:bg-gray-200">{meta.themes.find((x) => x.slug === slug)?.name[lng] || slug} <X className="h-3 w-3" /></button>
-              ))}
-              {list(params.get('amenities')).map((a) => (
-                <button key={a} onClick={() => toggleIn('amenities', a)} className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium hover:bg-gray-200">{t(`amenities.${a}`)} <X className="h-3 w-3" /></button>
-              ))}
-            </div>
-          )}
+        <div className="mt-6">
 
           {loading && !data ? (
             <div className="space-y-4">{[0, 1, 2].map((i) => <div key={i} className="h-52 animate-pulse rounded-2xl bg-gray-100" />)}</div>
