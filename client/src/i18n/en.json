@@ -1,0 +1,1676 @@
+{
+  "app": {
+    "name": "Domia"
+  },
+  "nav": {
+    "superAdmin": "Super Admin",
+    "owner": "Owner",
+    "guest": "Guest",
+    "dashboard": "Dashboard",
+    "tenants": "Properties & owners",
+    "users": "Users",
+    "bookings": "Bookings",
+    "calendar": "Calendar",
+    "guests": "Guests",
+    "property": "My property",
+    "pricing": "Pricing",
+    "promotions": "Promotions",
+    "otaSync": "OTA sync",
+    "concierge": "AI concierge",
+    "billing": "Plan & billing",
+    "myBookings": "My trips",
+    "propertyPage": "Property page",
+    "login": "Log in",
+    "signup": "Sign up",
+    "logout": "Log out",
+    "account": "Account menu",
+    "menu": "Menu",
+    "listProperty": "List your property",
+    "ownerDashboard": "Owner dashboard",
+    "b2bOwners": "B2B owners",
+    "properties": "Properties",
+    "travellers": "Travellers",
+    "categories": "Categories",
+    "payments": "Payments",
+    "audit": "Audit log",
+    "consents": "Consents",
+    "register": "Register",
+    "signIn": "Sign in"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "close": "Close",
+    "loading": "Loading…",
+    "language": "Language",
+    "soon": "Soon",
+    "actions": "Actions",
+    "confirm": "Confirm",
+    "pageOf": "Page {{page}} of {{pages}} · {{total}} results",
+    "prev": "Previous page",
+    "next": "Next page",
+    "typeToConfirm": "Type {{text}} to confirm"
+  },
+  "health": {
+    "title": "System status",
+    "api": "API",
+    "database": "Database",
+    "check": "Check again",
+    "unreachable": "API unreachable"
+  },
+  "placeholder": "This screen will be built in a later step.",
+  "hero": {
+    "badge": "B&Bs & holiday homes across Italy",
+    "title1": "Stay local.",
+    "title2": "Book direct.",
+    "subtitle": "Handpicked stays booked straight with the host — better prices, zero booking fees, real people.",
+    "trust": {
+      "rating": "4.9 average guest rating",
+      "noFees": "No booking fees",
+      "securePay": "Secure payments",
+      "concierge": "24/7 AI concierge"
+    }
+  },
+  "search": {
+    "where": "Where",
+    "wherePlaceholder": "Search destinations",
+    "checkIn": "Check in",
+    "checkOut": "Check out",
+    "guests": "Guests",
+    "guestsCount_one": "{{count}} guest",
+    "guestsCount_other": "{{count}} guests",
+    "petsCount_one": "{{count}} pet",
+    "petsCount_other": "{{count}} pets",
+    "submit": "Search",
+    "adults": "Adults",
+    "adultsSub": "Ages 13 or above",
+    "children": "Children",
+    "childrenSub": "Ages 2–12",
+    "pets": "Pets",
+    "petsSub": "Bringing a service animal?"
+  },
+  "categories": {
+    "all": "All stays",
+    "seaside": "Seaside",
+    "countryside": "Countryside",
+    "historic": "Historic towns",
+    "mountains": "Mountains",
+    "islands": "Islands",
+    "vineyards": "Vineyards",
+    "lakes": "Lakes",
+    "petFriendly": "Pet friendly"
+  },
+  "featured": {
+    "title": "Stays guests love",
+    "subtitle": "Every price shown is the host’s direct rate — always lower than on booking sites.",
+    "empty": "No stays in this category yet.",
+    "viewAll": "View all {{count}}"
+  },
+  "stay": {
+    "saveVsOta": "Save {{pct}}% booking direct",
+    "save": "Save to wishlist",
+    "topHost": "Top host",
+    "perNight": "night",
+    "tags": {
+      "seaView": "Sea view",
+      "breakfast": "Breakfast included",
+      "pool": "Pool",
+      "cityCentre": "City centre",
+      "aircon": "Air conditioning",
+      "fireplace": "Fireplace",
+      "mountainView": "Mountain view",
+      "lakeView": "Lake view",
+      "parking": "Free parking"
+    },
+    "new": "New"
+  },
+  "why": {
+    "eyebrow": "Why book direct",
+    "title": "Same room. Better price. A host who knows your name.",
+    "subtitle": "Booking sites charge hosts up to 20% commission — and guests pay for it. On Domia you book straight with the property, so the savings stay with you.",
+    "perks": {
+      "bestPrice": {
+        "title": "Best price, guaranteed",
+        "text": "Direct rates are always lower than on Booking.com or Airbnb."
+      },
+      "noFees": {
+        "title": "Zero booking fees",
+        "text": "The price you see is the price you pay. No surprises at checkout."
+      },
+      "talkToHost": {
+        "title": "Talk to your host",
+        "text": "Ask anything before you book and get local tips that no algorithm knows."
+      },
+      "aiConcierge": {
+        "title": "24/7 AI concierge",
+        "text": "Instant answers about check-in, parking or breakfast — in Italian or English."
+      }
+    },
+    "compare": {
+      "sameRoom": "Double room · 1 night",
+      "otaPrice": "Typical booking-site price",
+      "includesFees": "incl. service fees",
+      "directPrice": "Domia direct price",
+      "youSave": "You save",
+      "perNight": "Example per night. Savings vary by property."
+    }
+  },
+  "destinations": {
+    "eyebrow": "Get inspired",
+    "title": "Trending destinations",
+    "stays_one": "{{count}} stay",
+    "stays_other": "{{count}} stays",
+    "items": {
+      "cinqueTerre": "Cinque Terre",
+      "rome": "Rome",
+      "venice": "Venice"
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From dreaming to check-in in three steps",
+    "steps": {
+      "find": {
+        "title": "Find your stay",
+        "text": "Browse independent B&Bs and holiday homes, each with its own personality."
+      },
+      "book": {
+        "title": "Book & pay securely",
+        "text": "Pay safely by card. Your booking is confirmed instantly by email."
+      },
+      "arrive": {
+        "title": "Arrive like a local",
+        "text": "Check-in details, directions and your host’s tips — all on your phone."
+      }
+    }
+  },
+  "ownerCta": {
+    "eyebrow": "For B&B owners",
+    "title": "Your guests. Your website. Your commission.",
+    "subtitle": "Domia gives your property a beautiful booking page, keeps your calendar in sync with Booking.com and Airbnb, and lets AI answer guests while you sleep.",
+    "features": {
+      "site": "Your own branded booking page",
+      "sync": "Sync with Booking.com & Airbnb",
+      "ai": "AI concierge for guest questions",
+      "pricing": "Smart pricing suggestions"
+    },
+    "cta": "List your property",
+    "login": "Owner login",
+    "calc": {
+      "label": "A B&B earning €40,000 a year pays OTAs about",
+      "note": "in commission every year (18% average). Every direct booking keeps that money with you.",
+      "plans": "Plans from €19 / month",
+      "noSetup": "No setup fees",
+      "cancel": "Cancel anytime"
+    }
+  },
+  "footer": {
+    "tagline": "Direct bookings for independent B&Bs and holiday homes. Made in Sardinia.",
+    "guests": "Guests",
+    "hosts": "Hosts",
+    "company": "Domia",
+    "links": {
+      "search": "Find a stay",
+      "myBookings": "My trips",
+      "help": "How it works",
+      "listProperty": "List your property",
+      "plans": "Plans & pricing",
+      "ownerLogin": "Owner login",
+      "about": "About us",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "storefronts": "Hosts & storefronts"
+    }
+  },
+  "searchPage": {
+    "title_one": "{{count}} stay",
+    "title_other": "{{count}} stays",
+    "titleWhere_one": "{{count}} stay in {{where}}",
+    "titleWhere_other": "{{count}} stays in {{where}}",
+    "subtitle": "Direct prices from the host · no booking fees",
+    "emptyTitle": "No stays match your search",
+    "emptyText": "Try another destination or remove some filters.",
+    "sort": "Sort by",
+    "sorts": {
+      "recommended": "Recommended",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "rating": "Top rated",
+      "newest": "Newest"
+    },
+    "filters": {
+      "title": "Filters",
+      "clear": "Clear all",
+      "price": "Price per night",
+      "min": "Min €",
+      "max": "Max €",
+      "go": "Go",
+      "type": "Property type",
+      "stars": "Star rating",
+      "themes": "Themes",
+      "amenities": "Amenities"
+    },
+    "featured": "Featured",
+    "from": "From, per night",
+    "nightsFrom_one": "{{count}} night, from",
+    "nightsFrom_other": "{{count}} nights, from",
+    "noFees": "No booking fees",
+    "see": "See availability"
+  },
+  "authAside": {
+    "guest": {
+      "title": "Italy, booked straight with the people who live there.",
+      "points": [
+        "Lower prices than booking sites",
+        "No booking fees, ever",
+        "Your trips in one place"
+      ]
+    },
+    "owner": {
+      "title": "Fill your rooms without giving away 20%.",
+      "points": [
+        "Your own booking page in minutes",
+        "Calendar synced with Booking.com & Airbnb",
+        "AI concierge answers guests 24/7"
+      ]
+    }
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone",
+    "propertyName": "Property name",
+    "propertyNamePlaceholder": "e.g. Casa del Mare B&B",
+    "pageUrlHint": "Your booking page: {{url}}",
+    "passwordHint": "At least 8 characters, with a letter and a number.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Log in to manage your trips or your property.",
+      "remember": "Keep me logged in",
+      "forgot": "Forgot password?",
+      "submit": "Log in",
+      "noAccount": "New to Domia?",
+      "signupLink": "Create an account",
+      "ownerPrompt": "Own a B&B?"
+    },
+    "signup": {
+      "chooseTitle": "Join Domia",
+      "chooseSubtitle": "How will you use Domia?",
+      "guestCard": {
+        "title": "I’m travelling",
+        "text": "Book stays directly with hosts.",
+        "points": [
+          "Best direct prices",
+          "Manage your trips",
+          "Chat with hosts"
+        ]
+      },
+      "ownerCard": {
+        "title": "I own a B&B or holiday home",
+        "text": "Get direct bookings and manage everything in one place.",
+        "points": [
+          "Your own booking page",
+          "OTA calendar sync",
+          "Plans from €19/month"
+        ]
+      },
+      "guestTitle": "Create your account",
+      "guestSubtitle": "It takes less than a minute.",
+      "ownerTitle": "Tell us about you",
+      "ownerSubtitle": "Create your owner account, then choose a plan.",
+      "guestSubmit": "Create account",
+      "ownerSubmit": "Continue to plans",
+      "haveAccount": "Already have an account?",
+      "termsAgree": "I agree to Domia’s <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we’ll send you a link to choose a new password.",
+      "submit": "Send reset link",
+      "backToLogin": "Back to log in",
+      "sentTitle": "Check your inbox",
+      "sentText": "If an account exists for {{email}}, you’ll receive a reset link within a few minutes.",
+      "devNote": "Development mode: emails are not sent yet — the reset link is printed in the server terminal."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "You’ll be logged out of all other devices.",
+      "newPassword": "New password",
+      "confirm": "Confirm password",
+      "submit": "Update password",
+      "mismatch": "Passwords don’t match.",
+      "success": "Password updated. You can now log in.",
+      "invalid": "This reset link is invalid.",
+      "requestNew": "Request a new link"
+    },
+    "backHome": "Back to home",
+    "or": "Or",
+    "legalNotice": "By continuing, you agree to Domia’s <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+  },
+  "onboarding": {
+    "progress": "Signup progress",
+    "steps": {
+      "account": "Account",
+      "plan": "Plan",
+      "payment": "Payment",
+      "dashboard": "Dashboard",
+      "review": "Review"
+    }
+  },
+  "plans": {
+    "title": "Choose your plan",
+    "subtitle": "Start taking direct bookings today. Upgrade, downgrade or cancel anytime.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save2Months": "2 months free",
+    "popular": "Most popular",
+    "month": "month",
+    "roomsLimit_one": "Up to {{count}} room",
+    "roomsLimit_other": "Up to {{count}} rooms",
+    "roomsUnlimited": "Unlimited rooms",
+    "choose": "Choose {{plan}}",
+    "guarantee": "Prices include VAT · Cancel anytime · Secure payment",
+    "items": {
+      "starter": {
+        "name": "Starter",
+        "tagline": "For small B&Bs getting their first direct bookings."
+      },
+      "professional": {
+        "name": "Professional",
+        "tagline": "Everything to grow direct bookings and save time with AI."
+      },
+      "premium": {
+        "name": "Premium",
+        "tagline": "Full channel management for busy properties."
+      }
+    },
+    "features": {
+      "bookingPage": "Branded booking page",
+      "directBookings": "Unlimited direct bookings",
+      "icalSync": "Booking.com & Airbnb calendar sync (iCal)",
+      "calendar": "Reservation calendar",
+      "stripePayments": "Online card payments",
+      "emailSupport": "Email support",
+      "everythingStarter": "Everything in Starter, plus:",
+      "aiConcierge": "AI concierge (Italian & English)",
+      "smartPricing": "Smart pricing suggestions",
+      "promotions": "Discount codes & campaigns",
+      "guestCrm": "Guest profiles & history",
+      "customBranding": "Custom colours & photos",
+      "everythingProfessional": "Everything in Professional, plus:",
+      "channelManager": "Real-time channel manager",
+      "ratePush": "Push rates to OTAs",
+      "unlimitedRooms": "Unlimited rooms",
+      "prioritySupport": "Priority support"
+    },
+    "year": "year",
+    "perMonthEquiv": "Just {{amount}}/month, billed yearly",
+    "orYearly": "or {{amount}}/year with yearly billing",
+    "propertiesLimit_one": "Up to {{count}} property",
+    "propertiesLimit_other": "Up to {{count}} properties",
+    "propertiesUnlimited": "Unlimited properties"
+  },
+  "checkout": {
+    "title": "Payment details",
+    "changePlan": "Change plan",
+    "testMode": {
+      "title": "Test mode — no real payment",
+      "text": "Use card 4242 4242 4242 4242 with any future date and CVC. 4000 0000 0000 0002 simulates a decline.",
+      "fill": "Fill in test card"
+    },
+    "cardName": "Name on card",
+    "cardNumber": "Card number",
+    "expiry": "Expiry date",
+    "pay": "Pay {{amount}}",
+    "secure": "Payments are encrypted and processed securely.",
+    "summary": "Order summary",
+    "plan": "Plan",
+    "change": "Change",
+    "subtotal": "Subtotal",
+    "vat": "VAT (22%)",
+    "totalToday": "Total today",
+    "renewNote": "Your plan renews automatically ({{cycle}}). You can cancel anytime from Plan & billing.",
+    "errors": {
+      "expiry": "Enter a valid expiry date (MM/YY).",
+      "card_declined": "Your card was declined. Try another card.",
+      "insufficient_funds": "Your card has insufficient funds.",
+      "expired_card": "This card has expired."
+    },
+    "success": {
+      "title": "Payment received!",
+      "text": "Thank you! {{name}} has been submitted for review. Our team usually approves new properties within 24 hours.",
+      "paid": "Amount paid",
+      "renews": "Renews on",
+      "reference": "Reference",
+      "cta": "Track my application"
+    },
+    "yearlySaving": "You save {{amount}} a year with yearly billing"
+  },
+  "owner": {
+    "viewPage": "View booking page"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "setup": {
+      "eyebrow": "Getting started",
+      "title": "Let’s get your first direct booking",
+      "text": "Complete these steps to publish your booking page and start receiving guests.",
+      "progress": "{{done}} of {{total}} done",
+      "items": {
+        "account": "Create your account",
+        "plan": "Choose a plan",
+        "property": "Add property details & location",
+        "rooms": "Add your rooms & prices",
+        "publish": "Publish your booking page",
+        "approved": "Get approved by Domia",
+        "photos": "Upload at least 3 photos",
+        "storefront": "Create your storefront",
+        "storefrontLive": "Publish your storefront"
+      }
+    },
+    "kpi": {
+      "revenue": "Revenue",
+      "bookings": "Bookings",
+      "occupancy": "Occupancy",
+      "direct": "Direct bookings",
+      "saved": "Commission saved",
+      "thisMonth": "This month",
+      "next30": "Next 30 days",
+      "directHint": "Share booked without OTAs",
+      "savedHint": "vs. booking through OTAs"
+    },
+    "revenueTitle": "Revenue",
+    "last12": "Last 12 months",
+    "chartEmpty": "Your revenue will appear here after your first booking",
+    "sourcesTitle": "Booking sources",
+    "sources": {
+      "direct": "Direct",
+      "booking": "Booking.com",
+      "airbnb": "Airbnb"
+    },
+    "sourcesTip": "Tip: share your booking page on Instagram and in your confirmation emails to grow direct bookings.",
+    "arrivals": "Today’s arrivals",
+    "departures": "Today’s departures",
+    "noArrivals": "No arrivals today. New bookings will show up here.",
+    "noDepartures": "No departures today.",
+    "concierge": {
+      "title": "AI concierge",
+      "ready": "Included in your plan. It will answer guest questions about check-in, parking, breakfast and availability.",
+      "upgrade": "Upgrade to Professional to let AI answer guest questions 24/7.",
+      "soon": "Setup available in an upcoming release"
+    },
+    "pageTitle": "Your booking page",
+    "pageText": "Share this link with guests, on social media and in your email signature.",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "planInfo": "{{plan}} plan · renews on {{date}}",
+    "properties": {
+      "manage": "Manage properties",
+      "title": "Your properties ({{count}})",
+      "viewAll": "View all",
+      "empty": "You haven’t added a property yet. The guided setup takes about 10 minutes.",
+      "usage": "{{used}} of {{max}} properties used"
+    }
+  },
+  "languages": {
+    "it": "Italian",
+    "en": "English",
+    "de": "German",
+    "fr": "French",
+    "es": "Spanish"
+  },
+  "application": {
+    "review": {
+      "badge": "Under review",
+      "title": "Your application is being reviewed",
+      "text": "Thanks for joining Domia! Our team is verifying {{name}} to keep the platform safe and trusted for guests.",
+      "steps": {
+        "received": "Application & payment received",
+        "reviewing": "Verification by the Domia team",
+        "decision": "Approval & access to your dashboard"
+      },
+      "eta": "Most applications are approved within 24 hours. You’ll also receive an email as soon as it’s done.",
+      "check": "Check status now",
+      "auto": "This page updates automatically."
+    },
+    "approved": {
+      "badge": "Approved",
+      "title": "Welcome aboard!",
+      "text": "{{name}} has been approved. Your owner dashboard is ready.",
+      "next": {
+        "listing": "Add your property details and rooms",
+        "photos": "Upload at least 3 beautiful photos",
+        "publish": "Publish your page and start getting direct bookings"
+      },
+      "cta": "Go to my dashboard",
+      "redirect_one": "Redirecting in {{count}} second…",
+      "redirect_other": "Redirecting in {{count}} seconds…"
+    },
+    "rejected": {
+      "title": "Application not approved",
+      "text": "Unfortunately we couldn’t approve {{name}} at this time.",
+      "refund": "Your payment has been refunded to the original card."
+    },
+    "suspended": {
+      "title": "Account suspended",
+      "text": "{{name}} is temporarily suspended and not visible to guests."
+    },
+    "reason": "Reason",
+    "contact": "Questions? Our team is happy to help:"
+  },
+  "property": {
+    "sections": "Listing sections",
+    "tabs": {
+      "basics": "Basics",
+      "location": "Location",
+      "photos": "Photos",
+      "amenities": "Amenities",
+      "rooms": "Rooms & prices",
+      "policies": "Policies"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "preview": "Preview",
+    "viewLive": "View live page",
+    "saved": "Changes saved",
+    "unsaved": "Unsaved changes",
+    "publishedToast": "Your property is live on Domia!",
+    "unpublished": "Your property is now hidden from guests",
+    "missing": "Before publishing, complete: {{items}}",
+    "checklistTitle": "Ready to publish",
+    "publishHint": "Complete all steps, then press Publish to appear on the Domia homepage and search.",
+    "liveHint": "Your property is live. Edits are visible to guests immediately.",
+    "checklist": {
+      "basics": "Property type",
+      "description": "Description (80+ characters)",
+      "location": "Address & city",
+      "photos": "At least 3 photos",
+      "rooms": "At least 1 room"
+    },
+    "basics": {
+      "title": "Basics",
+      "text": "What guests see first. Choose the type that best describes your property.",
+      "name": "Property name",
+      "tagline": "Tagline",
+      "taglinePh": "e.g. Boutique rooms 2 minutes from the beach",
+      "taglineHint": "One line shown under your name in search results.",
+      "type": "Property type",
+      "subtype": "Sub-category",
+      "subtypePh": "Select a sub-category",
+      "stars": "Official star rating",
+      "starsN_one": "{{count}} star",
+      "starsN_other": "{{count}} stars",
+      "noStars": "Not rated",
+      "themes": "Themes (shown as filters on the homepage)",
+      "description": "Description",
+      "descriptionPh": "Describe the atmosphere, the rooms, breakfast, the neighbourhood and what makes your place special…",
+      "descriptionMin_one": "{{count}} more character needed",
+      "descriptionMin_other": "{{count}} more characters needed",
+      "languages": "Languages spoken"
+    },
+    "location": {
+      "title": "Location & contact",
+      "text": "Your full address is shown on your page so guests can find you.",
+      "line1": "Street address",
+      "city": "City",
+      "postalCode": "Postal code",
+      "region": "Region",
+      "regionPh": "Select a region",
+      "country": "Country",
+      "contact": "Contact details for guests",
+      "website": "Website"
+    },
+    "amenities": {
+      "title": "Amenities",
+      "text": "{{count}} selected. Guests filter search results by these."
+    },
+    "photos": {
+      "title": "Photos",
+      "text": "{{count}} uploaded. The first photo is your cover. Bright, horizontal photos work best.",
+      "drop": "Drag photos here or click to upload",
+      "rules": "JPG, PNG or WebP · up to 20 MB each · up to 30 photos",
+      "uploading": "Uploading… {{progress}}%",
+      "uploaded_one": "{{count}} photo uploaded",
+      "uploaded_other": "{{count}} photos uploaded",
+      "invalid": "Some files were skipped (only JPG/PNG/WebP up to 20 MB)",
+      "reorderHint": "Drag photos to reorder. The star makes a photo the cover.",
+      "cover": "Cover photo",
+      "makeCover": "Make cover photo",
+      "coverSet": "Cover photo updated",
+      "add": "Add photos",
+      "deleted": "Photo deleted",
+      "deleteTitle": "Delete this photo?",
+      "deleteText": "The photo will be removed from your listing."
+    },
+    "policies": {
+      "title": "Policies & house rules",
+      "text": "Clear rules avoid surprises and bad reviews.",
+      "checkInFrom": "Check-in from",
+      "checkInUntil": "Check-in until",
+      "checkOutUntil": "Check-out until",
+      "cancellation": "Cancellation policy",
+      "rules": "House rules",
+      "childrenAllowed": "Children welcome",
+      "petsAllowed": "Pets allowed",
+      "smokingAllowed": "Smoking allowed",
+      "partiesAllowed": "Parties or events allowed",
+      "houseRules": "Additional house rules",
+      "houseRulesPh": "e.g. Quiet hours from 23:00. Breakfast served 8:00–10:30."
+    }
+  },
+  "cancellation": {
+    "flexible": {
+      "name": "Flexible",
+      "text": "Free cancellation up to 24 hours before check-in."
+    },
+    "moderate": {
+      "name": "Moderate",
+      "text": "Free cancellation up to 5 days before check-in."
+    },
+    "strict": {
+      "name": "Strict",
+      "text": "50% refund up to 14 days before check-in."
+    },
+    "nonRefundable": {
+      "name": "Non-refundable",
+      "text": "Lowest price, no refund after booking."
+    }
+  },
+  "rooms": {
+    "title": "Rooms & prices",
+    "text": "{{types}} room types · {{units}} rooms in total",
+    "add": "Add room",
+    "addTitle": "Add a room",
+    "editTitle": "Edit room",
+    "name": "Room name",
+    "namePh": "e.g. Deluxe double with sea view",
+    "type": "Room type",
+    "maxGuests": "Max guests",
+    "price": "Price per night (€)",
+    "priceHint": "Your direct price.",
+    "otaPrice": "Price on OTAs (€)",
+    "otaPriceHint": "Optional — shows guests how much they save.",
+    "quantity": "Number of identical rooms",
+    "quantityHint": "Counts towards your plan’s room limit.",
+    "size": "Size (m²)",
+    "beds": "Beds",
+    "bedCount": "Number of beds",
+    "addBed": "Add another bed",
+    "description": "Description",
+    "amenities": "Room amenities",
+    "active": "Available for booking",
+    "activeHint": "Inactive rooms are hidden from guests.",
+    "inactive": "Inactive",
+    "guestsN_one": "{{count}} guest",
+    "guestsN_other": "{{count}} guests",
+    "unitsN_one": "{{count}} room",
+    "unitsN_other": "{{count}} rooms",
+    "created": "Room added",
+    "updated": "Room updated",
+    "deleted": "Room deleted",
+    "emptyTitle": "No rooms yet",
+    "emptyText": "Add your first room with its price to appear in search results.",
+    "deleteTitle": "Delete room?",
+    "deleteText": "“{{name}}” will be permanently removed."
+  },
+  "roomTypes": {
+    "single": "Single",
+    "double": "Double",
+    "twin": "Twin",
+    "triple": "Triple",
+    "family": "Family",
+    "suite": "Suite",
+    "apartment": "Apartment",
+    "dorm": "Dormitory",
+    "entirePlace": "Entire place"
+  },
+  "bedTypes": {
+    "single": "Single bed",
+    "double": "Double bed",
+    "queen": "Queen bed",
+    "king": "King bed",
+    "sofaBed": "Sofa bed",
+    "bunk": "Bunk bed"
+  },
+  "amenityGroups": {
+    "popular": "Most popular",
+    "room": "In the room",
+    "kitchen": "Kitchen",
+    "outdoor": "Outdoor & views",
+    "facilities": "Facilities",
+    "services": "Services",
+    "family": "Family",
+    "accessibility": "Accessibility",
+    "safety": "Safety"
+  },
+  "amenities": {
+    "wifi": "Free Wi-Fi",
+    "parking": "Free parking",
+    "pool": "Swimming pool",
+    "aircon": "Air conditioning",
+    "breakfast": "Breakfast",
+    "petFriendly": "Pets allowed",
+    "tv": "TV",
+    "heating": "Heating",
+    "workspace": "Workspace",
+    "hairdryer": "Hairdryer",
+    "safe": "Safe",
+    "minibar": "Minibar",
+    "privateBathroom": "Private bathroom",
+    "balcony": "Balcony",
+    "kitchen": "Kitchen",
+    "kitchenette": "Kitchenette",
+    "coffeeMaker": "Coffee maker",
+    "fridge": "Fridge",
+    "dishwasher": "Dishwasher",
+    "garden": "Garden",
+    "terrace": "Terrace",
+    "bbq": "Barbecue",
+    "seaView": "Sea view",
+    "mountainView": "Mountain view",
+    "beachAccess": "Beach access",
+    "elevator": "Lift",
+    "gym": "Gym",
+    "spa": "Spa & wellness",
+    "restaurant": "Restaurant",
+    "bar": "Bar",
+    "evCharger": "EV charger",
+    "reception24h": "24-hour reception",
+    "airportShuttle": "Airport shuttle",
+    "luggageStorage": "Luggage storage",
+    "laundry": "Laundry",
+    "bikeRental": "Bike rental",
+    "roomService": "Room service",
+    "cribs": "Cots available",
+    "highChair": "High chair",
+    "familyRooms": "Family rooms",
+    "playground": "Playground",
+    "wheelchair": "Wheelchair accessible",
+    "groundFloor": "Ground-floor rooms",
+    "accessibleBathroom": "Accessible bathroom",
+    "smokeAlarm": "Smoke alarm",
+    "firstAid": "First-aid kit",
+    "fireExtinguisher": "Fire extinguisher",
+    "cctvOutside": "CCTV outside"
+  },
+  "propertyPage": {
+    "previewBanner": "Preview — this page isn’t visible to guests yet. Publish it from your owner dashboard.",
+    "notFound": "This property isn’t available",
+    "notFoundText": "It may have been unpublished or the link is wrong.",
+    "browse": "Browse stays",
+    "showAll": "Show all {{count}} photos",
+    "photos": "Photos of {{name}}",
+    "share": "Share",
+    "save": "Save",
+    "reviews_one": "{{count}} review",
+    "reviews_other": "{{count}} reviews",
+    "typeIn": "{{type}} in {{city}}",
+    "upTo_one": "Up to {{count}} guest",
+    "upTo_other": "Up to {{count}} guests",
+    "roomTypes_one": "{{count}} room type",
+    "roomTypes_other": "{{count}} room types",
+    "hostedBy": "Hosted by {{name}}",
+    "hostSince": "On Domia since {{date}}",
+    "bookDirect": "Book direct, no middleman",
+    "about": "About this place",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "offers": "What this place offers",
+    "allAmenities": "Show all {{count}} amenities",
+    "rooms": "Rooms & prices",
+    "noRooms": "Rooms will be available soon.",
+    "select": "Select",
+    "selected": "Selected",
+    "policies": "Things to know",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "until": "Until {{time}}",
+    "location": "Where you’ll be",
+    "openMaps": "Open in Google Maps",
+    "room": "Room",
+    "reserve": "Reserve",
+    "bookingSoon": "Online booking opens very soon. Contact the host directly in the meantime.",
+    "noChargeYet": "You won’t be charged yet",
+    "nights_one": "{{count}} night",
+    "nights_other": "{{count}} nights",
+    "bookingFee": "Booking fee",
+    "total": "Total",
+    "directSave": "You save {{amount}} by booking direct",
+    "bestPrice": "Best price guaranteed when you book direct"
+  },
+  "ownerStatus": {
+    "pending_payment": "Awaiting payment",
+    "pending_review": "Pending review",
+    "active": "Active",
+    "rejected": "Rejected",
+    "suspended": "Suspended"
+  },
+  "userStatus": {
+    "active": "Active",
+    "suspended": "Suspended"
+  },
+  "subStatus": {
+    "none": "None",
+    "active": "Active",
+    "past_due": "Past due",
+    "canceled": "Canceled"
+  },
+  "paymentStatus": {
+    "succeeded": "Succeeded",
+    "failed": "Failed",
+    "refunded": "Refunded"
+  },
+  "audit": {
+    "owner.create": "Owner created",
+    "owner.update": "Owner updated",
+    "owner.approve": "Application approved",
+    "owner.reject": "Application rejected",
+    "owner.suspend": "Account suspended",
+    "owner.reactivate": "Account reactivated",
+    "owner.delete": "Owner deleted",
+    "traveller.suspend": "Traveller suspended",
+    "traveller.activate": "Traveller reactivated",
+    "traveller.delete": "Traveller deleted",
+    "property.hide": "Listing hidden",
+    "property.unhide": "Listing visible again",
+    "property.feature": "Listing featured",
+    "property.unfeature": "Listing un-featured",
+    "category.create": "Category created",
+    "category.update": "Category updated",
+    "category.delete": "Category deleted",
+    "storefront.hide": "Storefront hidden",
+    "storefront.unhide": "Storefront visible again",
+    "storefront.feature": "Storefront featured",
+    "storefront.unfeature": "Storefront un-featured"
+  },
+  "admin": {
+    "approve": "Approve",
+    "approveAnyway": "Approve anyway",
+    "reject": "Reject",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "review": "Review",
+    "view": "View",
+    "reason": "Reason (visible to the owner)",
+    "reasonHint": "At least 5 characters.",
+    "overview": {
+      "title": "Platform overview",
+      "subtitle": "Everything happening on Domia at a glance.",
+      "pending": "Pending approval",
+      "pendingHint": "Owners waiting for review",
+      "owners": "B2B owners",
+      "ownersHint": "{{count}} active",
+      "mrr": "MRR",
+      "mrrHint": "{{count}} paying & complimentary plans",
+      "revenue": "Revenue",
+      "revenueHint": "All-time plan payments",
+      "live": "Published listings",
+      "liveHint": "{{count}} drafts",
+      "travellers": "Travellers",
+      "travellersHint": "Registered guests",
+      "queue": "Approval queue",
+      "viewAll": "View all",
+      "queueEmpty": "All caught up",
+      "queueEmptyText": "No applications are waiting for review.",
+      "submitted": "submitted {{date}}",
+      "planMix": "Active plans",
+      "signups": "New owner sign-ups · last 30 days",
+      "today": "Today",
+      "recentPayments": "Recent payments"
+    },
+    "owners": {
+      "title": "B2B owners",
+      "subtitle": "Approve applications, manage accounts, plans and listings.",
+      "add": "Add B2B owner",
+      "addTitle": "Add B2B owner",
+      "editTitle": "Edit B2B owner",
+      "create": "Create owner",
+      "all": "All",
+      "search": "Search name, email, property…",
+      "allPlans": "All plans",
+      "complimentary": "Complimentary",
+      "cols": {
+        "owner": "Owner",
+        "property": "Property",
+        "plan": "Plan",
+        "status": "Status",
+        "listing": "Listing",
+        "joined": "Joined"
+      },
+      "emptyTitle": "No B2B owners found",
+      "emptyText": "New owners appear here when they sign up, or add one yourself.",
+      "emptySearch": "Try a different search or filter.",
+      "back": "All B2B owners",
+      "reviewBanner": "Submitted on {{date}}. Check the details below, then approve or reject the application.",
+      "approvedToast": "Owner approved — they can now access their dashboard",
+      "rejectedToast": "Application rejected and payment refunded",
+      "suspendedToast": "Account suspended — listing hidden from guests",
+      "reactivatedToast": "Account reactivated",
+      "createdToast": "B2B owner created",
+      "updatedToast": "Changes saved",
+      "deletedToast": "Owner and all their data deleted",
+      "notesSaved": "Notes saved",
+      "rejectTitle": "Reject application",
+      "rejectText": "The owner will see this reason and their payment will be refunded.",
+      "rejectPresets": [
+        "Property details could not be verified",
+        "Incomplete or incorrect business information",
+        "Property does not meet Domia quality standards",
+        "Duplicate account"
+      ],
+      "suspendTitle": "Suspend account",
+      "suspendText": "The listing will be hidden from guests and the owner will lose dashboard access until reactivated.",
+      "deleteTitle": "Delete B2B owner permanently?",
+      "deleteText": "This deletes {{name}}, the owner login, the listing, rooms, photos and payment history. This cannot be undone.",
+      "deleteConfirm": "Delete permanently",
+      "form": {
+        "account": "Login & contact",
+        "business": "Business & plan",
+        "passwordHint": "Share it securely with the owner. They can change it later.",
+        "newPassword": "New password",
+        "newPasswordHint": "Leave empty to keep the current password. Setting one logs the owner out of all devices.",
+        "generate": "Generate secure password",
+        "status": "Account status",
+        "plan": "Plan",
+        "noPlan": "No plan",
+        "cycle": "Billing cycle",
+        "planNote": "Plans set here are complimentary (no payment). Owners without a plan must pay at first login.",
+        "notes": "Internal notes",
+        "notesHint": "Only visible to the Domia team."
+      },
+      "detail": {
+        "property": "Property",
+        "openPage": "Open page",
+        "noProperty": "No listing yet",
+        "noPropertyText": "The owner hasn’t started their listing.",
+        "noPhotos": "No photos uploaded yet.",
+        "listing": "Listing",
+        "photos": "Photos",
+        "rooms": "Room types",
+        "priceFrom": "Price from",
+        "payments": "Payments",
+        "activity": "Activity",
+        "noActivity": "No admin activity yet.",
+        "account": "Account",
+        "joined": "Joined",
+        "lastLogin": "Last login",
+        "slug": "Booking page",
+        "subscription": "Subscription",
+        "subStatus": "Status",
+        "billing": "Billing",
+        "notesPh": "Add internal notes about this owner…",
+        "propertiesTitle": "Properties ({{count}})"
+      },
+      "noListings": "No properties",
+      "listingsLive": "{{live}} of {{total}} live"
+    },
+    "properties": {
+      "title": "Properties",
+      "subtitle": "All listings on Domia. Feature the best ones or hide listings that break the rules.",
+      "search": "Search name, city…",
+      "filters": {
+        "all": "All",
+        "published": "Published",
+        "draft": "Drafts",
+        "featured": "Featured",
+        "hidden": "Hidden"
+      },
+      "from": "From",
+      "updated": "Updated",
+      "empty": "No properties found",
+      "photos_one": "{{count}} photo",
+      "photos_other": "{{count}} photos",
+      "live": "Live",
+      "notLive": "Published, not live",
+      "hidden": "Hidden by admin",
+      "featured": "Featured",
+      "hide": "Hide from guests",
+      "unhide": "Make visible",
+      "feature": "Feature",
+      "unfeature": "Remove feature",
+      "hiddenToast": "Listing hidden from guests",
+      "unhiddenToast": "Listing visible again",
+      "featureToast": "Featured status updated"
+    },
+    "travellers": {
+      "title": "Travellers",
+      "subtitle": "Guest accounts registered on Domia.",
+      "search": "Search name or email…",
+      "name": "Traveller",
+      "empty": "No travellers found",
+      "suspendedToast": "Traveller suspended",
+      "activatedToast": "Traveller reactivated",
+      "deletedToast": "Traveller deleted",
+      "deleteTitle": "Delete traveller?",
+      "deleteText": "The account {{email}} will be permanently deleted."
+    },
+    "categories": {
+      "title": "Categories",
+      "subtitle": "Property types with sub-categories, and themes shown on the homepage.",
+      "types": "Property types",
+      "typesHint": "Owners pick a type and sub-category for their listing. Guests filter search by them.",
+      "themes": "Themes",
+      "themesHint": "Shown as icon chips on the homepage. Owners can tag up to 8.",
+      "addType": "Add type",
+      "addSub": "Add sub-category",
+      "addTheme": "Add theme",
+      "edit": "Edit category",
+      "nameIt": "Name (Italian)",
+      "nameEn": "Name (English)",
+      "icon": "Icon",
+      "active": "Active",
+      "activeHint": "Inactive categories are hidden from owners and guests.",
+      "inactive": "Inactive",
+      "usage_one": "{{count}} listing",
+      "usage_other": "{{count}} listings",
+      "saved": "Category saved",
+      "deleted": "Category deleted",
+      "deleteTitle": "Delete category?",
+      "deleteText": "“{{name}}” will be deleted. Categories used by listings can’t be deleted — deactivate them instead."
+    },
+    "payments": {
+      "title": "Payments",
+      "subtitle": "All plan payments from B2B owners (test mode).",
+      "empty": "No payments yet",
+      "date": "Date",
+      "card": "Card",
+      "status": "Status",
+      "amount": "Amount",
+      "reference": "Reference",
+      "deleted": "Deleted owner",
+      "count_one": "{{count}} payment",
+      "count_other": "{{count}} payments",
+      "failedHint": "Declined card attempts"
+    },
+    "audit": {
+      "title": "Audit log",
+      "subtitle": "Every action taken by the Domia team, for accountability.",
+      "search": "Search action, admin, target…",
+      "action": "Action",
+      "target": "Target",
+      "actor": "By",
+      "details": "Details",
+      "empty": "No activity yet"
+    }
+  },
+  "adminLogin": {
+    "eyebrow": "Domia Super Admin",
+    "title": "Admin sign in",
+    "subtitle": "Manage B2B owners, approvals, properties and platform settings.",
+    "submit": "Sign in to admin",
+    "notAdmin": "This account doesn’t have Super Admin access.",
+    "signedInAs": "You’re signed in as {{email}}, which isn’t an admin account.",
+    "goBack": "Go to my area",
+    "restricted": "Restricted area · all actions are recorded in the audit log.",
+    "backToSite": "Back to Domia"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "nameShort": "Must be at least 2 characters.",
+    "nameLong": "Must be at most 60 characters.",
+    "nameLetters": "Use letters only (spaces, apostrophes and hyphens are allowed).",
+    "email": "Enter a valid email address, e.g. name@example.com.",
+    "emailTaken": "This email is already registered. Log in instead?",
+    "passwordShort": "Password must be at least 8 characters.",
+    "passwordLong": "Password must be at most 128 characters.",
+    "passwordLetter": "Password must contain at least one letter.",
+    "passwordNumber": "Password must contain at least one number.",
+    "propertyRequired": "Enter your property name.",
+    "propertyShort": "Property name must be at least 2 characters.",
+    "propertyLong": "Property name must be at most 120 characters.",
+    "propertyLetters": "Property name must contain letters.",
+    "phoneRequired": "Enter your phone number.",
+    "phoneCountry": "Select a country.",
+    "phoneTooShort": "This number is too short for {{country}}.",
+    "phoneTooLong": "This number is too long for {{country}}.",
+    "phoneInvalid": "This isn’t a valid phone number for {{country}}.",
+    "phoneTaken": "This phone number is already registered with another account.",
+    "phoneOk": "Valid number — available.",
+    "checking": "Checking…",
+    "terms": "Please accept the Terms of Service and Privacy Policy to continue.",
+    "fixErrors": "Please fix the highlighted fields."
+  },
+  "phone": {
+    "selectCountry": "Select country code",
+    "searchCountry": "Search country or code",
+    "noCountry": "No country found",
+    "hint": "Choose your country, then enter your number without the country code."
+  },
+  "legal": {
+    "version": "Version {{version}}",
+    "updated": "Last updated {{date}}",
+    "print": "Print / save PDF",
+    "see": {
+      "terms": "Read the Terms of Service",
+      "privacy": "Read the Privacy Policy"
+    },
+    "contents": "Contents",
+    "questions": "Questions about this document? Write to legal@domia.app",
+    "backToTop": "Back to top"
+  },
+  "consent": {
+    "title": "Legal consent",
+    "column": "Terms",
+    "pageTitle": "Consents",
+    "pageSubtitle": "Who opened the Terms of Service and Privacy Policy, and who accepted them at signup.",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "status": {
+      "accepted": "Accepted",
+      "outdated": "Old version",
+      "missing": "Not accepted"
+    },
+    "acceptedText": "Accepted Terms v{{version}} and Privacy Policy at signup on {{date}}.",
+    "outdatedText": "Accepted v{{version}} on {{date}} — the current version is v{{current}}.",
+    "missingText": "No acceptance on record (account created by an admin or before consent tracking).",
+    "termsViews": "Terms page views",
+    "privacyViews": "Privacy page views",
+    "lastViewed": "Last viewed",
+    "neverViewed": "Never opened",
+    "ip": "IP address",
+    "device": "Browser",
+    "timeline": "Timeline",
+    "event": {
+      "view": "Viewed {{doc}}",
+      "accept": "Accepted {{doc}}"
+    },
+    "source": {
+      "signup-owner": "from owner signup",
+      "signup-guest": "from traveller signup",
+      "footer": "from footer",
+      "admin": "from admin",
+      "direct": "direct link"
+    },
+    "filter": {
+      "all": "All events",
+      "accept": "Acceptances",
+      "view": "Page views",
+      "allDocs": "All documents"
+    },
+    "stats": {
+      "acceptances": "Acceptances",
+      "currentVersion": "Current version v{{version}}",
+      "usersAccepted": "Users on current version",
+      "usersHint": "{{count}} without a current acceptance",
+      "termsViews": "Terms page views",
+      "privacyViews": "{{count}} Privacy page views",
+      "views30d": "Views (30 days)",
+      "visitors30d": "{{count}} unique visitors"
+    },
+    "cols": {
+      "event": "Event",
+      "user": "User",
+      "source": "Source",
+      "when": "When"
+    },
+    "anonymous": "Anonymous visitor",
+    "search": "Search by name or email",
+    "empty": "No consent events yet"
+  },
+  "properties": {
+    "title": "Properties",
+    "subtitle": "All your hotels, B&Bs and apartments. Each one has its own rooms, photos and booking page.",
+    "add": "Add property",
+    "addFirst": "Add your first property",
+    "backToList": "All properties",
+    "setupIncomplete": "You haven’t finished setting up this property yet. The guided setup walks you through the remaining steps.",
+    "continueSetup": "Continue setup",
+    "continue": "Continue",
+    "unlimited": "∞",
+    "limitReached": "Your plan includes up to {{max}} properties. Upgrade your plan to add more.",
+    "limitBanner": "You’ve used all {{max}} properties included in your plan. Upgrade to add more.",
+    "deleted": "“{{name}}” was deleted.",
+    "deleteTitle": "Delete property",
+    "deleteText": "This permanently deletes “{{name}}”, its rooms and photos, and takes its booking page offline. This can’t be undone.",
+    "search": "Search by name, city or type",
+    "noMatch": "No properties match your filters.",
+    "status": {
+      "hidden": "Hidden by Domia",
+      "setup": "Setup in progress"
+    },
+    "filter": {
+      "all": "All",
+      "published": "Published",
+      "draft": "Drafts"
+    },
+    "stats": {
+      "total": "Properties",
+      "published": "Live",
+      "publishedHint": "Visible to travellers",
+      "drafts": "Drafts",
+      "draftsHint": "Not visible yet",
+      "plan": "{{plan}} plan usage",
+      "properties": "Properties",
+      "rooms": "Rooms (all properties)"
+    },
+    "cols": {
+      "property": "Property",
+      "type": "Type",
+      "location": "Location",
+      "rooms": "Rooms",
+      "from": "From / night",
+      "status": "Status"
+    },
+    "empty": {
+      "title": "Let’s add your first property",
+      "text": "A guided setup takes about 10 minutes. You can save and come back at any time.",
+      "steps": [
+        "Choose the type and describe your property",
+        "Add the address and photos",
+        "Add rooms with prices",
+        "Review and publish your booking page"
+      ]
+    },
+    "unitsN_one": "{{count}} room",
+    "unitsN_other": "{{count}} rooms",
+    "typesN_one": "{{count}} room type",
+    "typesN_other": "{{count}} room types"
+  },
+  "wizard": {
+    "continue": "Save & continue",
+    "createAndContinue": "Create & continue",
+    "toReview": "Save & review",
+    "created": "Property created — let’s keep going.",
+    "stepOf": "Step {{step}} of {{total}}",
+    "newTitle": "Add a new property",
+    "setupTitle": "Set up {{name}}",
+    "saveExit": "Save & exit",
+    "photosHint_one": "Add {{count}} more photo to be able to publish",
+    "photosHint_other": "Add {{count}} more photos to be able to publish",
+    "roomsHint": "Add at least one room to be able to publish",
+    "finishedPublished": "“{{name}}” is live! 🎉",
+    "finishedDraft": "“{{name}}” saved as a draft.",
+    "review": {
+      "step": "Review & publish",
+      "title": "Review & publish",
+      "text": "Check everything looks right. You can publish now or keep it as a draft and publish later.",
+      "guests": "Max guests",
+      "fix": "Fix",
+      "ready": "Everything is ready. Publishing makes this property visible on Domia straight away.",
+      "notReady": "A few things are missing before you can publish. You can still save it as a draft and finish later.",
+      "saveDraft": "Save as draft & finish",
+      "publish": "Publish now"
+    }
+  },
+  "sf": {
+    "title": "Storefronts",
+    "subtitle": "Your own branded websites. Each storefront groups properties under one name, with its own carousel, about and contact page.",
+    "nav": "Hosts",
+    "create": "New storefront",
+    "createFirst": "Create your storefront",
+    "createHint": "Another brand, area or collection of stays",
+    "created": "Storefront created — now add your carousel images",
+    "saved": "Changes saved",
+    "back": "All storefronts",
+    "manage": "Manage",
+    "view": "View storefront",
+    "preview": "Preview",
+    "copyLink": "Copy link",
+    "visit": "Visit storefront",
+    "verified": "Verified host",
+    "publish": "Publish storefront",
+    "unpublish": "Unpublish",
+    "publishedToast": "Your storefront is live 🎉",
+    "unpublishedToast": "Storefront unpublished — it's no longer public",
+    "completeFirst": "Complete the checklist to publish",
+    "readyToPublish": "Everything's ready — publish your storefront!",
+    "checklistTitle": "Publish checklist",
+    "setupProgress": "Setup progress",
+    "sections": "Storefront sections",
+    "deleted": "“{{name}}” deleted",
+    "noCarousel": "No carousel images yet",
+    "unassigned_one": "{{count}} property isn't in any storefront yet.",
+    "unassigned_other": "{{count}} properties aren't in any storefront yet.",
+    "assignNow": "Assign them",
+    "needStorefront": "Create your storefront first — your properties will be listed in it.",
+    "storefrontFirst": "Start by creating your storefront: it's your own website where all your properties are listed.",
+    "col": "Storefront",
+    "filterBy": "Filter by storefront",
+    "allStorefronts": "All storefronts",
+    "noStorefront": "Not in a storefront",
+    "assign": "Assign storefront",
+    "status": {
+      "draft": "Draft",
+      "published": "Live",
+      "hidden": "Hidden by Domia"
+    },
+    "stats": {
+      "stays": "Stays",
+      "images": "Images",
+      "messages": "Messages"
+    },
+    "card": {
+      "featured": "Featured",
+      "from": "from",
+      "stays_one": "{{count}} stay",
+      "stays_other": "{{count}} stays"
+    },
+    "checklist": {
+      "basics": "Name your storefront",
+      "about": "Write your story (About)",
+      "location": "Add your location",
+      "contact": "Add a phone, WhatsApp or email",
+      "slides": "Upload at least 1 carousel image"
+    },
+    "empty": {
+      "title": "Create your storefront",
+      "text": "A storefront is your own website on Domia — like a channel for your B&B. Guests land on it, browse all your stays, read your story and contact you directly.",
+      "perks": {
+        "carousel": "A full-width carousel with your own photos",
+        "site": "About, contact and your own footer",
+        "properties": "All your properties, with search & filters",
+        "share": "One link to share on Instagram & emails"
+      }
+    },
+    "new": {
+      "title": "New storefront",
+      "text": "Start with the essentials — you'll add images, your story and contact details next.",
+      "submit": "Create & continue",
+      "preview": "Live preview",
+      "steps": {
+        "create": "Name, address & colour",
+        "carousel": "Upload carousel images",
+        "about": "Tell your story",
+        "contact": "Contact details",
+        "publish": "Publish & share"
+      }
+    },
+    "form": {
+      "name": "Storefront name",
+      "namePh": "e.g. Casa Sole B&B",
+      "slug": "Web address",
+      "slugHint": "Your storefront's link — short, lowercase, easy to share.",
+      "slugChange": "Changing the address breaks links you've already shared.",
+      "tagline": "Tagline",
+      "taglinePh": "e.g. Sea-view rooms in the heart of Cagliari",
+      "taglineHint": "Shown under your name and in the carousel.",
+      "city": "City",
+      "region": "Region",
+      "accent": "Brand colour",
+      "accentHint": "Used for buttons and highlights on your storefront.",
+      "custom": "Custom"
+    },
+    "welcome": {
+      "title": "“{{name}}” is created!",
+      "text": "Next: upload carousel images, write your About and add contact details. Publish when the checklist is complete."
+    },
+    "tabs": {
+      "stays": "Stays",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "tabs2": {
+      "branding": "Branding",
+      "carousel": "Carousel",
+      "about": "About",
+      "contact": "Location & contact",
+      "properties": "Properties",
+      "messages": "Messages"
+    },
+    "branding": {
+      "text": "Name, web address, logo and colours of your storefront."
+    },
+    "logo": {
+      "label": "Logo",
+      "hint": "Square image, at least 256×256 px. Without a logo we show your initials.",
+      "upload": "Upload logo",
+      "change": "Change logo",
+      "updated": "Logo updated"
+    },
+    "carousel": {
+      "text": "The big images at the top of your storefront. Upload, caption and reorder them any time — the first image is also your cover.",
+      "max": "Up to {{max}} carousel images",
+      "uploaded_one": "Image uploaded",
+      "uploaded_other": "{{count}} images uploaded",
+      "drop": "Drag images here",
+      "dropHint": "JPG, PNG or WebP · max 5 MB each · landscape works best (1920×1080)",
+      "choose": "Choose images",
+      "first": "Cover",
+      "moveLeft": "Move earlier",
+      "moveRight": "Move later",
+      "previewLabel": "Hero preview",
+      "title": "Headline",
+      "subtitle": "Sub-headline",
+      "titlePh": "Headline (optional)",
+      "subtitlePh": "Sub-headline (optional)",
+      "addCaption": "Add headline & text"
+    },
+    "about": {
+      "text": "Tell guests who you are and what makes your place special.",
+      "label": "Your story",
+      "ph": "We're a family-run B&B in the old town…",
+      "min_one": "{{count}} more character to go",
+      "min_other": "{{count}} more characters to go",
+      "highlights": "Highlights",
+      "highlightPh": "e.g. Breakfast included",
+      "add": "Add",
+      "highlightHint": "Up to 8 short selling points, shown as badges.",
+      "established": "Since (year)",
+      "languages": "Languages spoken",
+      "stays": "Stays",
+      "based": "Based in",
+      "empty": "This host hasn't written their story yet.",
+      "more": "Read more",
+      "less": "Show less",
+      "why": {
+        "noFees": "Book direct: no booking-platform fees",
+        "secure": "Secure payments",
+        "direct": "Talk to the host directly"
+      }
+    },
+    "contactEdit": {
+      "text": "Where you are and how guests can reach you. Shown on your storefront's Contact section and footer.",
+      "location": "Location",
+      "address": "Address",
+      "postalCode": "Postal code",
+      "details": "Contact details",
+      "detailsHint": "Add at least a phone, WhatsApp or email.",
+      "hoursPh": "e.g. Every day 8:00–22:00",
+      "socials": "Social profiles"
+    },
+    "props": {
+      "text": "Properties listed in this storefront. Guests can search and filter them on your storefront.",
+      "add": "Add property",
+      "empty": "No properties yet",
+      "emptyText": "Add your first property to this storefront — it will appear in its Stays section once published.",
+      "moveTo": "Move to…",
+      "moved": "“{{name}}” moved"
+    },
+    "msg": {
+      "text": "Messages guests send from your storefront's contact form.",
+      "all": "All",
+      "unread": "Unread",
+      "empty": "No messages yet",
+      "noUnread": "You're all caught up",
+      "emptyText": "When guests write to you from your storefront, their messages appear here.",
+      "reply": "Reply by email",
+      "call": "Call",
+      "markRead": "Mark as read",
+      "markUnread": "Mark as unread",
+      "re": "your enquiry",
+      "deleteTitle": "Delete message?",
+      "deleteText": "This message will be permanently removed."
+    },
+    "danger": {
+      "title": "Delete storefront",
+      "text": "Permanently removes this storefront, its images and messages.",
+      "notEmpty_one": "Move or delete its {{count}} property first.",
+      "notEmpty_other": "Move or delete its {{count}} properties first.",
+      "delete": "Delete storefront",
+      "confirm": "“{{name}}” and its carousel images and messages will be permanently deleted."
+    },
+    "picker": {
+      "label": "Storefront",
+      "none": "You don't have a storefront yet.",
+      "hint": "The storefront this property is listed in."
+    },
+    "dash": {
+      "title_one": "Your storefront",
+      "title_other": "Your storefronts ({{count}})",
+      "emptyTitle": "Create your storefront",
+      "emptyText": "Your own website on Domia: a carousel with your photos, your story, contact details and all your properties — with one link to share.",
+      "unread_one": "{{count}} new message",
+      "unread_other": "{{count}} new messages"
+    },
+    "home": {
+      "eyebrow": "Book direct with hosts",
+      "title": "Meet our hosts",
+      "subtitle": "Explore each host's own storefront — their story, their stays, no middlemen.",
+      "viewAll": "All hosts"
+    },
+    "directory": {
+      "eyebrow": "Hosts on Domia",
+      "title": "Every host, their own place",
+      "text": "Browse local B&Bs and boutique hotels, visit their storefront and book directly.",
+      "searchPh": "Search by name or city",
+      "count_one": "{{count}} host",
+      "count_other": "{{count}} hosts",
+      "empty": "No hosts found",
+      "emptyText": "Try another name or city.",
+      "sorts": {
+        "recommended": "Recommended",
+        "newest": "Newest",
+        "name": "Name A–Z"
+      }
+    },
+    "page": {
+      "explore": "Explore stays",
+      "contactUs": "Contact us",
+      "prevSlide": "Previous image",
+      "nextSlide": "Next image",
+      "slideN": "Image {{n}}",
+      "pause": "Pause",
+      "play": "Play",
+      "share": "Share",
+      "linkCopied": "Link copied",
+      "message": "Message",
+      "seeStays": "See stays",
+      "reviewsN_one": "{{count}} review",
+      "reviewsN_other": "{{count}} reviews",
+      "since": "Since {{year}}",
+      "staysTitle": "Our stays",
+      "staysText": "Search and filter every stay by {{name}}.",
+      "aboutTitle": "About {{name}}",
+      "contactTitle": "Get in touch",
+      "contactText": "Questions about a stay or special requests? We usually reply within a few hours.",
+      "previewBanner": "Preview — this storefront isn't public yet.",
+      "edit": "Edit",
+      "notFound": "Storefront not found",
+      "browseOthers": "Browse other hosts",
+      "titleSuffix": "Book direct",
+      "sections": "Storefront sections",
+      "backToTop": "Back to top"
+    },
+    "explore": {
+      "searchPh": "Search stays by name or place",
+      "filters": "Filters",
+      "sort": "Sort by",
+      "guests": "Guests",
+      "anyGuests": "Any guests",
+      "guestsN_one": "{{count}} guest",
+      "guestsN_other": "{{count}} guests",
+      "reset": "Reset",
+      "allLocations": "All locations",
+      "resultsN_one": "{{count}} stay",
+      "resultsN_other": "{{count}} stays",
+      "clearAll": "Clear all",
+      "price": "Price per night",
+      "priceRange": "Stays here range from {{min}} to {{max}}",
+      "min": "Min",
+      "max": "Max",
+      "type": "Type of place",
+      "stars": "Star rating",
+      "themes": "Themes",
+      "amenities": "Amenities",
+      "showN_one": "Show {{count}} stay",
+      "showN_other": "Show {{count}} stays",
+      "showMore": "Show more ({{count}})",
+      "noMatch": "No stays match your search",
+      "noMatchText": "Try removing a filter or searching for something else.",
+      "comingSoon": "New stays coming soon",
+      "comingSoonText": "This host is preparing their listings. Contact them directly for availability."
+    },
+    "contact": {
+      "call": "Call us",
+      "emailUs": "Email",
+      "website": "Website",
+      "hours": "Opening hours",
+      "address": "Address",
+      "directions": "Get directions",
+      "map": "Map",
+      "waText": "Hi {{name}}, I'd like some information about a stay.",
+      "formTitle": "Send a message",
+      "formText": "Ask about availability, prices or anything else.",
+      "name": "Your name",
+      "email": "Email",
+      "phone": "Phone",
+      "property": "Property",
+      "anyProperty": "Any / not sure",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "guests": "Guests",
+      "message": "Message",
+      "messagePh": "Hello! We're interested in…",
+      "privacy": "Your details are only shared with this host.",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sentTitle": "Message sent!",
+      "sentText": "Thanks — the host will get back to you by email soon.",
+      "another": "Send another message",
+      "previewDisabled": "The contact form is available once the storefront is published."
+    },
+    "footer": {
+      "explore": "Explore",
+      "contact": "Contact",
+      "rights": "All rights reserved",
+      "poweredBy": "Powered by"
+    },
+    "admin": {
+      "title": "Storefronts",
+      "subtitle": "Every owner's storefront. Open one to see its details and the properties inside it.",
+      "search": "Search name, address, city, email",
+      "owner": "Owner",
+      "stays": "Stays",
+      "empty": "No storefronts found",
+      "details": "Details",
+      "back": "All storefronts",
+      "business": "Business",
+      "contactPerson": "Contact person",
+      "activity": "Activity",
+      "created": "Created",
+      "published": "First published",
+      "images": "Carousel images",
+      "unreadN": "{{count}} unread",
+      "propertiesIn_one": "Properties in this storefront ({{count}})",
+      "propertiesIn_other": "Properties in this storefront ({{count}})",
+      "ownerStorefronts_one": "Storefront ({{count}})",
+      "ownerStorefronts_other": "Storefronts ({{count}})",
+      "noneForOwner": "This owner hasn't created a storefront yet",
+      "statLabel": "Live storefronts",
+      "statHint_one": "{{count}} draft",
+      "statHint_other": "{{count}} drafts"
+    }
+  }
+}

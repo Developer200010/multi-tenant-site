@@ -1,0 +1,41 @@
+import api from './api';
+
+const data = (r) => r.data;
+
+export const authApi = {
+  registerGuest: (body) => api.post('/auth/register/guest', body).then(data),
+  registerOwner: (body) => api.post('/auth/register/owner', body).then(data),
+  login: (body) => api.post('/auth/login', body).then(data),
+  checkAvailability: (body) => api.post('/auth/check-availability', body).then(data),
+  logout: () => api.post('/auth/logout'),
+  me: () => api.get('/auth/me').then(data),
+  updateMe: (body) => api.patch('/auth/me', body).then(data),
+  forgotPassword: (email) => api.post('/auth/forgot-password', { email }).then(data),
+  resetPassword: (token, password) => api.post('/auth/reset-password', { token, password }).then(data),
+};
+
+export const billingApi = {
+  plans: () => api.get('/billing/plans').then(data),
+  checkout: (body) => api.post('/billing/checkout', body).then(data),
+};
+
+export const ownerApi = {
+  dashboard: () => api.get('/owner/dashboard').then(data),
+  acknowledgeApproval: () => api.post('/owner/acknowledge-approval').then(data),
+};
+
+// Where each role lands after login. Owners move through: plan → review → approved screen → dashboard.
+export function homeFor(user, tenant) {
+  if (!user) return '/';
+  if (user.role === 'superadmin') return '/super-admin';
+  if (user.role === 'owner') {
+    const status = tenant?.status;
+    if (status === 'pending_payment') return '/onboarding/plan';
+    if (status === 'active') {
+      if (tenant.subscription?.status !== 'active') return '/onboarding/plan';
+      return tenant.review?.acknowledgedAt ? '/owner' : '/onboarding/status';
+    }
+    return '/onboarding/status'; // pending_review, rejected, suspended
+  }
+  return '/';
+}

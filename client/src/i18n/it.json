@@ -1,0 +1,1676 @@
+{
+  "app": {
+    "name": "Domia"
+  },
+  "nav": {
+    "superAdmin": "Super Admin",
+    "owner": "Proprietario",
+    "guest": "Ospite",
+    "dashboard": "Dashboard",
+    "tenants": "Strutture e proprietari",
+    "users": "Utenti",
+    "bookings": "Prenotazioni",
+    "calendar": "Calendario",
+    "guests": "Ospiti",
+    "property": "La mia struttura",
+    "pricing": "Prezzi",
+    "promotions": "Promozioni",
+    "otaSync": "Sincronizzazione OTA",
+    "concierge": "Concierge AI",
+    "billing": "Piano e fatturazione",
+    "myBookings": "I miei viaggi",
+    "propertyPage": "Pagina struttura",
+    "login": "Accedi",
+    "signup": "Registrati",
+    "logout": "Esci",
+    "account": "Menu account",
+    "menu": "Menu",
+    "listProperty": "Pubblica la tua struttura",
+    "ownerDashboard": "Dashboard proprietario",
+    "b2bOwners": "Proprietari B2B",
+    "properties": "Strutture",
+    "travellers": "Viaggiatori",
+    "categories": "Categorie",
+    "payments": "Pagamenti",
+    "audit": "Registro attività",
+    "consents": "Consensi",
+    "register": "Registrati",
+    "signIn": "Accedi"
+  },
+  "common": {
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "back": "Indietro",
+    "close": "Chiudi",
+    "loading": "Caricamento…",
+    "language": "Lingua",
+    "soon": "Presto",
+    "actions": "Azioni",
+    "confirm": "Conferma",
+    "pageOf": "Pagina {{page}} di {{pages}} · {{total}} risultati",
+    "prev": "Pagina precedente",
+    "next": "Pagina successiva",
+    "typeToConfirm": "Scrivi {{text}} per confermare"
+  },
+  "health": {
+    "title": "Stato del sistema",
+    "api": "API",
+    "database": "Database",
+    "check": "Ricontrolla",
+    "unreachable": "API non raggiungibile"
+  },
+  "placeholder": "Questa schermata verrà realizzata in uno step successivo.",
+  "hero": {
+    "badge": "B&B e case vacanza in tutta Italia",
+    "title1": "Vivi il luogo.",
+    "title2": "Prenota diretto.",
+    "subtitle": "Strutture selezionate, prenotate direttamente con l’host: prezzi migliori, zero commissioni, persone vere.",
+    "trust": {
+      "rating": "Valutazione media 4,9",
+      "noFees": "Nessuna commissione",
+      "securePay": "Pagamenti sicuri",
+      "concierge": "Concierge AI 24/7"
+    }
+  },
+  "search": {
+    "where": "Dove",
+    "wherePlaceholder": "Cerca destinazioni",
+    "checkIn": "Arrivo",
+    "checkOut": "Partenza",
+    "guests": "Ospiti",
+    "guestsCount_one": "{{count}} ospite",
+    "guestsCount_other": "{{count}} ospiti",
+    "petsCount_one": "{{count}} animale",
+    "petsCount_other": "{{count}} animali",
+    "submit": "Cerca",
+    "adults": "Adulti",
+    "adultsSub": "Dai 13 anni in su",
+    "children": "Bambini",
+    "childrenSub": "Da 2 a 12 anni",
+    "pets": "Animali",
+    "petsSub": "Viaggi con un animale di assistenza?"
+  },
+  "categories": {
+    "all": "Tutte",
+    "seaside": "Mare",
+    "countryside": "Campagna",
+    "historic": "Borghi e città d’arte",
+    "mountains": "Montagna",
+    "islands": "Isole",
+    "vineyards": "Vigneti",
+    "lakes": "Laghi",
+    "petFriendly": "Animali ammessi"
+  },
+  "featured": {
+    "title": "Le preferite dagli ospiti",
+    "subtitle": "Ogni prezzo è la tariffa diretta dell’host: sempre più bassa che sui portali.",
+    "empty": "Nessuna struttura in questa categoria per ora.",
+    "viewAll": "Vedi tutte ({{count}})"
+  },
+  "stay": {
+    "saveVsOta": "Risparmi il {{pct}}% prenotando diretto",
+    "save": "Salva nei preferiti",
+    "topHost": "Host top",
+    "perNight": "notte",
+    "tags": {
+      "seaView": "Vista mare",
+      "breakfast": "Colazione inclusa",
+      "pool": "Piscina",
+      "cityCentre": "In centro",
+      "aircon": "Aria condizionata",
+      "fireplace": "Camino",
+      "mountainView": "Vista montagna",
+      "lakeView": "Vista lago",
+      "parking": "Parcheggio gratuito"
+    },
+    "new": "Nuovo"
+  },
+  "why": {
+    "eyebrow": "Perché prenotare diretto",
+    "title": "Stessa camera. Prezzo migliore. Un host che conosce il tuo nome.",
+    "subtitle": "I portali chiedono agli host fino al 20% di commissione, e la pagano gli ospiti. Su Domia prenoti direttamente con la struttura: il risparmio resta a te.",
+    "perks": {
+      "bestPrice": {
+        "title": "Miglior prezzo garantito",
+        "text": "Le tariffe dirette sono sempre più basse che su Booking.com o Airbnb."
+      },
+      "noFees": {
+        "title": "Zero commissioni",
+        "text": "Il prezzo che vedi è quello che paghi. Nessuna sorpresa al pagamento."
+      },
+      "talkToHost": {
+        "title": "Parla con il tuo host",
+        "text": "Chiedi tutto prima di prenotare e ricevi consigli che nessun algoritmo conosce."
+      },
+      "aiConcierge": {
+        "title": "Concierge AI 24/7",
+        "text": "Risposte immediate su check-in, parcheggio o colazione, in italiano o inglese."
+      }
+    },
+    "compare": {
+      "sameRoom": "Camera doppia · 1 notte",
+      "otaPrice": "Prezzo tipico sui portali",
+      "includesFees": "incl. costi di servizio",
+      "directPrice": "Prezzo diretto Domia",
+      "youSave": "Risparmi",
+      "perNight": "Esempio per notte. Il risparmio varia per struttura."
+    }
+  },
+  "destinations": {
+    "eyebrow": "Lasciati ispirare",
+    "title": "Destinazioni di tendenza",
+    "stays_one": "{{count}} struttura",
+    "stays_other": "{{count}} strutture",
+    "items": {
+      "cinqueTerre": "Cinque Terre",
+      "rome": "Roma",
+      "venice": "Venezia"
+    }
+  },
+  "how": {
+    "eyebrow": "Come funziona",
+    "title": "Dal sogno al check-in in tre passi",
+    "steps": {
+      "find": {
+        "title": "Trova il tuo soggiorno",
+        "text": "Scopri B&B indipendenti e case vacanza, ognuno con la sua personalità."
+      },
+      "book": {
+        "title": "Prenota e paga in sicurezza",
+        "text": "Paga con carta in modo sicuro. La conferma arriva subito via email."
+      },
+      "arrive": {
+        "title": "Arriva come un local",
+        "text": "Dettagli del check-in, indicazioni e consigli dell’host: tutto sul telefono."
+      }
+    }
+  },
+  "ownerCta": {
+    "eyebrow": "Per i proprietari di B&B",
+    "title": "I tuoi ospiti. Il tuo sito. La tua commissione.",
+    "subtitle": "Domia dà alla tua struttura una splendida pagina di prenotazione, sincronizza il calendario con Booking.com e Airbnb e lascia che l’AI risponda agli ospiti mentre dormi.",
+    "features": {
+      "site": "La tua pagina di prenotazione personalizzata",
+      "sync": "Sincronizzazione con Booking.com e Airbnb",
+      "ai": "Concierge AI per le domande degli ospiti",
+      "pricing": "Suggerimenti di prezzo intelligenti"
+    },
+    "cta": "Pubblica la tua struttura",
+    "login": "Accesso proprietari",
+    "calc": {
+      "label": "Un B&B che fattura 40.000 € l’anno paga ai portali circa",
+      "note": "di commissioni ogni anno (media del 18%). Ogni prenotazione diretta li lascia a te.",
+      "plans": "Piani da 19 € / mese",
+      "noSetup": "Nessun costo di attivazione",
+      "cancel": "Disdici quando vuoi"
+    }
+  },
+  "footer": {
+    "tagline": "Prenotazioni dirette per B&B e case vacanza indipendenti. Made in Sardinia.",
+    "guests": "Ospiti",
+    "hosts": "Host",
+    "company": "Domia",
+    "links": {
+      "search": "Trova un alloggio",
+      "myBookings": "I miei viaggi",
+      "help": "Come funziona",
+      "listProperty": "Pubblica la tua struttura",
+      "plans": "Piani e prezzi",
+      "ownerLogin": "Accesso proprietari",
+      "about": "Chi siamo",
+      "contact": "Contatti",
+      "privacy": "Privacy",
+      "terms": "Termini",
+      "storefronts": "Host e vetrine"
+    }
+  },
+  "searchPage": {
+    "title_one": "{{count}} struttura",
+    "title_other": "{{count}} strutture",
+    "titleWhere_one": "{{count}} struttura a {{where}}",
+    "titleWhere_other": "{{count}} strutture a {{where}}",
+    "subtitle": "Prezzi diretti dall’host · nessuna commissione",
+    "emptyTitle": "Nessuna struttura corrisponde alla ricerca",
+    "emptyText": "Prova un’altra destinazione o rimuovi qualche filtro.",
+    "sort": "Ordina per",
+    "sorts": {
+      "recommended": "Consigliati",
+      "priceAsc": "Prezzo: dal più basso",
+      "priceDesc": "Prezzo: dal più alto",
+      "rating": "Più votati",
+      "newest": "Più recenti"
+    },
+    "filters": {
+      "title": "Filtri",
+      "clear": "Cancella tutto",
+      "price": "Prezzo a notte",
+      "min": "Min €",
+      "max": "Max €",
+      "go": "Vai",
+      "type": "Tipo di struttura",
+      "stars": "Stelle",
+      "themes": "Temi",
+      "amenities": "Servizi"
+    },
+    "featured": "In evidenza",
+    "from": "Da, a notte",
+    "nightsFrom_one": "{{count}} notte, da",
+    "nightsFrom_other": "{{count}} notti, da",
+    "noFees": "Nessuna commissione",
+    "see": "Vedi disponibilità"
+  },
+  "authAside": {
+    "guest": {
+      "title": "L’Italia, prenotata direttamente con chi la vive.",
+      "points": [
+        "Prezzi più bassi dei portali",
+        "Mai commissioni di prenotazione",
+        "Tutti i tuoi viaggi in un unico posto"
+      ]
+    },
+    "owner": {
+      "title": "Riempi le camere senza regalare il 20%.",
+      "points": [
+        "La tua pagina di prenotazione in pochi minuti",
+        "Calendario sincronizzato con Booking.com e Airbnb",
+        "Il concierge AI risponde agli ospiti 24/7"
+      ]
+    }
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "firstName": "Nome",
+    "lastName": "Cognome",
+    "phone": "Telefono",
+    "propertyName": "Nome della struttura",
+    "propertyNamePlaceholder": "es. B&B Casa del Mare",
+    "pageUrlHint": "La tua pagina di prenotazione: {{url}}",
+    "passwordHint": "Almeno 8 caratteri, con una lettera e un numero.",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password",
+    "strength": {
+      "weak": "Debole",
+      "fair": "Discreta",
+      "good": "Buona",
+      "strong": "Forte"
+    },
+    "login": {
+      "title": "Bentornato",
+      "subtitle": "Accedi per gestire i tuoi viaggi o la tua struttura.",
+      "remember": "Resta connesso",
+      "forgot": "Password dimenticata?",
+      "submit": "Accedi",
+      "noAccount": "Nuovo su Domia?",
+      "signupLink": "Crea un account",
+      "ownerPrompt": "Hai un B&B?"
+    },
+    "signup": {
+      "chooseTitle": "Unisciti a Domia",
+      "chooseSubtitle": "Come userai Domia?",
+      "guestCard": {
+        "title": "Sono in viaggio",
+        "text": "Prenota direttamente con gli host.",
+        "points": [
+          "Migliori prezzi diretti",
+          "Gestisci i tuoi viaggi",
+          "Scrivi agli host"
+        ]
+      },
+      "ownerCard": {
+        "title": "Ho un B&B o una casa vacanza",
+        "text": "Ricevi prenotazioni dirette e gestisci tutto in un unico posto.",
+        "points": [
+          "La tua pagina di prenotazione",
+          "Sincronizzazione calendario OTA",
+          "Piani da 19 €/mese"
+        ]
+      },
+      "guestTitle": "Crea il tuo account",
+      "guestSubtitle": "Ci vuole meno di un minuto.",
+      "ownerTitle": "Parlaci di te",
+      "ownerSubtitle": "Crea il tuo account proprietario, poi scegli un piano.",
+      "guestSubmit": "Crea account",
+      "ownerSubmit": "Continua con i piani",
+      "haveAccount": "Hai già un account?",
+      "termsAgree": "Accetto i <terms>Termini di servizio</terms> e l’<privacy>Informativa sulla privacy</privacy> di Domia."
+    },
+    "forgot": {
+      "title": "Reimposta la password",
+      "subtitle": "Inserisci la tua email e ti invieremo un link per sceglierne una nuova.",
+      "submit": "Invia link",
+      "backToLogin": "Torna all’accesso",
+      "sentTitle": "Controlla la posta",
+      "sentText": "Se esiste un account per {{email}}, riceverai un link entro pochi minuti.",
+      "devNote": "Modalità sviluppo: le email non vengono ancora inviate — il link è stampato nel terminale del server."
+    },
+    "reset": {
+      "title": "Scegli una nuova password",
+      "subtitle": "Verrai disconnesso da tutti gli altri dispositivi.",
+      "newPassword": "Nuova password",
+      "confirm": "Conferma password",
+      "submit": "Aggiorna password",
+      "mismatch": "Le password non coincidono.",
+      "success": "Password aggiornata. Ora puoi accedere.",
+      "invalid": "Questo link non è valido.",
+      "requestNew": "Richiedi un nuovo link"
+    },
+    "backHome": "Torna alla home",
+    "or": "Oppure",
+    "legalNotice": "Continuando, accetti i <terms>Termini di servizio</terms> e l’<privacy>Informativa sulla privacy</privacy> di Domia."
+  },
+  "onboarding": {
+    "progress": "Avanzamento registrazione",
+    "steps": {
+      "account": "Account",
+      "plan": "Piano",
+      "payment": "Pagamento",
+      "dashboard": "Dashboard",
+      "review": "Verifica"
+    }
+  },
+  "plans": {
+    "title": "Scegli il tuo piano",
+    "subtitle": "Inizia oggi a ricevere prenotazioni dirette. Cambia piano o disdici quando vuoi.",
+    "monthly": "Mensile",
+    "yearly": "Annuale",
+    "save2Months": "2 mesi gratis",
+    "popular": "Il più scelto",
+    "month": "mese",
+    "roomsLimit_one": "Fino a {{count}} camera",
+    "roomsLimit_other": "Fino a {{count}} camere",
+    "roomsUnlimited": "Camere illimitate",
+    "choose": "Scegli {{plan}}",
+    "guarantee": "Prezzi IVA inclusa · Disdici quando vuoi · Pagamento sicuro",
+    "items": {
+      "starter": {
+        "name": "Starter",
+        "tagline": "Per piccoli B&B alle prime prenotazioni dirette."
+      },
+      "professional": {
+        "name": "Professional",
+        "tagline": "Tutto per far crescere le prenotazioni dirette e risparmiare tempo con l’AI."
+      },
+      "premium": {
+        "name": "Premium",
+        "tagline": "Gestione completa dei canali per strutture molto attive."
+      }
+    },
+    "features": {
+      "bookingPage": "Pagina di prenotazione personalizzata",
+      "directBookings": "Prenotazioni dirette illimitate",
+      "icalSync": "Sincronizzazione calendario Booking.com e Airbnb (iCal)",
+      "calendar": "Calendario prenotazioni",
+      "stripePayments": "Pagamenti online con carta",
+      "emailSupport": "Supporto via email",
+      "everythingStarter": "Tutto di Starter, più:",
+      "aiConcierge": "Concierge AI (italiano e inglese)",
+      "smartPricing": "Suggerimenti di prezzo intelligenti",
+      "promotions": "Codici sconto e campagne",
+      "guestCrm": "Profili e storico ospiti",
+      "customBranding": "Colori e foto personalizzati",
+      "everythingProfessional": "Tutto di Professional, più:",
+      "channelManager": "Channel manager in tempo reale",
+      "ratePush": "Invio tariffe ai portali",
+      "unlimitedRooms": "Camere illimitate",
+      "prioritySupport": "Supporto prioritario"
+    },
+    "year": "anno",
+    "perMonthEquiv": "Solo {{amount}}/mese, fatturato annualmente",
+    "orYearly": "oppure {{amount}}/anno con fatturazione annuale",
+    "propertiesLimit_one": "Fino a {{count}} struttura",
+    "propertiesLimit_other": "Fino a {{count}} strutture",
+    "propertiesUnlimited": "Strutture illimitate"
+  },
+  "checkout": {
+    "title": "Dati di pagamento",
+    "changePlan": "Cambia piano",
+    "testMode": {
+      "title": "Modalità test — nessun addebito reale",
+      "text": "Usa la carta 4242 4242 4242 4242 con qualsiasi data futura e CVC. 4000 0000 0000 0002 simula un rifiuto.",
+      "fill": "Inserisci carta di test"
+    },
+    "cardName": "Titolare della carta",
+    "cardNumber": "Numero della carta",
+    "expiry": "Scadenza",
+    "pay": "Paga {{amount}}",
+    "secure": "I pagamenti sono crittografati ed elaborati in modo sicuro.",
+    "summary": "Riepilogo ordine",
+    "plan": "Piano",
+    "change": "Cambia",
+    "subtotal": "Imponibile",
+    "vat": "IVA (22%)",
+    "totalToday": "Totale oggi",
+    "renewNote": "Il piano si rinnova automaticamente (rinnovo {{cycle}}). Puoi disdire quando vuoi da Piano e fatturazione.",
+    "errors": {
+      "expiry": "Inserisci una scadenza valida (MM/AA).",
+      "card_declined": "La carta è stata rifiutata. Prova con un’altra carta.",
+      "insufficient_funds": "Fondi insufficienti sulla carta.",
+      "expired_card": "Questa carta è scaduta."
+    },
+    "success": {
+      "title": "Pagamento ricevuto!",
+      "text": "Grazie! {{name}} è stata inviata per la verifica. Di solito approviamo le nuove strutture entro 24 ore.",
+      "paid": "Importo pagato",
+      "renews": "Rinnovo il",
+      "reference": "Riferimento",
+      "cta": "Segui la mia richiesta"
+    },
+    "yearlySaving": "Risparmi {{amount}} all’anno con la fatturazione annuale"
+  },
+  "owner": {
+    "viewPage": "Vedi pagina di prenotazione"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Buongiorno, {{name}}",
+      "afternoon": "Buon pomeriggio, {{name}}",
+      "evening": "Buonasera, {{name}}"
+    },
+    "setup": {
+      "eyebrow": "Primi passi",
+      "title": "Arriviamo alla tua prima prenotazione diretta",
+      "text": "Completa questi passaggi per pubblicare la tua pagina e iniziare a ricevere ospiti.",
+      "progress": "{{done}} di {{total}} completati",
+      "items": {
+        "account": "Crea il tuo account",
+        "plan": "Scegli un piano",
+        "property": "Aggiungi dettagli e posizione",
+        "rooms": "Aggiungi camere e prezzi",
+        "publish": "Pubblica la tua pagina",
+        "approved": "Approvazione da parte di Domia",
+        "photos": "Carica almeno 3 foto",
+        "storefront": "Crea la tua vetrina",
+        "storefrontLive": "Pubblica la tua vetrina"
+      }
+    },
+    "kpi": {
+      "revenue": "Ricavi",
+      "bookings": "Prenotazioni",
+      "occupancy": "Occupazione",
+      "direct": "Prenotazioni dirette",
+      "saved": "Commissioni risparmiate",
+      "thisMonth": "Questo mese",
+      "next30": "Prossimi 30 giorni",
+      "directHint": "Quota prenotata senza portali",
+      "savedHint": "rispetto ai portali"
+    },
+    "revenueTitle": "Ricavi",
+    "last12": "Ultimi 12 mesi",
+    "chartEmpty": "I ricavi appariranno qui dopo la prima prenotazione",
+    "sourcesTitle": "Canali di prenotazione",
+    "sources": {
+      "direct": "Diretto",
+      "booking": "Booking.com",
+      "airbnb": "Airbnb"
+    },
+    "sourcesTip": "Consiglio: condividi la tua pagina su Instagram e nelle email di conferma per aumentare le prenotazioni dirette.",
+    "arrivals": "Arrivi di oggi",
+    "departures": "Partenze di oggi",
+    "noArrivals": "Nessun arrivo oggi. Le nuove prenotazioni appariranno qui.",
+    "noDepartures": "Nessuna partenza oggi.",
+    "concierge": {
+      "title": "Concierge AI",
+      "ready": "Incluso nel tuo piano. Risponderà alle domande degli ospiti su check-in, parcheggio, colazione e disponibilità.",
+      "upgrade": "Passa a Professional per far rispondere l’AI agli ospiti 24/7.",
+      "soon": "Configurazione disponibile in un prossimo rilascio"
+    },
+    "pageTitle": "La tua pagina di prenotazione",
+    "pageText": "Condividi questo link con gli ospiti, sui social e nella firma email.",
+    "copy": "Copia link",
+    "copied": "Link copiato",
+    "planInfo": "Piano {{plan}} · rinnovo il {{date}}",
+    "properties": {
+      "manage": "Gestisci strutture",
+      "title": "Le tue strutture ({{count}})",
+      "viewAll": "Vedi tutte",
+      "empty": "Non hai ancora aggiunto una struttura. La configurazione guidata richiede circa 10 minuti.",
+      "usage": "{{used}} di {{max}} strutture usate"
+    }
+  },
+  "languages": {
+    "it": "Italiano",
+    "en": "Inglese",
+    "de": "Tedesco",
+    "fr": "Francese",
+    "es": "Spagnolo"
+  },
+  "application": {
+    "review": {
+      "badge": "In verifica",
+      "title": "Stiamo verificando la tua richiesta",
+      "text": "Grazie per esserti unito a Domia! Il nostro team sta verificando {{name}} per mantenere la piattaforma sicura e affidabile per gli ospiti.",
+      "steps": {
+        "received": "Richiesta e pagamento ricevuti",
+        "reviewing": "Verifica da parte del team Domia",
+        "decision": "Approvazione e accesso alla dashboard"
+      },
+      "eta": "La maggior parte delle richieste viene approvata entro 24 ore. Riceverai anche un’email appena fatto.",
+      "check": "Controlla ora",
+      "auto": "Questa pagina si aggiorna automaticamente."
+    },
+    "approved": {
+      "badge": "Approvato",
+      "title": "Benvenuto a bordo!",
+      "text": "{{name}} è stata approvata. La tua dashboard è pronta.",
+      "next": {
+        "listing": "Aggiungi i dettagli della struttura e le camere",
+        "photos": "Carica almeno 3 belle foto",
+        "publish": "Pubblica la pagina e ricevi prenotazioni dirette"
+      },
+      "cta": "Vai alla mia dashboard",
+      "redirect_one": "Reindirizzamento tra {{count}} secondo…",
+      "redirect_other": "Reindirizzamento tra {{count}} secondi…"
+    },
+    "rejected": {
+      "title": "Richiesta non approvata",
+      "text": "Purtroppo al momento non possiamo approvare {{name}}.",
+      "refund": "Il pagamento è stato rimborsato sulla carta utilizzata."
+    },
+    "suspended": {
+      "title": "Account sospeso",
+      "text": "{{name}} è temporaneamente sospesa e non visibile agli ospiti."
+    },
+    "reason": "Motivo",
+    "contact": "Domande? Il nostro team è a tua disposizione:"
+  },
+  "property": {
+    "sections": "Sezioni dell’annuncio",
+    "tabs": {
+      "basics": "Informazioni",
+      "location": "Posizione",
+      "photos": "Foto",
+      "amenities": "Servizi",
+      "rooms": "Camere e prezzi",
+      "policies": "Regole"
+    },
+    "status": {
+      "published": "Pubblicata",
+      "draft": "Bozza"
+    },
+    "publish": "Pubblica",
+    "unpublish": "Ritira",
+    "preview": "Anteprima",
+    "viewLive": "Vedi pagina pubblica",
+    "saved": "Modifiche salvate",
+    "unsaved": "Modifiche non salvate",
+    "publishedToast": "La tua struttura è online su Domia!",
+    "unpublished": "La tua struttura ora è nascosta agli ospiti",
+    "missing": "Prima di pubblicare, completa: {{items}}",
+    "checklistTitle": "Pronta per la pubblicazione",
+    "publishHint": "Completa tutti i passaggi e premi Pubblica per comparire in homepage e nella ricerca.",
+    "liveHint": "La tua struttura è online. Le modifiche sono subito visibili agli ospiti.",
+    "checklist": {
+      "basics": "Tipo di struttura",
+      "description": "Descrizione (80+ caratteri)",
+      "location": "Indirizzo e città",
+      "photos": "Almeno 3 foto",
+      "rooms": "Almeno 1 camera"
+    },
+    "basics": {
+      "title": "Informazioni",
+      "text": "Ciò che gli ospiti vedono per primo. Scegli il tipo che descrive meglio la tua struttura.",
+      "name": "Nome della struttura",
+      "tagline": "Slogan",
+      "taglinePh": "es. Camere boutique a 2 minuti dalla spiaggia",
+      "taglineHint": "Una riga mostrata sotto il nome nei risultati di ricerca.",
+      "type": "Tipo di struttura",
+      "subtype": "Sottocategoria",
+      "subtypePh": "Seleziona una sottocategoria",
+      "stars": "Classificazione ufficiale",
+      "starsN_one": "{{count}} stella",
+      "starsN_other": "{{count}} stelle",
+      "noStars": "Non classificata",
+      "themes": "Temi (mostrati come filtri in homepage)",
+      "description": "Descrizione",
+      "descriptionPh": "Descrivi l’atmosfera, le camere, la colazione, il quartiere e cosa rende speciale la tua struttura…",
+      "descriptionMin_one": "Manca ancora {{count}} carattere",
+      "descriptionMin_other": "Mancano ancora {{count}} caratteri",
+      "languages": "Lingue parlate"
+    },
+    "location": {
+      "title": "Posizione e contatti",
+      "text": "L’indirizzo completo è mostrato nella tua pagina per aiutare gli ospiti a trovarti.",
+      "line1": "Indirizzo",
+      "city": "Città",
+      "postalCode": "CAP",
+      "region": "Regione",
+      "regionPh": "Seleziona una regione",
+      "country": "Paese",
+      "contact": "Contatti per gli ospiti",
+      "website": "Sito web"
+    },
+    "amenities": {
+      "title": "Servizi",
+      "text": "{{count}} selezionati. Gli ospiti filtrano la ricerca in base a questi."
+    },
+    "photos": {
+      "title": "Foto",
+      "text": "{{count}} caricate. La prima foto è la copertina. Funzionano meglio foto luminose e orizzontali.",
+      "drop": "Trascina qui le foto o clicca per caricarle",
+      "rules": "JPG, PNG o WebP · max 20 MB ciascuna · fino a 30 foto",
+      "uploading": "Caricamento… {{progress}}%",
+      "uploaded_one": "{{count}} foto caricata",
+      "uploaded_other": "{{count}} foto caricate",
+      "invalid": "Alcuni file sono stati ignorati (solo JPG/PNG/WebP fino a 20 MB)",
+      "reorderHint": "Trascina le foto per riordinarle. La stella imposta la copertina.",
+      "cover": "Copertina",
+      "makeCover": "Imposta come copertina",
+      "coverSet": "Copertina aggiornata",
+      "add": "Aggiungi foto",
+      "deleted": "Foto eliminata",
+      "deleteTitle": "Eliminare questa foto?",
+      "deleteText": "La foto verrà rimossa dal tuo annuncio."
+    },
+    "policies": {
+      "title": "Regole della struttura",
+      "text": "Regole chiare evitano sorprese e recensioni negative.",
+      "checkInFrom": "Check-in dalle",
+      "checkInUntil": "Check-in fino alle",
+      "checkOutUntil": "Check-out entro le",
+      "cancellation": "Politica di cancellazione",
+      "rules": "Regole della casa",
+      "childrenAllowed": "Bambini benvenuti",
+      "petsAllowed": "Animali ammessi",
+      "smokingAllowed": "Fumo consentito",
+      "partiesAllowed": "Feste o eventi consentiti",
+      "houseRules": "Altre regole della casa",
+      "houseRulesPh": "es. Silenzio dalle 23:00. Colazione servita dalle 8:00 alle 10:30."
+    }
+  },
+  "cancellation": {
+    "flexible": {
+      "name": "Flessibile",
+      "text": "Cancellazione gratuita fino a 24 ore prima del check-in."
+    },
+    "moderate": {
+      "name": "Moderata",
+      "text": "Cancellazione gratuita fino a 5 giorni prima del check-in."
+    },
+    "strict": {
+      "name": "Rigida",
+      "text": "Rimborso del 50% fino a 14 giorni prima del check-in."
+    },
+    "nonRefundable": {
+      "name": "Non rimborsabile",
+      "text": "Prezzo più basso, nessun rimborso dopo la prenotazione."
+    }
+  },
+  "rooms": {
+    "title": "Camere e prezzi",
+    "text": "{{types}} tipologie · {{units}} camere in totale",
+    "add": "Aggiungi camera",
+    "addTitle": "Aggiungi una camera",
+    "editTitle": "Modifica camera",
+    "name": "Nome della camera",
+    "namePh": "es. Matrimoniale deluxe vista mare",
+    "type": "Tipologia",
+    "maxGuests": "Ospiti max",
+    "price": "Prezzo a notte (€)",
+    "priceHint": "Il tuo prezzo diretto.",
+    "otaPrice": "Prezzo sui portali (€)",
+    "otaPriceHint": "Facoltativo — mostra agli ospiti quanto risparmiano.",
+    "quantity": "Numero di camere identiche",
+    "quantityHint": "Conta per il limite di camere del tuo piano.",
+    "size": "Superficie (m²)",
+    "beds": "Letti",
+    "bedCount": "Numero di letti",
+    "addBed": "Aggiungi un altro letto",
+    "description": "Descrizione",
+    "amenities": "Servizi in camera",
+    "active": "Prenotabile",
+    "activeHint": "Le camere non attive sono nascoste agli ospiti.",
+    "inactive": "Non attiva",
+    "guestsN_one": "{{count}} ospite",
+    "guestsN_other": "{{count}} ospiti",
+    "unitsN_one": "{{count}} camera",
+    "unitsN_other": "{{count}} camere",
+    "created": "Camera aggiunta",
+    "updated": "Camera aggiornata",
+    "deleted": "Camera eliminata",
+    "emptyTitle": "Nessuna camera",
+    "emptyText": "Aggiungi la prima camera con il suo prezzo per comparire nella ricerca.",
+    "deleteTitle": "Eliminare la camera?",
+    "deleteText": "“{{name}}” verrà eliminata definitivamente."
+  },
+  "roomTypes": {
+    "single": "Singola",
+    "double": "Matrimoniale",
+    "twin": "Doppia con letti separati",
+    "triple": "Tripla",
+    "family": "Familiare",
+    "suite": "Suite",
+    "apartment": "Appartamento",
+    "dorm": "Dormitorio",
+    "entirePlace": "Intero alloggio"
+  },
+  "bedTypes": {
+    "single": "Letto singolo",
+    "double": "Letto matrimoniale",
+    "queen": "Letto queen",
+    "king": "Letto king",
+    "sofaBed": "Divano letto",
+    "bunk": "Letto a castello"
+  },
+  "amenityGroups": {
+    "popular": "I più richiesti",
+    "room": "In camera",
+    "kitchen": "Cucina",
+    "outdoor": "Esterni e panorama",
+    "facilities": "Strutture",
+    "services": "Servizi",
+    "family": "Famiglie",
+    "accessibility": "Accessibilità",
+    "safety": "Sicurezza"
+  },
+  "amenities": {
+    "wifi": "Wi-Fi gratuito",
+    "parking": "Parcheggio gratuito",
+    "pool": "Piscina",
+    "aircon": "Aria condizionata",
+    "breakfast": "Colazione",
+    "petFriendly": "Animali ammessi",
+    "tv": "TV",
+    "heating": "Riscaldamento",
+    "workspace": "Area di lavoro",
+    "hairdryer": "Asciugacapelli",
+    "safe": "Cassaforte",
+    "minibar": "Minibar",
+    "privateBathroom": "Bagno privato",
+    "balcony": "Balcone",
+    "kitchen": "Cucina",
+    "kitchenette": "Angolo cottura",
+    "coffeeMaker": "Macchina del caffè",
+    "fridge": "Frigorifero",
+    "dishwasher": "Lavastoviglie",
+    "garden": "Giardino",
+    "terrace": "Terrazza",
+    "bbq": "Barbecue",
+    "seaView": "Vista mare",
+    "mountainView": "Vista montagna",
+    "beachAccess": "Accesso alla spiaggia",
+    "elevator": "Ascensore",
+    "gym": "Palestra",
+    "spa": "Spa e benessere",
+    "restaurant": "Ristorante",
+    "bar": "Bar",
+    "evCharger": "Ricarica auto elettriche",
+    "reception24h": "Reception 24 ore",
+    "airportShuttle": "Navetta aeroportuale",
+    "luggageStorage": "Deposito bagagli",
+    "laundry": "Lavanderia",
+    "bikeRental": "Noleggio bici",
+    "roomService": "Servizio in camera",
+    "cribs": "Culle disponibili",
+    "highChair": "Seggiolone",
+    "familyRooms": "Camere familiari",
+    "playground": "Area giochi",
+    "wheelchair": "Accessibile in sedia a rotelle",
+    "groundFloor": "Camere al piano terra",
+    "accessibleBathroom": "Bagno accessibile",
+    "smokeAlarm": "Rilevatore di fumo",
+    "firstAid": "Kit di pronto soccorso",
+    "fireExtinguisher": "Estintore",
+    "cctvOutside": "Videosorveglianza esterna"
+  },
+  "propertyPage": {
+    "previewBanner": "Anteprima — questa pagina non è ancora visibile agli ospiti. Pubblicala dalla tua dashboard.",
+    "notFound": "Questa struttura non è disponibile",
+    "notFoundText": "Potrebbe essere stata ritirata o il link non è corretto.",
+    "browse": "Cerca strutture",
+    "showAll": "Mostra tutte le {{count}} foto",
+    "photos": "Foto di {{name}}",
+    "share": "Condividi",
+    "save": "Salva",
+    "reviews_one": "{{count}} recensione",
+    "reviews_other": "{{count}} recensioni",
+    "typeIn": "{{type}} a {{city}}",
+    "upTo_one": "Fino a {{count}} ospite",
+    "upTo_other": "Fino a {{count}} ospiti",
+    "roomTypes_one": "{{count}} tipologia di camera",
+    "roomTypes_other": "{{count}} tipologie di camera",
+    "hostedBy": "Gestita da {{name}}",
+    "hostSince": "Su Domia da {{date}}",
+    "bookDirect": "Prenota diretto, senza intermediari",
+    "about": "Informazioni sulla struttura",
+    "showMore": "Mostra di più",
+    "showLess": "Mostra meno",
+    "offers": "Cosa offre questa struttura",
+    "allAmenities": "Mostra tutti i {{count}} servizi",
+    "rooms": "Camere e prezzi",
+    "noRooms": "Le camere saranno disponibili a breve.",
+    "select": "Seleziona",
+    "selected": "Selezionata",
+    "policies": "Da sapere",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "until": "Entro le {{time}}",
+    "location": "Dove ti troverai",
+    "openMaps": "Apri in Google Maps",
+    "room": "Camera",
+    "reserve": "Prenota",
+    "bookingSoon": "La prenotazione online arriva a brevissimo. Nel frattempo contatta direttamente l’host.",
+    "noChargeYet": "Non riceverai ancora alcun addebito",
+    "nights_one": "{{count}} notte",
+    "nights_other": "{{count}} notti",
+    "bookingFee": "Commissione di prenotazione",
+    "total": "Totale",
+    "directSave": "Risparmi {{amount}} prenotando diretto",
+    "bestPrice": "Miglior prezzo garantito prenotando diretto"
+  },
+  "ownerStatus": {
+    "pending_payment": "In attesa di pagamento",
+    "pending_review": "Da verificare",
+    "active": "Attivo",
+    "rejected": "Rifiutato",
+    "suspended": "Sospeso"
+  },
+  "userStatus": {
+    "active": "Attivo",
+    "suspended": "Sospeso"
+  },
+  "subStatus": {
+    "none": "Nessuno",
+    "active": "Attivo",
+    "past_due": "Scaduto",
+    "canceled": "Annullato"
+  },
+  "paymentStatus": {
+    "succeeded": "Riuscito",
+    "failed": "Fallito",
+    "refunded": "Rimborsato"
+  },
+  "audit": {
+    "owner.create": "Proprietario creato",
+    "owner.update": "Proprietario aggiornato",
+    "owner.approve": "Richiesta approvata",
+    "owner.reject": "Richiesta rifiutata",
+    "owner.suspend": "Account sospeso",
+    "owner.reactivate": "Account riattivato",
+    "owner.delete": "Proprietario eliminato",
+    "traveller.suspend": "Viaggiatore sospeso",
+    "traveller.activate": "Viaggiatore riattivato",
+    "traveller.delete": "Viaggiatore eliminato",
+    "property.hide": "Annuncio nascosto",
+    "property.unhide": "Annuncio di nuovo visibile",
+    "property.feature": "Annuncio in evidenza",
+    "property.unfeature": "Rimosso dall’evidenza",
+    "category.create": "Categoria creata",
+    "category.update": "Categoria aggiornata",
+    "category.delete": "Categoria eliminata",
+    "storefront.hide": "Vetrina nascosta",
+    "storefront.unhide": "Vetrina di nuovo visibile",
+    "storefront.feature": "Vetrina in evidenza",
+    "storefront.unfeature": "Vetrina non più in evidenza"
+  },
+  "admin": {
+    "approve": "Approva",
+    "approveAnyway": "Approva comunque",
+    "reject": "Rifiuta",
+    "suspend": "Sospendi",
+    "reactivate": "Riattiva",
+    "review": "Verifica",
+    "view": "Apri",
+    "reason": "Motivo (visibile al proprietario)",
+    "reasonHint": "Almeno 5 caratteri.",
+    "overview": {
+      "title": "Panoramica piattaforma",
+      "subtitle": "Tutto ciò che succede su Domia, a colpo d’occhio.",
+      "pending": "Da approvare",
+      "pendingHint": "Proprietari in attesa di verifica",
+      "owners": "Proprietari B2B",
+      "ownersHint": "{{count}} attivi",
+      "mrr": "MRR",
+      "mrrHint": "{{count}} piani attivi (paganti e omaggio)",
+      "revenue": "Incassi",
+      "revenueHint": "Pagamenti piani totali",
+      "live": "Annunci pubblicati",
+      "liveHint": "{{count}} bozze",
+      "travellers": "Viaggiatori",
+      "travellersHint": "Ospiti registrati",
+      "queue": "Richieste da approvare",
+      "viewAll": "Vedi tutte",
+      "queueEmpty": "Tutto in ordine",
+      "queueEmptyText": "Nessuna richiesta in attesa di verifica.",
+      "submitted": "inviata il {{date}}",
+      "planMix": "Piani attivi",
+      "signups": "Nuove registrazioni proprietari · ultimi 30 giorni",
+      "today": "Oggi",
+      "recentPayments": "Pagamenti recenti"
+    },
+    "owners": {
+      "title": "Proprietari B2B",
+      "subtitle": "Approva le richieste, gestisci account, piani e annunci.",
+      "add": "Aggiungi proprietario B2B",
+      "addTitle": "Aggiungi proprietario B2B",
+      "editTitle": "Modifica proprietario B2B",
+      "create": "Crea proprietario",
+      "all": "Tutti",
+      "search": "Cerca nome, email, struttura…",
+      "allPlans": "Tutti i piani",
+      "complimentary": "Omaggio",
+      "cols": {
+        "owner": "Proprietario",
+        "property": "Struttura",
+        "plan": "Piano",
+        "status": "Stato",
+        "listing": "Annuncio",
+        "joined": "Iscritto"
+      },
+      "emptyTitle": "Nessun proprietario trovato",
+      "emptyText": "I nuovi proprietari compaiono qui quando si registrano, oppure aggiungine uno tu.",
+      "emptySearch": "Prova con un’altra ricerca o un altro filtro.",
+      "back": "Tutti i proprietari B2B",
+      "reviewBanner": "Inviata il {{date}}. Controlla i dettagli qui sotto, poi approva o rifiuta la richiesta.",
+      "approvedToast": "Proprietario approvato — ora può accedere alla dashboard",
+      "rejectedToast": "Richiesta rifiutata e pagamento rimborsato",
+      "suspendedToast": "Account sospeso — annuncio nascosto agli ospiti",
+      "reactivatedToast": "Account riattivato",
+      "createdToast": "Proprietario B2B creato",
+      "updatedToast": "Modifiche salvate",
+      "deletedToast": "Proprietario e tutti i suoi dati eliminati",
+      "notesSaved": "Note salvate",
+      "rejectTitle": "Rifiuta richiesta",
+      "rejectText": "Il proprietario vedrà questo motivo e il pagamento verrà rimborsato.",
+      "rejectPresets": [
+        "Impossibile verificare i dati della struttura",
+        "Dati aziendali incompleti o errati",
+        "La struttura non rispetta gli standard di qualità Domia",
+        "Account duplicato"
+      ],
+      "suspendTitle": "Sospendi account",
+      "suspendText": "L’annuncio sarà nascosto agli ospiti e il proprietario perderà l’accesso alla dashboard fino alla riattivazione.",
+      "deleteTitle": "Eliminare definitivamente il proprietario?",
+      "deleteText": "Verranno eliminati {{name}}, l’accesso del proprietario, l’annuncio, le camere, le foto e lo storico pagamenti. L’operazione è irreversibile.",
+      "deleteConfirm": "Elimina definitivamente",
+      "form": {
+        "account": "Accesso e contatti",
+        "business": "Attività e piano",
+        "passwordHint": "Condividila in modo sicuro con il proprietario. Potrà cambiarla in seguito.",
+        "newPassword": "Nuova password",
+        "newPasswordHint": "Lascia vuoto per mantenere la password attuale. Impostandone una, il proprietario viene disconnesso da tutti i dispositivi.",
+        "generate": "Genera password sicura",
+        "status": "Stato account",
+        "plan": "Piano",
+        "noPlan": "Nessun piano",
+        "cycle": "Fatturazione",
+        "planNote": "I piani impostati qui sono in omaggio (senza pagamento). I proprietari senza piano dovranno pagare al primo accesso.",
+        "notes": "Note interne",
+        "notesHint": "Visibili solo al team Domia."
+      },
+      "detail": {
+        "property": "Struttura",
+        "openPage": "Apri pagina",
+        "noProperty": "Nessun annuncio",
+        "noPropertyText": "Il proprietario non ha ancora iniziato l’annuncio.",
+        "noPhotos": "Nessuna foto caricata.",
+        "listing": "Annuncio",
+        "photos": "Foto",
+        "rooms": "Tipologie di camera",
+        "priceFrom": "Prezzo da",
+        "payments": "Pagamenti",
+        "activity": "Attività",
+        "noActivity": "Nessuna attività dell’amministrazione.",
+        "account": "Account",
+        "joined": "Iscritto",
+        "lastLogin": "Ultimo accesso",
+        "slug": "Pagina di prenotazione",
+        "subscription": "Abbonamento",
+        "subStatus": "Stato",
+        "billing": "Fatturazione",
+        "notesPh": "Aggiungi note interne su questo proprietario…",
+        "propertiesTitle": "Strutture ({{count}})"
+      },
+      "noListings": "Nessuna struttura",
+      "listingsLive": "{{live}} di {{total}} online"
+    },
+    "properties": {
+      "title": "Strutture",
+      "subtitle": "Tutti gli annunci su Domia. Metti in evidenza i migliori o nascondi quelli che violano le regole.",
+      "search": "Cerca nome, città…",
+      "filters": {
+        "all": "Tutte",
+        "published": "Pubblicate",
+        "draft": "Bozze",
+        "featured": "In evidenza",
+        "hidden": "Nascoste"
+      },
+      "from": "Da",
+      "updated": "Aggiornata",
+      "empty": "Nessuna struttura trovata",
+      "photos_one": "{{count}} foto",
+      "photos_other": "{{count}} foto",
+      "live": "Online",
+      "notLive": "Pubblicata, non online",
+      "hidden": "Nascosta dall’admin",
+      "featured": "In evidenza",
+      "hide": "Nascondi agli ospiti",
+      "unhide": "Rendi visibile",
+      "feature": "Metti in evidenza",
+      "unfeature": "Togli dall’evidenza",
+      "hiddenToast": "Annuncio nascosto agli ospiti",
+      "unhiddenToast": "Annuncio di nuovo visibile",
+      "featureToast": "Evidenza aggiornata"
+    },
+    "travellers": {
+      "title": "Viaggiatori",
+      "subtitle": "Account ospiti registrati su Domia.",
+      "search": "Cerca nome o email…",
+      "name": "Viaggiatore",
+      "empty": "Nessun viaggiatore trovato",
+      "suspendedToast": "Viaggiatore sospeso",
+      "activatedToast": "Viaggiatore riattivato",
+      "deletedToast": "Viaggiatore eliminato",
+      "deleteTitle": "Eliminare il viaggiatore?",
+      "deleteText": "L’account {{email}} verrà eliminato definitivamente."
+    },
+    "categories": {
+      "title": "Categorie",
+      "subtitle": "Tipi di struttura con sottocategorie e temi mostrati in homepage.",
+      "types": "Tipi di struttura",
+      "typesHint": "I proprietari scelgono tipo e sottocategoria per il loro annuncio. Gli ospiti li usano come filtri.",
+      "themes": "Temi",
+      "themesHint": "Mostrati come icone in homepage. I proprietari possono sceglierne fino a 8.",
+      "addType": "Aggiungi tipo",
+      "addSub": "Aggiungi sottocategoria",
+      "addTheme": "Aggiungi tema",
+      "edit": "Modifica categoria",
+      "nameIt": "Nome (italiano)",
+      "nameEn": "Nome (inglese)",
+      "icon": "Icona",
+      "active": "Attiva",
+      "activeHint": "Le categorie non attive sono nascoste a proprietari e ospiti.",
+      "inactive": "Non attiva",
+      "usage_one": "{{count}} annuncio",
+      "usage_other": "{{count}} annunci",
+      "saved": "Categoria salvata",
+      "deleted": "Categoria eliminata",
+      "deleteTitle": "Eliminare la categoria?",
+      "deleteText": "“{{name}}” verrà eliminata. Le categorie usate da annunci non possono essere eliminate — disattivale."
+    },
+    "payments": {
+      "title": "Pagamenti",
+      "subtitle": "Tutti i pagamenti dei piani dei proprietari B2B (modalità test).",
+      "empty": "Nessun pagamento",
+      "date": "Data",
+      "card": "Carta",
+      "status": "Stato",
+      "amount": "Importo",
+      "reference": "Riferimento",
+      "deleted": "Proprietario eliminato",
+      "count_one": "{{count}} pagamento",
+      "count_other": "{{count}} pagamenti",
+      "failedHint": "Tentativi con carta rifiutata"
+    },
+    "audit": {
+      "title": "Registro attività",
+      "subtitle": "Ogni azione del team Domia, per la massima trasparenza.",
+      "search": "Cerca azione, admin, destinatario…",
+      "action": "Azione",
+      "target": "Destinatario",
+      "actor": "Da",
+      "details": "Dettagli",
+      "empty": "Nessuna attività"
+    }
+  },
+  "adminLogin": {
+    "eyebrow": "Domia Super Admin",
+    "title": "Accesso amministratore",
+    "subtitle": "Gestisci proprietari B2B, approvazioni, strutture e impostazioni della piattaforma.",
+    "submit": "Accedi all’amministrazione",
+    "notAdmin": "Questo account non ha accesso Super Admin.",
+    "signedInAs": "Hai effettuato l’accesso come {{email}}, che non è un account amministratore.",
+    "goBack": "Vai alla mia area",
+    "restricted": "Area riservata · tutte le azioni vengono registrate nel registro attività.",
+    "backToSite": "Torna su Domia"
+  },
+  "validation": {
+    "required": "Campo obbligatorio.",
+    "nameShort": "Inserisci almeno 2 caratteri.",
+    "nameLong": "Massimo 60 caratteri.",
+    "nameLetters": "Usa solo lettere (sono ammessi spazi, apostrofi e trattini).",
+    "email": "Inserisci un indirizzo email valido, es. nome@esempio.it.",
+    "emailTaken": "Questa email è già registrata. Vuoi accedere?",
+    "passwordShort": "La password deve avere almeno 8 caratteri.",
+    "passwordLong": "La password può avere al massimo 128 caratteri.",
+    "passwordLetter": "La password deve contenere almeno una lettera.",
+    "passwordNumber": "La password deve contenere almeno un numero.",
+    "propertyRequired": "Inserisci il nome della struttura.",
+    "propertyShort": "Il nome della struttura deve avere almeno 2 caratteri.",
+    "propertyLong": "Il nome della struttura può avere al massimo 120 caratteri.",
+    "propertyLetters": "Il nome della struttura deve contenere lettere.",
+    "phoneRequired": "Inserisci il numero di telefono.",
+    "phoneCountry": "Seleziona un paese.",
+    "phoneTooShort": "Numero troppo corto per {{country}}.",
+    "phoneTooLong": "Numero troppo lungo per {{country}}.",
+    "phoneInvalid": "Non è un numero valido per {{country}}.",
+    "phoneTaken": "Questo numero è già registrato con un altro account.",
+    "phoneOk": "Numero valido — disponibile.",
+    "checking": "Verifica in corso…",
+    "terms": "Accetta i Termini di servizio e l’Informativa sulla privacy per continuare.",
+    "fixErrors": "Correggi i campi evidenziati."
+  },
+  "phone": {
+    "selectCountry": "Seleziona il prefisso",
+    "searchCountry": "Cerca paese o prefisso",
+    "noCountry": "Nessun paese trovato",
+    "hint": "Scegli il paese, poi inserisci il numero senza prefisso internazionale."
+  },
+  "legal": {
+    "version": "Versione {{version}}",
+    "updated": "Ultimo aggiornamento {{date}}",
+    "print": "Stampa / salva PDF",
+    "see": {
+      "terms": "Leggi i Termini di servizio",
+      "privacy": "Leggi l’Informativa sulla privacy"
+    },
+    "contents": "Indice",
+    "questions": "Domande su questo documento? Scrivi a legal@domia.app",
+    "backToTop": "Torna su"
+  },
+  "consent": {
+    "title": "Consenso legale",
+    "column": "Termini",
+    "pageTitle": "Consensi",
+    "pageSubtitle": "Chi ha aperto i Termini di servizio e l’Informativa privacy, e chi li ha accettati alla registrazione.",
+    "terms": "Termini di servizio",
+    "privacy": "Informativa privacy",
+    "status": {
+      "accepted": "Accettati",
+      "outdated": "Versione vecchia",
+      "missing": "Non accettati"
+    },
+    "acceptedText": "Ha accettato i Termini v{{version}} e l’Informativa privacy alla registrazione il {{date}}.",
+    "outdatedText": "Ha accettato la v{{version}} il {{date}} — la versione attuale è la v{{current}}.",
+    "missingText": "Nessuna accettazione registrata (account creato da un admin o prima del tracciamento).",
+    "termsViews": "Visualizzazioni Termini",
+    "privacyViews": "Visualizzazioni Privacy",
+    "lastViewed": "Ultima visualizzazione",
+    "neverViewed": "Mai aperti",
+    "ip": "Indirizzo IP",
+    "device": "Browser",
+    "timeline": "Cronologia",
+    "event": {
+      "view": "Ha visualizzato {{doc}}",
+      "accept": "Ha accettato {{doc}}"
+    },
+    "source": {
+      "signup-owner": "dalla registrazione host",
+      "signup-guest": "dalla registrazione viaggiatore",
+      "footer": "dal footer",
+      "admin": "dall’admin",
+      "direct": "link diretto"
+    },
+    "filter": {
+      "all": "Tutti gli eventi",
+      "accept": "Accettazioni",
+      "view": "Visualizzazioni",
+      "allDocs": "Tutti i documenti"
+    },
+    "stats": {
+      "acceptances": "Accettazioni",
+      "currentVersion": "Versione attuale v{{version}}",
+      "usersAccepted": "Utenti con versione attuale",
+      "usersHint": "{{count}} senza accettazione aggiornata",
+      "termsViews": "Visualizzazioni Termini",
+      "privacyViews": "{{count}} visualizzazioni Privacy",
+      "views30d": "Visualizzazioni (30 giorni)",
+      "visitors30d": "{{count}} visitatori unici"
+    },
+    "cols": {
+      "event": "Evento",
+      "user": "Utente",
+      "source": "Origine",
+      "when": "Quando"
+    },
+    "anonymous": "Visitatore anonimo",
+    "search": "Cerca per nome o email",
+    "empty": "Nessun evento di consenso"
+  },
+  "properties": {
+    "title": "Strutture",
+    "subtitle": "Tutti i tuoi hotel, B&B e appartamenti. Ognuno ha camere, foto e pagina di prenotazione propri.",
+    "add": "Aggiungi struttura",
+    "addFirst": "Aggiungi la tua prima struttura",
+    "backToList": "Tutte le strutture",
+    "setupIncomplete": "Non hai ancora completato la configurazione di questa struttura. La procedura guidata ti accompagna nei passaggi mancanti.",
+    "continueSetup": "Continua configurazione",
+    "continue": "Continua",
+    "unlimited": "∞",
+    "limitReached": "Il tuo piano include fino a {{max}} strutture. Passa a un piano superiore per aggiungerne altre.",
+    "limitBanner": "Hai usato tutte le {{max}} strutture incluse nel piano. Passa a un piano superiore per aggiungerne altre.",
+    "deleted": "“{{name}}” è stata eliminata.",
+    "deleteTitle": "Elimina struttura",
+    "deleteText": "Elimina definitivamente “{{name}}”, le sue camere e foto, e mette offline la pagina di prenotazione. L’operazione non è reversibile.",
+    "search": "Cerca per nome, città o tipologia",
+    "noMatch": "Nessuna struttura corrisponde ai filtri.",
+    "status": {
+      "hidden": "Nascosta da Domia",
+      "setup": "Configurazione in corso"
+    },
+    "filter": {
+      "all": "Tutte",
+      "published": "Pubblicate",
+      "draft": "Bozze"
+    },
+    "stats": {
+      "total": "Strutture",
+      "published": "Online",
+      "publishedHint": "Visibili ai viaggiatori",
+      "drafts": "Bozze",
+      "draftsHint": "Non ancora visibili",
+      "plan": "Utilizzo piano {{plan}}",
+      "properties": "Strutture",
+      "rooms": "Camere (tutte le strutture)"
+    },
+    "cols": {
+      "property": "Struttura",
+      "type": "Tipologia",
+      "location": "Località",
+      "rooms": "Camere",
+      "from": "Da / notte",
+      "status": "Stato"
+    },
+    "empty": {
+      "title": "Aggiungiamo la tua prima struttura",
+      "text": "La configurazione guidata richiede circa 10 minuti. Puoi salvare e riprendere quando vuoi.",
+      "steps": [
+        "Scegli la tipologia e descrivi la struttura",
+        "Aggiungi indirizzo e foto",
+        "Aggiungi le camere con i prezzi",
+        "Controlla e pubblica la pagina di prenotazione"
+      ]
+    },
+    "unitsN_one": "{{count}} camera",
+    "unitsN_other": "{{count}} camere",
+    "typesN_one": "{{count}} tipologia",
+    "typesN_other": "{{count}} tipologie"
+  },
+  "wizard": {
+    "continue": "Salva e continua",
+    "createAndContinue": "Crea e continua",
+    "toReview": "Salva e rivedi",
+    "created": "Struttura creata — andiamo avanti.",
+    "stepOf": "Passo {{step}} di {{total}}",
+    "newTitle": "Aggiungi una nuova struttura",
+    "setupTitle": "Configura {{name}}",
+    "saveExit": "Salva ed esci",
+    "photosHint_one": "Aggiungi ancora {{count}} foto per poter pubblicare",
+    "photosHint_other": "Aggiungi ancora {{count}} foto per poter pubblicare",
+    "roomsHint": "Aggiungi almeno una camera per poter pubblicare",
+    "finishedPublished": "“{{name}}” è online! 🎉",
+    "finishedDraft": "“{{name}}” salvata come bozza.",
+    "review": {
+      "step": "Rivedi e pubblica",
+      "title": "Rivedi e pubblica",
+      "text": "Controlla che sia tutto corretto. Puoi pubblicare subito o salvarla come bozza e pubblicarla più tardi.",
+      "guests": "Ospiti max",
+      "fix": "Completa",
+      "ready": "È tutto pronto. Pubblicando, la struttura sarà subito visibile su Domia.",
+      "notReady": "Mancano alcuni elementi per poter pubblicare. Puoi comunque salvarla come bozza e completarla più tardi.",
+      "saveDraft": "Salva bozza e termina",
+      "publish": "Pubblica ora"
+    }
+  },
+  "sf": {
+    "title": "Vetrine",
+    "subtitle": "I tuoi siti web personalizzati. Ogni vetrina raggruppa strutture sotto un unico nome, con carosello, chi siamo e contatti.",
+    "nav": "Host",
+    "create": "Nuova vetrina",
+    "createFirst": "Crea la tua vetrina",
+    "createHint": "Un altro marchio, zona o collezione di alloggi",
+    "created": "Vetrina creata — ora aggiungi le immagini del carosello",
+    "saved": "Modifiche salvate",
+    "back": "Tutte le vetrine",
+    "manage": "Gestisci",
+    "view": "Vedi vetrina",
+    "preview": "Anteprima",
+    "copyLink": "Copia link",
+    "visit": "Visita la vetrina",
+    "verified": "Host verificato",
+    "publish": "Pubblica vetrina",
+    "unpublish": "Ritira",
+    "publishedToast": "La tua vetrina è online 🎉",
+    "unpublishedToast": "Vetrina ritirata — non è più pubblica",
+    "completeFirst": "Completa la checklist per pubblicare",
+    "readyToPublish": "Tutto pronto — pubblica la tua vetrina!",
+    "checklistTitle": "Checklist di pubblicazione",
+    "setupProgress": "Avanzamento",
+    "sections": "Sezioni della vetrina",
+    "deleted": "“{{name}}” eliminata",
+    "noCarousel": "Nessuna immagine nel carosello",
+    "unassigned_one": "{{count}} struttura non è ancora in una vetrina.",
+    "unassigned_other": "{{count}} strutture non sono ancora in una vetrina.",
+    "assignNow": "Assegnale",
+    "needStorefront": "Crea prima la tua vetrina — le tue strutture saranno elencate al suo interno.",
+    "storefrontFirst": "Inizia creando la tua vetrina: è il tuo sito web dove sono elencate tutte le tue strutture.",
+    "col": "Vetrina",
+    "filterBy": "Filtra per vetrina",
+    "allStorefronts": "Tutte le vetrine",
+    "noStorefront": "Senza vetrina",
+    "assign": "Assegna vetrina",
+    "status": {
+      "draft": "Bozza",
+      "published": "Online",
+      "hidden": "Nascosta da Domia"
+    },
+    "stats": {
+      "stays": "Alloggi",
+      "images": "Immagini",
+      "messages": "Messaggi"
+    },
+    "card": {
+      "featured": "In evidenza",
+      "from": "da",
+      "stays_one": "{{count}} alloggio",
+      "stays_other": "{{count}} alloggi"
+    },
+    "checklist": {
+      "basics": "Dai un nome alla vetrina",
+      "about": "Racconta la tua storia (Chi siamo)",
+      "location": "Aggiungi la località",
+      "contact": "Aggiungi telefono, WhatsApp o email",
+      "slides": "Carica almeno 1 immagine del carosello"
+    },
+    "empty": {
+      "title": "Crea la tua vetrina",
+      "text": "Una vetrina è il tuo sito web su Domia — come un canale per il tuo B&B. Gli ospiti arrivano qui, sfogliano i tuoi alloggi, leggono la tua storia e ti contattano direttamente.",
+      "perks": {
+        "carousel": "Un carosello a tutta pagina con le tue foto",
+        "site": "Chi siamo, contatti e un footer tutto tuo",
+        "properties": "Tutte le tue strutture, con ricerca e filtri",
+        "share": "Un solo link da condividere su Instagram ed email"
+      }
+    },
+    "new": {
+      "title": "Nuova vetrina",
+      "text": "Parti dall'essenziale — poi aggiungerai immagini, la tua storia e i contatti.",
+      "submit": "Crea e continua",
+      "preview": "Anteprima",
+      "steps": {
+        "create": "Nome, indirizzo web e colore",
+        "carousel": "Carica le immagini del carosello",
+        "about": "Racconta la tua storia",
+        "contact": "Contatti",
+        "publish": "Pubblica e condividi"
+      }
+    },
+    "form": {
+      "name": "Nome della vetrina",
+      "namePh": "es. Casa Sole B&B",
+      "slug": "Indirizzo web",
+      "slugHint": "Il link della tua vetrina — breve, minuscolo, facile da condividere.",
+      "slugChange": "Cambiando l'indirizzo, i link già condivisi smetteranno di funzionare.",
+      "tagline": "Slogan",
+      "taglinePh": "es. Camere vista mare nel cuore di Cagliari",
+      "taglineHint": "Mostrato sotto il nome e nel carosello.",
+      "city": "Città",
+      "region": "Regione",
+      "accent": "Colore del brand",
+      "accentHint": "Usato per pulsanti ed evidenziazioni nella tua vetrina.",
+      "custom": "Personalizzato"
+    },
+    "welcome": {
+      "title": "“{{name}}” è stata creata!",
+      "text": "Ora: carica le immagini del carosello, scrivi il Chi siamo e aggiungi i contatti. Pubblica quando la checklist è completa."
+    },
+    "tabs": {
+      "stays": "Alloggi",
+      "about": "Chi siamo",
+      "contact": "Contatti"
+    },
+    "tabs2": {
+      "branding": "Brand",
+      "carousel": "Carosello",
+      "about": "Chi siamo",
+      "contact": "Località e contatti",
+      "properties": "Strutture",
+      "messages": "Messaggi"
+    },
+    "branding": {
+      "text": "Nome, indirizzo web, logo e colori della tua vetrina."
+    },
+    "logo": {
+      "label": "Logo",
+      "hint": "Immagine quadrata, almeno 256×256 px. Senza logo mostriamo le tue iniziali.",
+      "upload": "Carica logo",
+      "change": "Cambia logo",
+      "updated": "Logo aggiornato"
+    },
+    "carousel": {
+      "text": "Le grandi immagini in cima alla tua vetrina. Caricale, aggiungi un titolo e riordinale quando vuoi — la prima è anche la copertina.",
+      "max": "Massimo {{max}} immagini nel carosello",
+      "uploaded_one": "Immagine caricata",
+      "uploaded_other": "{{count}} immagini caricate",
+      "drop": "Trascina qui le immagini",
+      "dropHint": "JPG, PNG o WebP · max 5 MB ciascuna · meglio orizzontali (1920×1080)",
+      "choose": "Scegli immagini",
+      "first": "Copertina",
+      "moveLeft": "Sposta prima",
+      "moveRight": "Sposta dopo",
+      "previewLabel": "Anteprima",
+      "title": "Titolo",
+      "subtitle": "Sottotitolo",
+      "titlePh": "Titolo (facoltativo)",
+      "subtitlePh": "Sottotitolo (facoltativo)",
+      "addCaption": "Aggiungi titolo e testo"
+    },
+    "about": {
+      "text": "Racconta agli ospiti chi sei e cosa rende speciale il tuo posto.",
+      "label": "La tua storia",
+      "ph": "Siamo un B&B a conduzione familiare nel centro storico…",
+      "min_one": "Ancora {{count}} carattere",
+      "min_other": "Ancora {{count}} caratteri",
+      "highlights": "Punti di forza",
+      "highlightPh": "es. Colazione inclusa",
+      "add": "Aggiungi",
+      "highlightHint": "Fino a 8 brevi punti di forza, mostrati come badge.",
+      "established": "Dal (anno)",
+      "languages": "Lingue parlate",
+      "stays": "Alloggi",
+      "based": "Sede",
+      "empty": "Questo host non ha ancora scritto la sua storia.",
+      "more": "Leggi tutto",
+      "less": "Mostra meno",
+      "why": {
+        "noFees": "Prenoti diretto: nessuna commissione di portali",
+        "secure": "Pagamenti sicuri",
+        "direct": "Parli direttamente con l'host"
+      }
+    },
+    "contactEdit": {
+      "text": "Dove ti trovi e come gli ospiti possono contattarti. Mostrato nella sezione Contatti e nel footer.",
+      "location": "Località",
+      "address": "Indirizzo",
+      "postalCode": "CAP",
+      "details": "Contatti",
+      "detailsHint": "Aggiungi almeno un telefono, WhatsApp o email.",
+      "hoursPh": "es. Tutti i giorni 8:00–22:00",
+      "socials": "Profili social"
+    },
+    "props": {
+      "text": "Le strutture elencate in questa vetrina. Gli ospiti possono cercarle e filtrarle nella vetrina.",
+      "add": "Aggiungi struttura",
+      "empty": "Ancora nessuna struttura",
+      "emptyText": "Aggiungi la prima struttura a questa vetrina — apparirà tra gli Alloggi una volta pubblicata.",
+      "moveTo": "Sposta in…",
+      "moved": "“{{name}}” spostata"
+    },
+    "msg": {
+      "text": "I messaggi che gli ospiti inviano dal modulo contatti della vetrina.",
+      "all": "Tutti",
+      "unread": "Da leggere",
+      "empty": "Ancora nessun messaggio",
+      "noUnread": "Hai letto tutto",
+      "emptyText": "Quando gli ospiti ti scrivono dalla vetrina, i loro messaggi compaiono qui.",
+      "reply": "Rispondi via email",
+      "call": "Chiama",
+      "markRead": "Segna come letto",
+      "markUnread": "Segna come da leggere",
+      "re": "la tua richiesta",
+      "deleteTitle": "Eliminare il messaggio?",
+      "deleteText": "Il messaggio sarà eliminato definitivamente."
+    },
+    "danger": {
+      "title": "Elimina vetrina",
+      "text": "Elimina definitivamente la vetrina, le sue immagini e i messaggi.",
+      "notEmpty_one": "Sposta o elimina prima la sua {{count}} struttura.",
+      "notEmpty_other": "Sposta o elimina prima le sue {{count}} strutture.",
+      "delete": "Elimina vetrina",
+      "confirm": "“{{name}}”, le immagini del carosello e i messaggi saranno eliminati definitivamente."
+    },
+    "picker": {
+      "label": "Vetrina",
+      "none": "Non hai ancora una vetrina.",
+      "hint": "La vetrina in cui è elencata questa struttura."
+    },
+    "dash": {
+      "title_one": "La tua vetrina",
+      "title_other": "Le tue vetrine ({{count}})",
+      "emptyTitle": "Crea la tua vetrina",
+      "emptyText": "Il tuo sito web su Domia: un carosello con le tue foto, la tua storia, i contatti e tutte le tue strutture — con un solo link da condividere.",
+      "unread_one": "{{count}} nuovo messaggio",
+      "unread_other": "{{count}} nuovi messaggi"
+    },
+    "home": {
+      "eyebrow": "Prenota diretto dagli host",
+      "title": "Conosci i nostri host",
+      "subtitle": "Esplora la vetrina di ogni host — la loro storia, i loro alloggi, senza intermediari.",
+      "viewAll": "Tutti gli host"
+    },
+    "directory": {
+      "eyebrow": "Host su Domia",
+      "title": "Ogni host, il suo spazio",
+      "text": "Scopri B&B e boutique hotel locali, visita la loro vetrina e prenota direttamente.",
+      "searchPh": "Cerca per nome o città",
+      "count_one": "{{count}} host",
+      "count_other": "{{count}} host",
+      "empty": "Nessun host trovato",
+      "emptyText": "Prova un altro nome o città.",
+      "sorts": {
+        "recommended": "Consigliati",
+        "newest": "Più recenti",
+        "name": "Nome A–Z"
+      }
+    },
+    "page": {
+      "explore": "Scopri gli alloggi",
+      "contactUs": "Contattaci",
+      "prevSlide": "Immagine precedente",
+      "nextSlide": "Immagine successiva",
+      "slideN": "Immagine {{n}}",
+      "pause": "Pausa",
+      "play": "Riproduci",
+      "share": "Condividi",
+      "linkCopied": "Link copiato",
+      "message": "Scrivici",
+      "seeStays": "Vedi alloggi",
+      "reviewsN_one": "{{count}} recensione",
+      "reviewsN_other": "{{count}} recensioni",
+      "since": "Dal {{year}}",
+      "staysTitle": "I nostri alloggi",
+      "staysText": "Cerca e filtra tutti gli alloggi di {{name}}.",
+      "aboutTitle": "Chi è {{name}}",
+      "contactTitle": "Contattaci",
+      "contactText": "Domande su un alloggio o richieste speciali? Di solito rispondiamo in poche ore.",
+      "previewBanner": "Anteprima — questa vetrina non è ancora pubblica.",
+      "edit": "Modifica",
+      "notFound": "Vetrina non trovata",
+      "browseOthers": "Scopri altri host",
+      "titleSuffix": "Prenota diretto",
+      "sections": "Sezioni della vetrina",
+      "backToTop": "Torna su"
+    },
+    "explore": {
+      "searchPh": "Cerca alloggi per nome o luogo",
+      "filters": "Filtri",
+      "sort": "Ordina per",
+      "guests": "Ospiti",
+      "anyGuests": "Ospiti",
+      "guestsN_one": "{{count}} ospite",
+      "guestsN_other": "{{count}} ospiti",
+      "reset": "Azzera",
+      "allLocations": "Tutte le località",
+      "resultsN_one": "{{count}} alloggio",
+      "resultsN_other": "{{count}} alloggi",
+      "clearAll": "Cancella tutto",
+      "price": "Prezzo a notte",
+      "priceRange": "Qui gli alloggi vanno da {{min}} a {{max}}",
+      "min": "Min",
+      "max": "Max",
+      "type": "Tipo di struttura",
+      "stars": "Stelle",
+      "themes": "Temi",
+      "amenities": "Servizi",
+      "showN_one": "Mostra {{count}} alloggio",
+      "showN_other": "Mostra {{count}} alloggi",
+      "showMore": "Mostra altri ({{count}})",
+      "noMatch": "Nessun alloggio corrisponde alla ricerca",
+      "noMatchText": "Prova a rimuovere un filtro o a cercare qualcos'altro.",
+      "comingSoon": "Nuovi alloggi in arrivo",
+      "comingSoonText": "Questo host sta preparando i suoi annunci. Contattalo direttamente per la disponibilità."
+    },
+    "contact": {
+      "call": "Chiamaci",
+      "emailUs": "Email",
+      "website": "Sito web",
+      "hours": "Orari",
+      "address": "Indirizzo",
+      "directions": "Indicazioni",
+      "map": "Mappa",
+      "waText": "Ciao {{name}}, vorrei informazioni su un soggiorno.",
+      "formTitle": "Invia un messaggio",
+      "formText": "Chiedi disponibilità, prezzi o qualsiasi altra cosa.",
+      "name": "Il tuo nome",
+      "email": "Email",
+      "phone": "Telefono",
+      "property": "Struttura",
+      "anyProperty": "Qualsiasi / non so",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "guests": "Ospiti",
+      "message": "Messaggio",
+      "messagePh": "Ciao! Siamo interessati a…",
+      "privacy": "I tuoi dati sono condivisi solo con questo host.",
+      "send": "Invia messaggio",
+      "sending": "Invio…",
+      "sentTitle": "Messaggio inviato!",
+      "sentText": "Grazie — l'host ti risponderà presto via email.",
+      "another": "Invia un altro messaggio",
+      "previewDisabled": "Il modulo contatti è disponibile quando la vetrina è pubblicata."
+    },
+    "footer": {
+      "explore": "Esplora",
+      "contact": "Contatti",
+      "rights": "Tutti i diritti riservati",
+      "poweredBy": "Realizzato con"
+    },
+    "admin": {
+      "title": "Vetrine",
+      "subtitle": "Le vetrine di tutti gli owner. Aprine una per vederne i dettagli e le strutture.",
+      "search": "Cerca nome, indirizzo, città, email",
+      "owner": "Owner",
+      "stays": "Alloggi",
+      "empty": "Nessuna vetrina trovata",
+      "details": "Dettagli",
+      "back": "Tutte le vetrine",
+      "business": "Attività",
+      "contactPerson": "Referente",
+      "activity": "Attività",
+      "created": "Creata",
+      "published": "Prima pubblicazione",
+      "images": "Immagini carosello",
+      "unreadN": "{{count}} da leggere",
+      "propertiesIn_one": "Strutture in questa vetrina ({{count}})",
+      "propertiesIn_other": "Strutture in questa vetrina ({{count}})",
+      "ownerStorefronts_one": "Vetrina ({{count}})",
+      "ownerStorefronts_other": "Vetrine ({{count}})",
+      "noneForOwner": "Questo owner non ha ancora creato una vetrina",
+      "statLabel": "Vetrine online",
+      "statHint_one": "{{count}} bozza",
+      "statHint_other": "{{count}} bozze"
+    }
+  }
+}
