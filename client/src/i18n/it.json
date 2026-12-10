@@ -359,7 +359,17 @@
     },
     "backHome": "Torna alla home",
     "or": "Oppure",
-    "legalNotice": "Continuando, accetti i <terms>Termini di servizio</terms> e l’<privacy>Informativa sulla privacy</privacy> di Domia."
+    "legalNotice": "Continuando, accetti i <terms>Termini di servizio</terms> e l’<privacy>Informativa sulla privacy</privacy> di Domia.",
+    "aside": {
+      "guest": {
+        "title1": "Prenota diretto,",
+        "title2": "vivi locale"
+      },
+      "owner": {
+        "title1": "Il tuo B&B,",
+        "title2": "ovunque"
+      }
+    }
   },
   "onboarding": {
     "progress": "Avanzamento registrazione",

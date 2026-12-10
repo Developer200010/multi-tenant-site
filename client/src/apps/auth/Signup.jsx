@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import { Luggage, Building2, ArrowLeft, ArrowRight, Mail, Home, Check, Loader2, CircleCheck } from 'lucide-react';
+import { Luggage, Building2, ArrowLeft, ArrowRight, Mail, Home, Check, Loader2, CircleCheck, UserPlus } from 'lucide-react';
 import AuthCard, { OrDivider, pillPrimary, pillOutline } from './AuthCard';
 import { Button, Input, PasswordInput, PhoneInput } from '../../components/ui';
 import { useAuth } from '../../store/AuthContext';
@@ -179,6 +179,7 @@ export default function Signup() {
     return (
       <AuthCard
         variant="guest"
+        icon={UserPlus}
         title={t('auth.signup.chooseTitle')}
         subtitle={t('auth.signup.chooseSubtitle')}
         footer={<>{t('auth.signup.haveAccount')}{' '}<Link to="/login" className="font-semibold text-brand hover:underline">{t('nav.login')}</Link></>}

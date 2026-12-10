@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import { Mail, UserPlus, Building2 } from 'lucide-react';
+import { Mail, UserPlus, Building2, LogIn } from 'lucide-react';
 import AuthCard, { OrDivider, pillPrimary, pillOutline } from './AuthCard';
 import { Button, Input, PasswordInput } from '../../components/ui';
 import { useAuth } from '../../store/AuthContext';
@@ -35,6 +35,7 @@ export default function Login() {
   return (
     <AuthCard
       variant="guest"
+      icon={LogIn}
       title={t('auth.login.title')}
       subtitle={t('auth.login.subtitle')}
       footer={(

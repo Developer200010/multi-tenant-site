@@ -46,7 +46,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
 .confetti { animation: confetti-fall 2.6s ease-in both; }
 @media (prefers-reduced-motion: reduce) { .confetti, .animate-ping { animation: none; } }
 
-/* Auth card: gently floating photo bubbles */
-@keyframes auth-float { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -10px); } }
-.auth-float { animation: auth-float 6s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .auth-float { animation: none; } }
+/* Auth card orbit: rings spin slowly, their icons counter-spin to stay upright */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+.orbit-spin { animation: orbit-spin 80s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }

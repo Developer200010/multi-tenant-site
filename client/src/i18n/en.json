@@ -359,7 +359,17 @@
     },
     "backHome": "Back to home",
     "or": "Or",
-    "legalNotice": "By continuing, you agree to Domia’s <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+    "legalNotice": "By continuing, you agree to Domia’s <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+    "aside": {
+      "guest": {
+        "title1": "Book direct,",
+        "title2": "stay local"
+      },
+      "owner": {
+        "title1": "Your B&B,",
+        "title2": "everywhere"
+      }
+    }
   },
   "onboarding": {
     "progress": "Signup progress",
