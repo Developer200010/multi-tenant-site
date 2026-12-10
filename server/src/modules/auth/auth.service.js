@@ -92,6 +92,21 @@ export async function getSession(userId) {
   return { user, tenant };
 }
 
+export async function changePassword(userId, { currentPassword, newPassword }) {
+  const user = await User.findById(userId).select('+passwordHash');
+  if (!user || user.status !== 'active') throw ApiError.unauthorized('Session expired');
+  if (!(await user.checkPassword(currentPassword))) {
+    throw ApiError.badRequest('Your current password is incorrect', { currentPassword: 'Incorrect password' });
+  }
+  if (await user.checkPassword(newPassword)) {
+    throw ApiError.badRequest('Choose a password different from the current one', { newPassword: 'Same as the current password' });
+  }
+  await user.setPassword(newPassword);
+  user.tokenVersion += 1;
+  await user.save();
+  return user;
+}
+
 export async function forgotPassword(email) {
   const user = await User.findOne({ email });
   if (!user) return; // respond the same either way

@@ -1,5 +1,5 @@
+import { Navigate } from 'react-router-dom';
 import GuestLayout from '../../components/layouts/GuestLayout';
-import Placeholder from '../../components/Placeholder';
 import { RequireAuth, GuestOnly } from '../../routes/guards';
 import Home from './pages/Home';
 import Search from './pages/Search';
@@ -11,6 +11,12 @@ import Login from '../auth/Login';
 import Signup from '../auth/Signup';
 import ForgotPassword from '../auth/ForgotPassword';
 import ResetPassword from '../auth/ResetPassword';
+import BookingCheckout from './pages/booking/BookingCheckout';
+import BookingConfirmation from './pages/booking/BookingConfirmation';
+import AccountLayout from './account/AccountLayout';
+import MyBookings from './account/MyBookings';
+import AccountBookingDetail from './account/AccountBookingDetail';
+import Profile from './account/Profile';
 
 const guestRoutes = [
   // Auth pages (full-screen, no site header)
@@ -39,9 +45,22 @@ const guestRoutes = [
       { path: 'terms', element: <Legal key="terms" doc="terms" /> },
       { path: 'privacy', element: <Legal key="privacy" doc="privacy" /> },
       {
+        // Only signed-in visitors can book or see their trips
         element: <RequireAuth roles={['guest']} />,
         children: [
-          { path: 'my-bookings', element: <div className="mx-auto max-w-7xl px-4 py-10"><Placeholder titleKey="nav.myBookings" /></div> },
+          { path: 'book/:slug', element: <BookingCheckout /> },
+          { path: 'book/confirmation/:reference', element: <BookingConfirmation /> },
+          {
+            path: 'account',
+            element: <AccountLayout />,
+            children: [
+              { index: true, element: <Navigate to="/account/bookings" replace /> },
+              { path: 'bookings', element: <MyBookings /> },
+              { path: 'bookings/:reference', element: <AccountBookingDetail /> },
+              { path: 'profile', element: <Profile /> },
+            ],
+          },
+          { path: 'my-bookings', element: <Navigate to="/account/bookings" replace /> },
         ],
       },
     ],

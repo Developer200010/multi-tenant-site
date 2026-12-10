@@ -4,7 +4,9 @@ import Category from '../../models/Category.js';
 import Storefront from '../../models/Storefront.js';
 import { resolveForProperty, findForTenant as findStorefront } from '../storefront/storefront.service.js';
 import ApiError from '../../utils/ApiError.js';
-import { PLANS } from '../../config/plans.js';
+import * as plans from '../billing/plans.service.js';
+import Booking, { HOLDING_STATUSES } from '../../models/Booking.js';
+import RoomNight from '../../models/RoomNight.js';
 import { saveFile, removeFile } from '../../utils/storage.js';
 import { uniqueSlug } from '../../utils/slugify.js';
 
@@ -20,11 +22,6 @@ export async function findForTenant(tenantId, propertyId) {
   const property = await Property.findOne({ _id: propertyId, tenantId });
   if (!property) throw ApiError.notFound('Property not found');
   return property;
-}
-
-export function propertyLimit(tenant) {
-  const plan = PLANS[tenant.subscription?.plan];
-  return plan ? plan.limits.properties : 0;
 }
 
 // Table rows for the owner's "Properties" page.
@@ -54,34 +51,53 @@ export async function listForTenant(tenant) {
     };
   });
   const usedUnits = items.reduce((s, i) => s + i.rooms.units, 0);
-  const plan = PLANS[tenant.subscription?.plan];
+  const limits = await plans.limitsFor(tenant);
   return {
     items,
     storefronts: [...sfBy.values()],
     limits: {
-      properties: { used: items.length, max: plan?.limits.properties ?? 0 },
-      rooms: { used: usedUnits, max: plan?.limits.rooms ?? 0 },
+      properties: { used: items.length, max: limits.properties },
+      rooms: { used: usedUnits, max: limits.rooms },
+      storefronts: { used: sfs.length, max: limits.storefronts },
       plan: tenant.subscription?.plan || null,
+      planName: limits.plan?.name || tenant.subscription?.planName || null,
     },
   };
 }
 
 export async function create(tenant, data) {
-  const max = propertyLimit(tenant);
-  const count = await Property.countDocuments({ tenantId: tenant._id });
-  if (max !== null && count >= max) {
-    throw new ApiError(403, `Your plan allows up to ${max} properties. Upgrade to add more.`, { code: 'PROPERTY_LIMIT', limit: max });
-  }
+  await plans.assertWithinLimit(tenant, 'properties');
   const storefront = await resolveForProperty(tenant._id, data.storefrontId);
   const blank = new Property({ tenantId: tenant._id, storefrontId: storefront._id, name: data.name, slug: await uniqueSlug(Property, data.name) });
-  return update(blank, { ...data, storefrontId: undefined });
+  const property = await update(blank, { ...data, storefrontId: undefined });
+  // Two requests racing past the check: the later one is rolled back.
+  const { properties: max } = await plans.limitsFor(tenant);
+  if (max !== null) {
+    const newer = await Property.countDocuments({ tenantId: tenant._id, _id: { $lte: property._id } });
+    if (newer > max) {
+      await Property.deleteOne({ _id: property._id });
+      await plans.assertWithinLimit(tenant, 'properties');
+    }
+  }
+  return property;
+}
+
+// Upcoming stays that still occupy rooms (blocks deleting a property/room or shrinking inventory)
+export async function activeBookingCount(filter) {
+  const today = new Date().toISOString().slice(0, 10);
+  return Booking.countDocuments({ ...filter, status: { $in: HOLDING_STATUSES }, checkOut: { $gt: today } });
 }
 
 export async function remove(property) {
+  const active = await activeBookingCount({ propertyId: property._id });
+  if (active) {
+    throw new ApiError(409, `This property has ${active} upcoming booking(s). Cancel them before deleting it.`, { code: 'HAS_BOOKINGS', count: active });
+  }
   const rooms = await Room.find({ propertyId: property._id }).lean();
   const files = [...property.photos.map((p) => p.url), ...rooms.flatMap((r) => (r.photos || []).map((p) => p.url))];
   await Promise.all(files.map((url) => removeFile(url).catch(() => {})));
   await Room.deleteMany({ propertyId: property._id });
+  await RoomNight.deleteMany({ propertyId: property._id });
   await property.deleteOne();
 }
 
@@ -188,12 +204,17 @@ export async function recalcSummary(property) {
 
 // The plan's room limit counts units across ALL of the owner's properties.
 async function assertRoomLimit(tenant, extraUnits, excludeRoomId) {
-  const limit = PLANS[tenant.subscription?.plan]?.limits.rooms;
-  if (!limit) return; // unlimited
   const rooms = await Room.find({ tenantId: tenant._id, _id: { $ne: excludeRoomId } }).select('quantity').lean();
   const used = rooms.reduce((sum, r) => sum + (r.quantity || 1), 0);
-  if (used + extraUnits > limit) {
-    throw new ApiError(403, `Your plan allows up to ${limit} rooms across all properties. Upgrade to add more.`, { code: 'ROOM_LIMIT', limit });
+  await plans.assertWithinLimit(tenant, 'rooms', { extra: extraUnits, used });
+}
+
+// Units can't drop below what is already booked on any future night.
+async function assertQuantityCoversBookings(room, quantity) {
+  const today = new Date().toISOString().slice(0, 10);
+  const peak = await RoomNight.findOne({ roomId: room._id, date: { $gte: today } }).sort({ booked: -1 }).lean();
+  if (peak && peak.booked > quantity) {
+    throw new ApiError(409, `${peak.booked} unit(s) of this room are already booked on ${peak.date}. Keep at least ${peak.booked}.`, { code: 'HAS_BOOKINGS', booked: peak.booked });
   }
 }
 
@@ -212,7 +233,10 @@ export async function createRoom(tenant, property, data) {
 export async function updateRoom(tenant, property, roomId, data) {
   const room = await Room.findOne({ _id: roomId, propertyId: property._id });
   if (!room) throw ApiError.notFound('Room not found');
-  if (data.quantity !== undefined) await assertRoomLimit(tenant, data.quantity, room._id);
+  if (data.quantity !== undefined) {
+    await assertRoomLimit(tenant, data.quantity, room._id);
+    await assertQuantityCoversBookings(room, data.quantity);
+  }
   room.set(data);
   await room.save();
   await recalcSummary(property);
@@ -221,8 +245,13 @@ export async function updateRoom(tenant, property, roomId, data) {
 }
 
 export async function deleteRoom(property, roomId) {
+  const existing = await Room.findOne({ _id: roomId, propertyId: property._id });
+  if (!existing) throw ApiError.notFound('Room not found');
+  const active = await activeBookingCount({ roomId: existing._id });
+  if (active) throw new ApiError(409, `This room has ${active} upcoming booking(s). Cancel them before deleting it.`, { code: 'HAS_BOOKINGS', count: active });
   const room = await Room.findOneAndDelete({ _id: roomId, propertyId: property._id });
   if (!room) throw ApiError.notFound('Room not found');
+  await RoomNight.deleteMany({ roomId: room._id });
   await Promise.all((room.photos || []).map((p) => removeFile(p.url)));
   await recalcSummary(property);
   await enforcePublishable(property);

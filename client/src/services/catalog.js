@@ -11,6 +11,7 @@ export const publicApi = {
   storefronts: (params) => api.get('/public/storefronts', { params }).then(data),
   storefront: (slug) => api.get(`/public/storefronts/${encodeURIComponent(slug)}`).then(data),
   sendInquiry: (slug, body) => api.post(`/public/storefronts/${encodeURIComponent(slug)}/inquiries`, body).then(data),
+  availability: (slug, params) => api.get(`/public/properties/${encodeURIComponent(slug)}/availability`, { params }).then(data),
   legalVersions: () => api.get('/public/legal').then(data),
   legalView: (body) => api.post('/public/legal/view', body),
 };
@@ -88,8 +89,53 @@ export const propertyApi = (id) => {
   };
 };
 
+// Visitor: own bookings
+export const accountApi = {
+  bookings: (params) => api.get('/account/bookings', { params }).then(data),
+  booking: (ref) => api.get(`/account/bookings/${encodeURIComponent(ref)}`).then(data),
+  create: (body) => api.post('/account/bookings', body).then(data),
+  sync: (ref, sessionId) => api.post(`/account/bookings/${encodeURIComponent(ref)}/sync`, { sessionId }).then(data),
+  update: (ref, body) => api.patch(`/account/bookings/${encodeURIComponent(ref)}`, body).then(data),
+  cancel: (ref, reason) => api.post(`/account/bookings/${encodeURIComponent(ref)}/cancel`, { reason }).then(data),
+};
+
+// Owner: bookings of their own properties
+export const ownerBookingsApi = {
+  list: (params) => api.get('/owner/bookings', { params }).then(data),
+  get: (id) => api.get(`/owner/bookings/${id}`).then(data),
+  update: (id, body) => api.patch(`/owner/bookings/${id}`, body).then(data),
+  action: (id, action, body = {}) => api.post(`/owner/bookings/${id}/${action}`, body).then(data),
+  rooms: (propertyId) => api.get('/owner/bookings/rooms', { params: { propertyId } }).then(data),
+};
+
 // Super admin
+export const adminBookingsApi = {
+  list: (params) => api.get('/admin/bookings', { params }).then(data),
+  get: (id) => api.get(`/admin/bookings/${id}`).then(data),
+  create: (body) => api.post('/admin/bookings', body).then(data),
+  update: (id, body) => api.patch(`/admin/bookings/${id}`, body).then(data),
+  action: (id, action, body = {}) => api.post(`/admin/bookings/${id}/${action}`, body).then(data),
+  setStatus: (id, body) => api.post(`/admin/bookings/${id}/status`, body).then(data),
+  refund: (id, body) => api.post(`/admin/bookings/${id}/refund`, body).then(data),
+  remove: (id) => api.delete(`/admin/bookings/${id}`),
+  rooms: (propertyId) => api.get('/admin/bookings/options/rooms', { params: { propertyId } }).then(data),
+  propertyOptions: (q) => api.get('/admin/bookings/options/properties', { params: { q } }).then(data),
+  travellerOptions: (q) => api.get('/admin/bookings/options/travellers', { params: { q } }).then(data),
+};
+
 export const adminApi = {
+  plans: () => api.get('/admin/plans').then(data),
+  createPlan: (body) => api.post('/admin/plans', body).then(data),
+  updatePlan: (id, body) => api.patch(`/admin/plans/${id}`, body).then(data),
+  deletePlan: (id) => api.delete(`/admin/plans/${id}`),
+  subscriptions: (params) => api.get('/admin/subscriptions', { params }).then(data),
+  subscription: (tenantId) => api.get(`/admin/subscriptions/${tenantId}`).then(data),
+  changeSubscriptionPlan: (tenantId, body) => api.post(`/admin/subscriptions/${tenantId}/change-plan`, body).then(data),
+  cancelSubscription: (tenantId, body) => api.post(`/admin/subscriptions/${tenantId}/cancel`, body).then(data),
+  resumeSubscription: (tenantId) => api.post(`/admin/subscriptions/${tenantId}/resume`).then(data),
+  setSubscriptionEnd: (tenantId, currentPeriodEnd) => api.patch(`/admin/subscriptions/${tenantId}`, { currentPeriodEnd }).then(data),
+  traveller: (id) => api.get(`/admin/travellers/${id}`).then(data),
+  createTraveller: (body) => api.post('/admin/travellers', body).then(data),
   consents: (params) => api.get('/admin/consents', { params }).then(data),
   travellerConsent: (id) => api.get(`/admin/travellers/${id}/consent`).then(data),
   stats: () => api.get('/admin/stats').then(data),

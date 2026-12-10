@@ -165,7 +165,7 @@ export default function Properties() {
             <StatCard icon={Globe} tone="green" label={t('properties.stats.published')} value={published} hint={t('properties.stats.publishedHint')} />
             <StatCard icon={FileClock} tone="amber" label={t('properties.stats.drafts')} value={items.length - published} hint={t('properties.stats.draftsHint')} />
             <div className="rounded-2xl bg-white p-5 shadow-card">
-              <p className="text-sm font-medium text-gray-500">{t('properties.stats.plan', { plan: limits.plan ? t(`plans.items.${limits.plan}.name`) : '—' })}</p>
+              <p className="text-sm font-medium text-gray-500">{t('properties.stats.plan', { plan: limits.planName || '—' })}</p>
               <div className="mt-3 space-y-3">
                 <Usage label={t('properties.stats.properties')} used={limits.properties.used} max={limits.properties.max} />
                 <Usage label={t('properties.stats.rooms')} used={limits.rooms.used} max={limits.rooms.max} />

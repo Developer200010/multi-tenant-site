@@ -46,6 +46,11 @@ const propertySchema = new mongoose.Schema(
       partiesAllowed: { type: Boolean, default: false },
     },
     houseRules: { type: String, trim: true, maxlength: 2000 },
+    // How guests book: pay online by card (Stripe) or at the property; instant or owner-approved.
+    booking: {
+      paymentMode: { type: String, enum: ['property', 'online'], default: 'property' },
+      instantBook: { type: Boolean, default: true },
+    },
     languages: [{ type: String, enum: ['it', 'en', 'de', 'fr', 'es'] }],
     amenities: [{ type: String, enum: AMENITY_KEYS }],
     photos: { type: [photoSchema], default: [] }, // first photo = cover

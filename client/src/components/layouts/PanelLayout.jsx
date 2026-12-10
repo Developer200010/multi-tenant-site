@@ -19,7 +19,7 @@ export default function PanelLayout({ titleKey, navItems, home }) {
     await logout();
     navigate(home === '/super-admin' ? '/super-admin/login' : '/');
   };
-  const plan = tenant?.subscription?.status === 'active' ? tenant.subscription.plan : null;
+  const plan = ['active', 'past_due'].includes(tenant?.subscription?.status) ? tenant.subscription.planName || tenant.subscription.plan : null;
 
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -31,7 +31,7 @@ export default function PanelLayout({ titleKey, navItems, home }) {
       {tenant && (
         <div className="mx-3 mb-4 rounded-2xl bg-sand p-3">
           <p className="truncate text-sm font-semibold">{tenant.name}</p>
-          {plan && <span className="mt-1.5 inline-block rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">{t(`plans.items.${plan}.name`)}</span>}
+          {plan && <span className="mt-1.5 inline-block rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">{plan}</span>}
           <Link to="/owner/properties" onClick={() => setOpen(false)} className="mt-2 flex items-center gap-1 text-xs font-medium text-brand hover:underline">
             {t('dashboard.properties.manage')} <ArrowRight className="h-3 w-3" />
           </Link>

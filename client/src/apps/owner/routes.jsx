@@ -16,19 +16,23 @@ import OnboardingLayout from './onboarding/OnboardingLayout';
 import Plans from './onboarding/Plans';
 import Checkout from './onboarding/Checkout';
 import ApplicationStatus from './onboarding/ApplicationStatus';
+import CheckoutReturn from './onboarding/CheckoutReturn';
+import OwnerBookings from './pages/bookings/Bookings';
+import OwnerBookingDetail from './pages/bookings/BookingDetail';
+import Billing from './pages/billing/Billing';
 
 const navItems = [
   { to: '/owner', labelKey: 'nav.dashboard', icon: LayoutDashboard, end: true },
   { to: '/owner/storefronts', labelKey: 'sf.title', icon: Store },
   { to: '/owner/properties', labelKey: 'nav.properties', icon: Building2 },
-  { to: '/owner/bookings', labelKey: 'nav.bookings', icon: CalendarCheck, soon: true },
+  { to: '/owner/bookings', labelKey: 'nav.bookings', icon: CalendarCheck },
   { to: '/owner/calendar', labelKey: 'nav.calendar', icon: CalendarDays, soon: true },
   { to: '/owner/guests', labelKey: 'nav.guests', icon: Users, soon: true },
   { to: '/owner/pricing', labelKey: 'nav.pricing', icon: Tag, soon: true },
   { to: '/owner/promotions', labelKey: 'nav.promotions', icon: Percent, soon: true },
   { to: '/owner/ota', labelKey: 'nav.otaSync', icon: RefreshCw, soon: true },
   { to: '/owner/concierge', labelKey: 'nav.concierge', icon: Bot, soon: true },
-  { to: '/owner/settings', labelKey: 'nav.billing', icon: CreditCard, soon: true },
+  { to: '/owner/billing', labelKey: 'nav.billing', icon: CreditCard },
 ];
 
 const placeholder = (path) => {
@@ -48,6 +52,7 @@ const ownerRoutes = {
           children: [
             { path: 'plan', element: <Plans /> },
             { path: 'checkout', element: <Checkout /> },
+            { path: 'checkout/return', element: <CheckoutReturn /> },
           ],
         },
         {
@@ -72,7 +77,11 @@ const ownerRoutes = {
             { path: 'properties/:id', element: <PropertyEditor /> },
             { path: 'properties/:id/setup', element: <PropertyWizard /> },
             { path: 'property', element: <Navigate to="/owner/properties" replace /> },
-            ...['bookings', 'calendar', 'guests', 'pricing', 'promotions', 'ota', 'concierge', 'settings'].map(placeholder),
+            { path: 'bookings', element: <OwnerBookings /> },
+            { path: 'bookings/:id', element: <OwnerBookingDetail /> },
+            { path: 'billing', element: <Billing /> },
+            { path: 'settings', element: <Navigate to="/owner/billing" replace /> },
+            ...['calendar', 'guests', 'pricing', 'promotions', 'ota', 'concierge'].map(placeholder),
           ],
         },
       ],

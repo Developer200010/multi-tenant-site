@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, CircleUserRound, LogOut, LayoutDashboard, CalendarCheck, Building2, ShieldCheck, LogIn, UserPlus } from 'lucide-react';
+import { Menu, CircleUserRound, LogOut, LayoutDashboard, CalendarCheck, Building2, ShieldCheck, LogIn, UserPlus, UserRound } from 'lucide-react';
 import { useAuth } from '../store/AuthContext';
 
 export function Avatar({ user, className = 'h-8 w-8 text-sm' }) {
@@ -81,7 +81,8 @@ export default function UserMenu() {
                 <p className="font-semibold">{user.firstName} {user.lastName}</p>
                 <p className="truncate text-xs text-gray-500">{user.email}</p>
               </div>
-              {user.role === 'guest' && <Item to="/my-bookings" icon={CalendarCheck} tone="brand" onClick={done}>{t('nav.myBookings')}</Item>}
+              {user.role === 'guest' && <Item to="/account/bookings" icon={CalendarCheck} tone="brand" onClick={done}>{t('nav.myBookings')}</Item>}
+              {user.role === 'guest' && <Item to="/account/profile" icon={UserRound} tone="amber" onClick={done}>{t('account.profile')}</Item>}
               {user.role === 'owner' && <Item to="/owner" icon={LayoutDashboard} tone="brand" onClick={done}>{t('nav.ownerDashboard')}</Item>}
               {user.role === 'superadmin' && <Item to="/super-admin" icon={ShieldCheck} tone="violet" onClick={done}>{t('nav.superAdmin')}</Item>}
               <div className="my-1 border-t border-gray-100" />

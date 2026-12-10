@@ -15,7 +15,7 @@ import { checklistFrom, progressOf } from '../storefront/storefront.service.js';
 // All storefronts across owners. Super admin drills down: storefront → its properties.
 const router = Router();
 
-const isLive = (s, t) => s.status === 'published' && !s.adminHidden && t?.status === 'active' && t?.subscription?.status === 'active';
+const isLive = (s, t) => s.status === 'published' && !s.adminHidden && t?.status === 'active' && ['active', 'past_due'].includes(t?.subscription?.status);
 
 router.get('/', async (req, res) => {
   const paging = parsePaging(req.query);
@@ -78,14 +78,14 @@ router.get('/:id', async (req, res) => {
     live: isLive(s, tenant),
     checklist,
     progress: progressOf(checklist),
-    tenant: tenant && { id: tenant._id, name: tenant.name, status: tenant.status, plan: tenant.subscription?.plan, subscriptionStatus: tenant.subscription?.status },
+    tenant: tenant && { id: tenant._id, name: tenant.name, status: tenant.status, plan: tenant.subscription?.plan, planName: tenant.subscription?.planName, subscriptionStatus: tenant.subscription?.status },
     owner,
     inquiries: { total: inquiries, unread },
     properties: properties.map((p) => ({
       id: p._id, name: p.name, slug: p.slug, status: p.status, cover: p.photos?.[0]?.url || null, photoCount: p.photos?.length || 0,
       city: p.address?.city, region: p.address?.region, category: catBy.get(String(p.categoryId)), subcategory: catBy.get(String(p.subcategoryId)),
       priceFrom: p.priceFrom, maxGuests: p.maxGuests, starRating: p.starRating, adminHidden: p.adminHidden, featured: p.featured,
-      live: p.status === 'published' && !p.adminHidden && tenant?.status === 'active' && tenant?.subscription?.status === 'active',
+      live: p.status === 'published' && !p.adminHidden && tenant?.status === 'active' && ['active', 'past_due'].includes(tenant?.subscription?.status),
       updatedAt: p.updatedAt,
     })),
   });

@@ -11,26 +11,29 @@ import logger from '../../utils/logger.js';
 import { uniqueSlug } from '../../utils/slugify.js';
 import { searchRegex, parsePaging, pageResult, parseSort } from '../../utils/query.js';
 import { removeFolder } from '../../utils/storage.js';
-import { refundLatestPayment } from '../billing/billing.service.js';
+import Booking, { HOLDING_STATUSES } from '../../models/Booking.js';
+import RoomNight from '../../models/RoomNight.js';
+import { refundLatestPayment, cancelNow } from '../billing/billing.service.js';
+import * as plans from '../billing/plans.service.js';
 import { assertEmailFree, assertPhoneFree } from '../auth/auth.service.js';
 import { consentSummary, consentFlag } from '../legal/legal.service.js';
 
-function periodEnd(cycle, from = new Date()) {
-  const d = new Date(from);
-  if (cycle === 'yearly') d.setFullYear(d.getFullYear() + 1);
-  else d.setMonth(d.getMonth() + 1);
-  return d;
-}
+const LIVE = ['active', 'past_due'];
 
-// Admin-granted plan (no payment): marked complimentary.
-function grantPlan(tenant, plan, billingCycle = 'monthly') {
-  if (!plan) {
-    tenant.subscription = { plan: null, billingCycle: null, status: 'none', complimentary: false };
+// Admin-granted plan (no payment): marked complimentary, no end date (set one from Subscriptions).
+async function grantPlan(tenant, planCode, billingCycle = 'monthly') {
+  if (tenant.subscription?.stripeSubscriptionId && LIVE.includes(tenant.subscription.status)) {
+    throw ApiError.conflict('This owner pays through Stripe — change or cancel the plan from Subscriptions', { plan: 'Managed by Stripe' });
+  }
+  if (!planCode) {
+    tenant.subscription = { plan: null, planName: null, billingCycle: null, status: 'none', complimentary: false };
     return;
   }
-  const now = new Date();
+  const plan = await plans.requireByCode(planCode);
+  const cycle = plans.priceFor(plan, billingCycle) === null ? (plan.prices.monthly != null ? 'monthly' : 'yearly') : billingCycle;
   tenant.subscription = {
-    plan, billingCycle, status: 'active', currentPeriodStart: now, currentPeriodEnd: periodEnd(billingCycle, now), complimentary: true,
+    plan: plan.code, planName: plan.name, billingCycle: cycle, status: 'active',
+    currentPeriodStart: new Date(), currentPeriodEnd: null, complimentary: true,
   };
 }
 
@@ -105,11 +108,12 @@ async function load(tenantId) {
 
 export async function detail(tenantId) {
   const { tenant, owner } = await load(tenantId);
-  const [properties, payments, activity, storefronts] = await Promise.all([
+  const [properties, payments, activity, storefronts, bookingCounts] = await Promise.all([
     Property.find({ tenantId }).sort({ createdAt: 1 }).lean(),
     SubscriptionPayment.find({ tenantId }).sort({ createdAt: -1 }).limit(50).lean(),
     AuditLog.find({ $or: [{ targetId: tenant._id }, { targetId: owner?._id }] }).sort({ createdAt: -1 }).limit(30).lean(),
     Storefront.find({ tenantId }).sort({ createdAt: 1 }).lean(),
+    Booking.aggregate([{ $match: { tenantId: tenant._id } }, { $group: { _id: '$status', n: { $sum: 1 } } }]),
   ]);
   const roomStats = await Room.aggregate([
     { $match: { tenantId: tenant._id } },
@@ -134,6 +138,9 @@ export async function detail(tenantId) {
       properties: properties.filter((p) => String(p.storefrontId) === String(s._id)).length,
     })),
     payments,
+    bookings: Object.fromEntries(bookingCounts.map((b) => [b._id, b.n])),
+    usage: await plans.usageFor(tenant._id),
+    planLimits: (await plans.limitsFor(tenant)).plan?.toPublic().limits || null,
     activity,
     consent: await consentSummary(owner),
   };
@@ -144,7 +151,7 @@ export async function create(data) {
   await assertPhoneFree(data.phone);
 
   const tenant = new Tenant({ name: data.propertyName, slug: await uniqueSlug(Tenant, data.propertyName), notes: data.notes });
-  grantPlan(tenant, data.plan, data.billingCycle);
+  await grantPlan(tenant, data.plan, data.billingCycle);
   // Without a plan the owner must pay at first login, unless the admin explicitly sets another status
   tenant.status = data.status || (data.plan ? 'active' : 'pending_payment');
   tenant.review = { submittedAt: new Date(), ...(tenant.status === 'active' && { reviewedAt: new Date() }) };
@@ -186,7 +193,7 @@ export async function update(tenantId, data, actorId) {
   // Business (account) name — each property keeps its own listing name
   if (data.propertyName) tenant.name = data.propertyName;
   if (data.notes !== undefined) tenant.notes = data.notes;
-  if (data.plan !== undefined && data.plan !== tenant.subscription?.plan) grantPlan(tenant, data.plan, data.billingCycle);
+  if (data.plan !== undefined && data.plan !== tenant.subscription?.plan) await grantPlan(tenant, data.plan, data.billingCycle);
   if (data.status && data.status !== tenant.status) {
     tenant.status = data.status;
     tenant.review.reviewedAt = new Date();
@@ -222,8 +229,10 @@ export async function reject(tenantId, reason, actorId) {
   tenant.review.reviewedAt = new Date();
   tenant.review.reviewedBy = actorId;
   tenant.review.reason = reason;
-  tenant.subscription.status = 'canceled';
   await tenant.save();
+  // Stop the Stripe subscription (no renewals) and refund the application payment
+  await cancelNow(tenant);
+  await Tenant.updateOne({ _id: tenant._id }, { 'subscription.status': 'canceled', 'subscription.canceledAt': new Date() });
   const refund = await refundLatestPayment(tenant._id);
   logger.info(`[email] Rejection notice → ${owner?.email}: ${reason}`);
   return { tenant, refund };
@@ -254,7 +263,15 @@ export async function reactivate(tenantId, actorId) {
 // Permanently removes the owner, their property, rooms, payments and uploaded photos.
 export async function remove(tenantId) {
   const { tenant, owner } = await load(tenantId);
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = await Booking.countDocuments({ tenantId: tenant._id, status: { $in: HOLDING_STATUSES }, checkOut: { $gt: today } });
+  if (upcoming) {
+    throw ApiError.conflict(`This owner has ${upcoming} upcoming guest booking(s). Cancel them (with refunds) before deleting the account.`, { code: 'HAS_BOOKINGS', count: upcoming });
+  }
+  await cancelNow(tenant);
   await Promise.all([
+    Booking.deleteMany({ tenantId: tenant._id }),
+    RoomNight.deleteMany({ tenantId: tenant._id }),
     Room.deleteMany({ tenantId: tenant._id }),
     Property.deleteMany({ tenantId: tenant._id }),
     Storefront.deleteMany({ tenantId: tenant._id }),

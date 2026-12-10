@@ -1,6 +1,7 @@
 import ApiError from '../utils/ApiError.js';
 import { verifyAccessToken } from '../utils/tokens.js';
-import Tenant from '../models/Tenant.js';
+import Tenant, { ACCESS_STATUSES } from '../models/Tenant.js';
+import { expireLapsedSubscriptions } from '../modules/billing/billing.service.js';
 
 function readToken(req) {
   const header = req.headers.authorization || '';
@@ -48,15 +49,16 @@ export function tenantScope(req, res, next) {
   next();
 }
 
-// Owner panel: account approved by a super admin AND an active plan.
+// Owner panel: account approved by a super admin AND a live plan (active, or past_due while Stripe retries).
 export async function requireOwnerAccess(req, res, next) {
   try {
+    await expireLapsedSubscriptions();
     const tenant = await Tenant.findById(req.tenantId);
     if (!tenant) return next(ApiError.notFound('Account not found'));
     if (tenant.status !== 'active') {
       return next(new ApiError(403, 'Your account is not active', { code: 'ACCOUNT_NOT_ACTIVE', status: tenant.status }));
     }
-    if (tenant.subscription?.status !== 'active') {
+    if (!ACCESS_STATUSES.includes(tenant.subscription?.status)) {
       return next(new ApiError(402, 'An active plan is required', { code: 'PLAN_REQUIRED' }));
     }
     req.tenant = tenant;

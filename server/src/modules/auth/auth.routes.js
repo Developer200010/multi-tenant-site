@@ -15,6 +15,7 @@ router.post('/refresh', ctrl.refresh);
 router.post('/logout', ctrl.logout);
 router.get('/me', authenticate, ctrl.me);
 router.patch('/me', authenticate, validate(schemas.updateMeSchema), ctrl.updateMe);
+router.post('/change-password', authenticate, authLimiter, validate(schemas.changePasswordSchema), ctrl.changePassword);
 router.post('/forgot-password', authLimiter, validate(schemas.forgotPasswordSchema), ctrl.forgotPassword);
 router.post('/reset-password', authLimiter, validate(schemas.resetPasswordSchema), ctrl.resetPassword);
 

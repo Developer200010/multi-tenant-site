@@ -84,6 +84,13 @@ export async function updateMe(req, res) {
   res.json({ user: user.toPublic() });
 }
 
+// Signs out every other device (tokenVersion) and keeps this one signed in with a fresh session.
+export async function changePassword(req, res) {
+  const user = await authService.changePassword(req.auth.userId, req.body);
+  const { tenant } = await authService.getSession(user._id);
+  sendSession(res, { user, tenant });
+}
+
 export async function checkAvailability(req, res) {
   res.json(await authService.checkAvailability(req.body));
 }

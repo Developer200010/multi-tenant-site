@@ -10,6 +10,9 @@ import propertiesRoutes from './properties.routes.js';
 import storefrontsRoutes from './storefronts.routes.js';
 import categoriesRoutes from './categories.routes.js';
 import consentsRoutes from './consents.routes.js';
+import bookingsRoutes from './bookings.routes.js';
+import plansRoutes from './plans.routes.js';
+import subscriptionsRoutes from './subscriptions.routes.js';
 
 // Everything under /api/admin is Super Admin only.
 const router = Router();
@@ -22,6 +25,9 @@ router.use('/storefronts', storefrontsRoutes);
 router.use('/properties', propertiesRoutes);
 router.use('/categories', categoriesRoutes);
 router.use('/consents', consentsRoutes);
+router.use('/bookings', bookingsRoutes);
+router.use('/plans', plansRoutes);
+router.use('/subscriptions', subscriptionsRoutes);
 
 router.get('/payments', async (req, res) => {
   const paging = parsePaging(req.query);

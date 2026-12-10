@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Star, MapPin, Share2, Heart, Grid3x3, Users, BedDouble, Ruler, Clock, ShieldCheck, Baby, PawPrint, Cigarette,
@@ -8,11 +8,12 @@ import {
 import { StorefrontAvatar } from '../storefront/StorefrontCard';
 import { PageLoader, Modal, useToast } from '../../../components/ui';
 import { publicApi } from '../../../services/catalog';
-import { formatMoney, formatDate } from '../../../utils/format';
+import { formatMoney, formatDate, todayIso, addDaysIso } from '../../../utils/format';
+import { useAuth } from '../../../store/AuthContext';
 import { amenityIcon, categoryIcon } from '../../../utils/icons';
 
-const today = () => new Date().toISOString().slice(0, 10);
-const addDays = (iso, n) => { const d = new Date(iso); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const today = todayIso;
+const addDays = addDaysIso;
 
 function PhotoGrid({ photos, name, onShowAll }) {
   const { t } = useTranslation();
@@ -46,10 +47,13 @@ function Section({ title, children, id }) {
   );
 }
 
-function BookingCard({ property, rooms, selectedRoom, setSelectedRoom }) {
+function BookingCard({ property, rooms, selectedRoom, setSelectedRoom, slug }) {
   const { t } = useTranslation();
   const toast = useToast();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [params] = useSearchParams();
+  const [avail, setAvail] = useState(null); // { [roomId]: units free } for the chosen dates
   const [checkIn, setCheckIn] = useState(params.get('checkIn') || '');
   const [checkOut, setCheckOut] = useState(params.get('checkOut') || '');
   const [guests, setGuests] = useState((Number(params.get('adults')) || 2) + (Number(params.get('children')) || 0));
@@ -59,6 +63,27 @@ function BookingCard({ property, rooms, selectedRoom, setSelectedRoom }) {
   const compare = room?.compareAtPrice || property.compareAtFrom;
   const total = price * Math.max(nights, 0);
   const savings = compare > price ? (compare - price) * Math.max(nights, 1) : 0;
+  const bookable = property.booking?.bookable !== false;
+  const online = property.booking?.paymentMode === 'online';
+
+  // Live availability for the chosen dates
+  useEffect(() => {
+    if (!checkIn || !checkOut || checkOut <= checkIn || !bookable) { setAvail(null); return undefined; }
+    let alive = true;
+    publicApi.availability(slug, { checkIn, checkOut, adults: guests })
+      .then((q) => alive && setAvail(Object.fromEntries(q.rooms.map((r) => [r.id, r.available]))))
+      .catch(() => alive && setAvail(null));
+    return () => { alive = false; };
+  }, [slug, checkIn, checkOut, guests, bookable]);
+  const soldOut = avail && room && avail[room.id] === 0;
+
+  const reserve = () => {
+    if (!checkIn || !checkOut || nights < 1) { toast(t('book.chooseDates'), 'info'); return; }
+    const target = `/book/${slug}?${new URLSearchParams({ room: room.id, checkIn, checkOut, adults: String(guests), children: '0' })}`;
+    if (!user) { navigate('/login', { state: { from: target } }); return; }
+    if (user.role !== 'guest') { toast(t('book.travellerOnly'), 'info'); return; }
+    navigate(target);
+  };
 
   return (
     <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-float">
@@ -90,19 +115,21 @@ function BookingCard({ property, rooms, selectedRoom, setSelectedRoom }) {
           <label className="block px-3 py-2.5">
             <span className="text-[10px] font-bold uppercase">{t('propertyPage.room')}</span>
             <select value={room?.id || ''} onChange={(e) => setSelectedRoom(e.target.value)} className="block w-full truncate bg-transparent text-sm outline-none">
-              {rooms.map((r) => <option key={r.id} value={r.id} disabled={r.maxGuests < guests}>{r.name}</option>)}
+              {rooms.map((r) => <option key={r.id} value={r.id} disabled={r.maxGuests < guests || avail?.[r.id] === 0}>{r.name}{avail?.[r.id] === 0 ? ` — ${t('book.soldOut')}` : ''}</option>)}
             </select>
           </label>
         </div>
       </div>
 
+      {soldOut && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-center text-sm font-medium text-red-700">{t('book.roomSoldOut')}</p>}
       <button
-        onClick={() => toast(t('propertyPage.bookingSoon'), 'info')}
-        className="mt-4 w-full rounded-xl bg-brand-accent py-3.5 font-semibold text-white transition hover:brightness-95 active:scale-[0.99]"
+        onClick={reserve}
+        disabled={!bookable || !rooms.length || soldOut}
+        className="mt-4 w-full rounded-xl bg-brand-accent py-3.5 font-semibold text-white transition hover:brightness-95 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {t('propertyPage.reserve')}
+        {t(property.booking?.instantBook === false ? 'book.requestToBook' : 'propertyPage.reserve')}
       </button>
-      <p className="mt-2 text-center text-xs text-gray-500">{t('propertyPage.noChargeYet')}</p>
+      <p className="mt-2 text-center text-xs text-gray-500">{!bookable ? t('book.previewOnly') : t(online ? 'book.payOnlineNext' : 'book.payAtPropertyNote')}</p>
 
       {nights > 0 && (
         <dl className="mt-5 space-y-2 text-sm">
@@ -369,7 +396,7 @@ export default function PropertyPage() {
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:h-fit">
-          <BookingCard property={p} rooms={rooms} selectedRoom={selectedRoom} setSelectedRoom={setSelectedRoom} />
+          <BookingCard property={p} rooms={rooms} selectedRoom={selectedRoom} setSelectedRoom={setSelectedRoom} slug={slug} />
           <p className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500"><ShieldCheck className="h-4 w-4 text-brand" /> {t('propertyPage.bestPrice')}</p>
         </aside>
       </div>

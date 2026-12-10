@@ -65,6 +65,11 @@ export const updateMeSchema = z.object({
   phoneCountry: phoneCountry.optional(),
 }).superRefine((d, ctx) => { if (d.phone !== undefined) refinePhone(d, ctx, { required: false }); });
 
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'Enter your current password'),
+  newPassword: password,
+});
+
 export const resetPasswordSchema = z.object({
   token: z.string().min(10),
   password,

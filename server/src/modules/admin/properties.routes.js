@@ -37,7 +37,7 @@ router.get('/', async (req, res) => {
 
   res.json(pageResult(items.map((p) => {
     const t = tenantBy.get(String(p.tenantId));
-    const live = p.status === 'published' && !p.adminHidden && t?.status === 'active' && t?.subscription?.status === 'active';
+    const live = p.status === 'published' && !p.adminHidden && t?.status === 'active' && ['active', 'past_due'].includes(t?.subscription?.status);
     return {
       id: p._id, tenantId: p.tenantId, slug: p.slug, name: p.name, status: p.status, live,
       city: p.address?.city, cover: p.photos?.[0]?.url, photoCount: p.photos?.length || 0,

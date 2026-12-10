@@ -7,6 +7,8 @@ import propertyRoutes from '../property/property.routes.js';
 import * as propertySvc from '../property/property.service.js';
 import storefrontRoutes from '../storefront/storefront.routes.js';
 import * as storefrontSvc from '../storefront/storefront.service.js';
+import bookingRoutes from '../booking/owner.routes.js';
+import * as bookingSvc from '../booking/booking.service.js';
 
 const router = Router();
 
@@ -26,12 +28,13 @@ router.use(requireOwnerAccess);
 
 router.use('/properties', propertyRoutes);
 router.use('/storefronts', storefrontRoutes);
+router.use('/bookings', bookingRoutes);
 
-// Dashboard summary. Booking stats are real zeros until Steps 5–7 add bookings.
+// Dashboard summary with live booking numbers.
 router.get('/dashboard', async (req, res) => {
   const tenant = req.tenant;
-  const [owner, { items, limits }, storefronts] = await Promise.all([
-    User.findById(req.auth.userId), propertySvc.listForTenant(tenant), storefrontSvc.listForTenant(tenant._id),
+  const [owner, { items, limits }, storefronts, bookings] = await Promise.all([
+    User.findById(req.auth.userId), propertySvc.listForTenant(tenant), storefrontSvc.listForTenant(tenant._id), bookingSvc.ownerStats(tenant._id),
   ]);
   const sfItems = storefronts.items;
   const sfFocus = sfItems.find((s) => s.status !== 'published') || sfItems[0];
@@ -57,8 +60,10 @@ router.get('/dashboard', async (req, res) => {
       unreadInquiries: sfItems.reduce((n, s) => n + s.unreadInquiries, 0),
       items: sfItems.slice(0, 6),
     },
-    stats: { revenueMonth: 0, bookingsMonth: 0, occupancyRate: 0, directShare: 0, commissionSaved: 0 },
-    upcomingArrivals: [],
+    stats: bookings.stats,
+    revenueByMonth: bookings.revenueByMonth,
+    upcomingArrivals: bookings.upcomingArrivals,
+    upcomingDepartures: bookings.upcomingDepartures,
     onboarding: [
       { key: 'account', done: true },
       { key: 'plan', done: true },

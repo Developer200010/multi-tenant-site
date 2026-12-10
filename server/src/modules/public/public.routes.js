@@ -8,6 +8,8 @@ import { LEGAL_DOCS, LEGAL_DOC_IDS } from '../../config/legal.js';
 import { recordView, requestMeta } from '../legal/legal.service.js';
 import { authLimiter } from '../../middleware/rateLimit.js';
 import { inquirySchema } from '../storefront/storefront.schemas.js';
+import * as bookingSvc from '../booking/booking.service.js';
+import { quoteSchema } from '../booking/booking.schemas.js';
 
 // Public, unauthenticated endpoints for the guest site.
 const router = Router();
@@ -23,6 +25,11 @@ router.get('/properties/:slug', optionalAuth, async (req, res) => {
   const data = await svc.detail(req.params.slug, req.auth);
   if (!data) throw ApiError.notFound('This property is not available');
   res.json(data);
+});
+
+// Live availability + price for each room of a property (booking widget & checkout)
+router.get('/properties/:slug/availability', validate(quoteSchema, 'query'), async (req, res) => {
+  res.json(await bookingSvc.quote(req.params.slug, req.validated));
 });
 
 // Storefronts (owner "mini websites")

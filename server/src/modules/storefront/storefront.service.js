@@ -4,6 +4,7 @@ import Inquiry from '../../models/Inquiry.js';
 import ApiError from '../../utils/ApiError.js';
 import slugify, { uniqueSlug } from '../../utils/slugify.js';
 import { saveFile, removeFile, removeFolder } from '../../utils/storage.js';
+import * as plans from '../billing/plans.service.js';
 
 export const MAX_SLIDES = 10;
 export const MIN_ABOUT = 60;
@@ -91,6 +92,7 @@ async function assertSlugFree(slug, exceptId) {
 }
 
 export async function create(tenant, data) {
+  await plans.assertWithinLimit(tenant, 'storefronts');
   let slug;
   if (data.slug) {
     slug = slugify(data.slug);
@@ -100,7 +102,14 @@ export async function create(tenant, data) {
     if (RESERVED.has(slug)) slug = await uniqueSlug(Storefront, `${data.name} stays`);
   }
   const sf = new Storefront({ tenantId: tenant._id, name: data.name, slug });
-  return update(sf, { ...data, slug: undefined });
+  const saved = await update(sf, { ...data, slug: undefined });
+  // Two requests racing past the limit check: the later one is rolled back.
+  const { storefronts: max } = await plans.limitsFor(tenant);
+  if (max !== null && await Storefront.countDocuments({ tenantId: tenant._id, _id: { $lte: saved._id } }) > max) {
+    await Storefront.deleteOne({ _id: saved._id });
+    await plans.assertWithinLimit(tenant, 'storefronts');
+  }
+  return saved;
 }
 
 // Merges nested objects (location, contact, socials) instead of replacing them.

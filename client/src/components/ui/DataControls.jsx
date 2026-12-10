@@ -89,7 +89,7 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, message, confir
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600"><AlertTriangle className="h-5 w-5" /></span>
         )}
         <div className="flex-1 text-sm text-gray-600">
-          <p>{message}</p>
+          <div>{message}</div>
           {confirmText && (
             <div className="mt-4">
               <p className="mb-1.5 text-xs">{t('common.typeToConfirm', { text: confirmText })}</p>

@@ -4,14 +4,15 @@ import * as svc from './owners.service.js';
 import validate from '../../middleware/validate.js';
 import { audit } from '../../utils/audit.js';
 import { TENANT_STATUSES } from '../../models/Tenant.js';
-import { PLAN_IDS, BILLING_CYCLES } from '../../config/plans.js';
+import { BILLING_CYCLES } from '../../config/plans.js';
 
 const router = Router();
 
 import { email, password, name, propertyName, phoneCountry } from '../auth/auth.schemas.js';
 import { refinePhone } from '../../utils/phone.js';
 
-const plan = z.enum(PLAN_IDS).nullable();
+// Plan code from the database catalogue (checked in the service); null = no plan
+const plan = z.union([z.string().trim().toLowerCase().min(1).max(40), z.literal('')]).nullable().transform((v) => v || null);
 
 const createSchema = z.object({
   firstName: name,

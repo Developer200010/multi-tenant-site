@@ -7,6 +7,9 @@ import Inquiry from '../../models/Inquiry.js';
 import ApiError from '../../utils/ApiError.js';
 import { AMENITY_GROUPS } from '../../config/amenities.js';
 import { escapeRegex, parsePaging, pageResult } from '../../utils/query.js';
+import { ACCESS_STATUSES } from '../../models/Tenant.js';
+import { expireLapsedSubscriptions } from '../billing/billing.service.js';
+import { stripeEnabled } from '../../config/stripe.js';
 
 // Categories tree + themes + amenities: everything filters/forms need.
 export async function meta() {
@@ -22,8 +25,10 @@ export async function meta() {
 // A property is visible to the public when: published, not hidden by admin,
 // and its owner account is approved with an active plan.
 async function liveTenantIds() {
-  return Tenant.find({ status: 'active', 'subscription.status': 'active' }).distinct('_id');
+  await expireLapsedSubscriptions();
+  return Tenant.find({ status: 'active', 'subscription.status': { $in: ACCESS_STATUSES } }).distinct('_id');
 }
+const tenantLiveCheck = (t) => t?.status === 'active' && ACCESS_STATUSES.includes(t?.subscription?.status);
 
 async function categoryMap() {
   const cats = await Category.find().lean();
@@ -119,8 +124,7 @@ export async function detail(slug, auth) {
   if (!property) return null;
 
   const tenant = await Tenant.findById(property.tenantId).lean();
-  const live = property.status === 'published' && !property.adminHidden
-    && tenant?.status === 'active' && tenant?.subscription?.status === 'active';
+  const live = property.status === 'published' && !property.adminHidden && tenantLiveCheck(tenant);
   const canPreview = auth && (auth.role === 'superadmin' || String(auth.tenantId) === String(property.tenantId));
   if (!live && !canPreview) return null;
 
@@ -147,6 +151,11 @@ export async function detail(slug, auth) {
       amenities: property.amenities,
       themeNames: (property.themeIds || []).map((id) => cats.get(String(id))).filter(Boolean).map((c) => ({ slug: c.slug, name: c.name, icon: c.icon })),
       hostSince: tenant?.createdAt,
+      booking: {
+        paymentMode: property.booking?.paymentMode === 'online' && stripeEnabled() ? 'online' : 'property',
+        instantBook: property.booking?.instantBook !== false,
+        bookable: live,
+      },
     },
     storefront: sf && (sfLive || canPreview) ? {
       slug: sf.slug, name: sf.name, logo: sf.logo, tagline: sf.tagline, city: sf.location?.city, accentColor: sf.accentColor,
@@ -230,7 +239,7 @@ export async function storefrontDetail(slug, auth) {
   const sf = await Storefront.findOne({ slug: String(slug).toLowerCase() }).lean();
   if (!sf) return null;
   const tenant = await Tenant.findById(sf.tenantId).lean();
-  const tenantLive = tenant?.status === 'active' && tenant?.subscription?.status === 'active';
+  const tenantLive = tenantLiveCheck(tenant);
   const live = sf.status === 'published' && !sf.adminHidden && tenantLive;
   const canPreview = auth && (auth.role === 'superadmin' || String(auth.tenantId) === String(sf.tenantId));
   if (!live && !canPreview) return null;

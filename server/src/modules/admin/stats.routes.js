@@ -4,7 +4,9 @@ import User from '../../models/User.js';
 import Property from '../../models/Property.js';
 import Storefront from '../../models/Storefront.js';
 import SubscriptionPayment from '../../models/SubscriptionPayment.js';
-import { PLANS } from '../../config/plans.js';
+import Booking from '../../models/Booking.js';
+import Plan from '../../models/Plan.js';
+import { mrrSummary } from './subscriptions.routes.js';
 
 const router = Router();
 
@@ -21,7 +23,7 @@ router.get('/', async (req, res) => {
     Tenant.aggregate([{ $group: { _id: '$status', n: { $sum: 1 } } }]),
     User.countDocuments({ role: 'guest' }),
     Property.aggregate([{ $group: { _id: '$status', n: { $sum: 1 } } }]),
-    Tenant.find({ status: 'active', 'subscription.status': 'active' }).select('subscription').lean(),
+    Tenant.find({ 'subscription.status': { $in: ['active', 'past_due'] } }).select('subscription').lean(),
     SubscriptionPayment.aggregate([{ $match: { status: 'succeeded' } }, { $group: { _id: null, total: { $sum: '$amount' } } }]),
     Tenant.aggregate([
       { $match: { createdAt: { $gte: since } } },
@@ -36,14 +38,17 @@ router.get('/', async (req, res) => {
   const owners = Object.fromEntries(statusCounts.map((s) => [s._id, s.n]));
   const props = Object.fromEntries(propertyCounts.map((s) => [s._id, s.n]));
 
-  // MRR: monthly-equivalent value of paid (non-complimentary) active subscriptions
-  let mrr = 0;
-  const planMix = { starter: 0, professional: 0, premium: 0 };
-  for (const t of activeSubs) {
-    const { plan, billingCycle, complimentary } = t.subscription;
-    if (planMix[plan] !== undefined) planMix[plan] += 1;
-    if (!complimentary && PLANS[plan]) mrr += billingCycle === 'yearly' ? PLANS[plan].yearly / 12 : PLANS[plan].monthly;
-  }
+  // Plan mix (from the live catalogue) and MRR of paid subscriptions
+  const [plans, mrr, bookingAgg, bookingRevenue] = await Promise.all([
+    Plan.find().sort({ sortOrder: 1 }).select('code name').lean(),
+    mrrSummary(),
+    Booking.aggregate([{ $group: { _id: '$status', n: { $sum: 1 } } }]),
+    Booking.aggregate([{ $match: { status: { $in: ['confirmed', 'completed', 'no_show'] } } }, { $group: { _id: null, total: { $sum: '$pricing.total' } } }]),
+  ]);
+  const counts = new Map();
+  for (const t of activeSubs) counts.set(t.subscription.plan, (counts.get(t.subscription.plan) || 0) + 1);
+  const planMix = plans.map((p) => ({ code: p.code, name: p.name, count: counts.get(p.code) || 0 }));
+  const bookingCounts = Object.fromEntries(bookingAgg.map((b) => [b._id, b.n]));
 
   const byDay = new Map(signupsAgg.map((d) => [d._id, d.n]));
   const signups = Array.from({ length: 30 }, (_, i) => {
@@ -61,12 +66,18 @@ router.get('/', async (req, res) => {
     travellers,
     properties: { published: props.published || 0, draft: props.draft || 0 },
     storefronts: { published: sfCounts.published || 0, draft: sfCounts.draft || 0 },
-    subscriptions: { active: activeSubs.length, mrr: Math.round(mrr), planMix },
+    subscriptions: { active: activeSubs.length, mrr, planMix },
+    bookings: {
+      total: Object.values(bookingCounts).reduce((a, b) => a + b, 0),
+      pending: bookingCounts.pending || 0,
+      confirmed: bookingCounts.confirmed || 0,
+      value: bookingRevenue[0]?.total || 0,
+    },
     revenueTotal: revenueAgg[0]?.total || 0,
     signups,
-    pending: pending.map((t) => ({ id: t._id, name: t.name, submittedAt: t.review?.submittedAt, plan: t.subscription?.plan, owner: ownerBy.get(String(t._id)) })),
+    pending: pending.map((t) => ({ id: t._id, name: t.name, submittedAt: t.review?.submittedAt, plan: t.subscription?.plan, planName: t.subscription?.planName, owner: ownerBy.get(String(t._id)) })),
     recentPayments: recentPayments.map((p) => ({
-      id: p._id, tenant: p.tenantId?.name, amount: p.amount, currency: p.currency, status: p.status, plan: p.plan, createdAt: p.createdAt,
+      id: p._id, tenant: p.tenantId?.name, amount: p.amount, currency: p.currency, status: p.status, plan: p.plan, planName: p.planName || p.plan, createdAt: p.createdAt,
     })),
   });
 });

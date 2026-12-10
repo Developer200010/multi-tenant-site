@@ -326,6 +326,7 @@ export function PoliciesSection({ property, onSaved }) {
       smokingAllowed: !!p.smokingAllowed, partiesAllowed: !!p.partiesAllowed,
     },
     houseRules: property.houseRules || '',
+    booking: { paymentMode: property.booking?.paymentMode || 'property', instantBook: property.booking?.instantBook ?? true },
   };
   const [form, setForm] = useState(initial);
   const { save, saving, errors } = useSectionSave(onSaved);
@@ -350,6 +351,22 @@ export function PoliciesSection({ property, onSaved }) {
             <span className="mt-1 block text-xs text-gray-600">{t(`cancellation.${c}.text`)}</span>
           </label>
         ))}
+      </div>
+
+      <h3 className="mb-1 mt-8 font-semibold">{t('property.bookingSettings.title')}</h3>
+      <p className="mb-3 text-sm text-gray-500">{t('property.bookingSettings.text')}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {['property', 'online'].map((m) => (
+          <label key={m} className={`cursor-pointer rounded-xl border-2 p-4 transition ${form.booking.paymentMode === m ? 'border-brand bg-brand-light' : 'border-gray-200 hover:border-gray-400'}`}>
+            <input type="radio" name="paymentMode" value={m} checked={form.booking.paymentMode === m} onChange={() => setForm((f) => ({ ...f, booking: { ...f.booking, paymentMode: m } }))} className="sr-only" />
+            <span className="block text-sm font-semibold">{t(`property.bookingSettings.${m}`)}</span>
+            <span className="mt-1 block text-xs text-gray-600">{t(`property.bookingSettings.${m}Text`)}</span>
+          </label>
+        ))}
+      </div>
+      <div className="mt-3 rounded-xl border border-gray-200 px-4 py-3.5">
+        <Switch label={t('property.bookingSettings.instant')} description={t(form.booking.instantBook ? 'property.bookingSettings.instantOn' : 'property.bookingSettings.instantOff')}
+          checked={form.booking.instantBook} onChange={(v) => setForm((f) => ({ ...f, booking: { ...f.booking, instantBook: v } }))} />
       </div>
 
       <h3 className="mb-3 mt-8 font-semibold">{t('property.policies.rules')}</h3>

@@ -9,7 +9,7 @@ import { StorefrontAvatar } from '../../guest/storefront/StorefrontCard';
 import { PageLoader, Badge, useToast } from '../../../components/ui';
 import { ownerApi } from '../../../services/auth';
 import { getErrorMessage } from '../../../services/api';
-import { formatMoney, formatDate } from '../../../utils/format';
+import { formatMoney, formatDate, formatDay } from '../../../utils/format';
 
 function greetingKey() {
   const h = new Date().getHours();
@@ -42,6 +42,31 @@ function Panel({ title, action, children, className = '' }) {
       </div>
       {children}
     </section>
+  );
+}
+
+// Next arrivals / departures with a link to each booking
+function StayList({ items, dateKey, icon: Icon, emptyText }) {
+  const { t } = useTranslation();
+  if (!items?.length) return <Empty icon={Icon} text={emptyText} />;
+  return (
+    <ul className="divide-y divide-gray-100">
+      {items.map((b) => (
+        <li key={b.id}>
+          <Link to={`/owner/bookings/${b.id}`} className="flex items-center gap-3 py-2.5 hover:bg-gray-50">
+            <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl bg-brand-light text-brand">
+              <span className="text-[10px] font-bold uppercase leading-none">{formatDay(b[dateKey], { month: 'short' })}</span>
+              <span className="text-sm font-bold leading-tight">{formatDay(b[dateKey], { day: 'numeric' })}</span>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-semibold">{b.guest}</span>
+              <span className="block truncate text-xs text-gray-500">{b.property} · {b.room} · {t('bk.guestsCount', { count: b.guests })}</span>
+            </span>
+            {b.status === 'pending' && <Badge tone="amber">{t('bookingStatus.pending')}</Badge>}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -146,8 +171,7 @@ export default function Dashboard() {
   const storefronts = data.storefronts || { total: 0, items: [], unreadInquiries: 0 };
   const doneCount = onboarding.filter((s) => s.done).length;
   const progress = Math.round((doneCount / onboarding.length) * 100);
-  const plan = tenant.subscription.plan;
-  const hasAi = plan === 'professional' || plan === 'premium';
+  const planName = tenant.subscription.planName || tenant.subscription.plan;
 
   const copyUrl = async (slug, prefix = 'p') => {
     const pageUrl = `${window.location.origin}/${prefix}/${slug}`;
@@ -276,6 +300,14 @@ export default function Dashboard() {
         </Panel>
       )}
 
+      {stats.pendingRequests > 0 && (
+        <Link to="/owner/bookings?scope=pending" className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-900 hover:bg-amber-100">
+          <CalendarCheck className="h-5 w-5 shrink-0" />
+          <span className="flex-1">{t('dashboard.pendingRequests', { count: stats.pendingRequests })}</span>
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      )}
+
       {/* KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Kpi icon={Euro} label={t('dashboard.kpi.revenue')} value={formatMoney(stats.revenueMonth)} hint={t('dashboard.kpi.thisMonth')} />
@@ -288,25 +320,25 @@ export default function Dashboard() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Panel title={t('dashboard.revenueTitle')} className="lg:col-span-2"
           action={<span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">{t('dashboard.last12')}</span>}>
-          <RevenueChart />
+          <RevenueChart points={data.revenueByMonth} />
         </Panel>
         <Panel title={t('dashboard.sourcesTitle')}>
-          <SourcesDonut />
+          <SourcesDonut direct={stats.bookingsMonth} />
           <p className="mt-5 rounded-xl bg-sand p-3 text-xs leading-relaxed text-gray-600">{t('dashboard.sourcesTip')}</p>
         </Panel>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Panel title={t('dashboard.arrivals')}>
-          <Empty icon={PlaneLanding} text={t('dashboard.noArrivals')} />
+        <Panel title={t('dashboard.arrivals')} action={<Link to="/owner/bookings" className="text-sm font-semibold text-brand hover:underline">{t('dashboard.properties.viewAll')}</Link>}>
+          <StayList items={data.upcomingArrivals} dateKey="checkIn" icon={PlaneLanding} emptyText={t('dashboard.noArrivals')} />
         </Panel>
         <Panel title={t('dashboard.departures')}>
-          <Empty icon={PlaneTakeoff} text={t('dashboard.noDepartures')} />
+          <StayList items={data.upcomingDepartures} dateKey="checkOut" icon={PlaneTakeoff} emptyText={t('dashboard.noDepartures')} />
         </Panel>
         <Panel title={t('dashboard.concierge.title')}>
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-accent-light text-brand-accent"><Bot className="h-5 w-5" /></span>
-            <p className="text-sm text-gray-600">{t(hasAi ? 'dashboard.concierge.ready' : 'dashboard.concierge.upgrade')}</p>
+            <p className="text-sm text-gray-600">{t('dashboard.concierge.ready')}</p>
           </div>
           <div className="mt-4 flex items-center gap-2 rounded-xl bg-sand px-3 py-2.5 text-xs text-gray-500">
             <CircleDashed className="h-4 w-4" /> {t('dashboard.concierge.soon')}
@@ -349,7 +381,10 @@ export default function Dashboard() {
           </ul>
         )}
         <p className="mt-4 border-t border-gray-100 pt-3 text-xs text-gray-500">
-          {t('dashboard.planInfo', { plan: t(`plans.items.${plan}.name`), date: formatDate(tenant.subscription.currentPeriodEnd) })}
+          {tenant.subscription.currentPeriodEnd
+            ? t('dashboard.planInfo', { plan: planName, date: formatDate(tenant.subscription.currentPeriodEnd) })
+            : t('dashboard.planInfoNoEnd', { plan: planName })}
+          {' · '}<Link to="/owner/billing" className="font-semibold text-brand hover:underline">{t('nav.billing')}</Link>
           {' · '}{t('dashboard.properties.usage', { used: properties.limits.properties.used, max: properties.limits.properties.max ?? '∞' })}
         </p>
       </Panel>

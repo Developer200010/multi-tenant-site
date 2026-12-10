@@ -2,6 +2,11 @@ import mongoose from 'mongoose';
 import Property from '../models/Property.js';
 import Storefront from '../models/Storefront.js';
 import Tenant from '../models/Tenant.js';
+import Plan from '../models/Plan.js';
+import Booking from '../models/Booking.js';
+import RoomNight from '../models/RoomNight.js';
+import SubscriptionPayment from '../models/SubscriptionPayment.js';
+import { DEFAULT_PLANS } from './plans.js';
 import { uniqueSlug } from '../utils/slugify.js';
 import { copyFile } from '../utils/storage.js';
 import logger from '../utils/logger.js';
@@ -52,6 +57,36 @@ const MIGRATIONS = [
           await sf.save();
         }
         await Property.updateMany({ tenantId, storefrontId: null }, { storefrontId: sf._id });
+      }
+    },
+  },
+  {
+    id: '2026-12-dynamic-plans',
+    // Plans move from code to the database (Super Admin → Subscriptions). The former hardcoded plans are
+    // seeded with the same codes, so every existing tenant keeps its plan and limits.
+    async up() {
+      for (const p of DEFAULT_PLANS) {
+        if (!(await Plan.exists({ code: p.code }))) await Plan.create(p);
+      }
+      const plans = await Plan.find().lean();
+      for (const p of plans) {
+        await Tenant.updateMany({ 'subscription.plan': p.code }, { $set: { 'subscription.planName': p.name } });
+        await SubscriptionPayment.updateMany({ plan: p.code, planName: { $exists: false } }, { $set: { planName: p.name } });
+      }
+      // Complimentary plans granted before had an arbitrary 1-period end date; they now run until the admin sets one.
+      await Tenant.updateMany(
+        { 'subscription.complimentary': true, 'subscription.status': 'active' },
+        { $set: { 'subscription.currentPeriodEnd': null } },
+      );
+    },
+  },
+  {
+    id: '2026-12-bookings',
+    // Create the booking collections up front: inventory holds run inside transactions.
+    async up() {
+      for (const Model of [Booking, RoomNight]) {
+        await Model.createCollection().catch(() => {});
+        await Model.syncIndexes();
       }
     },
   },

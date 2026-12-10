@@ -39,6 +39,10 @@ export const updatePropertySchema = z.object({
     partiesAllowed: z.boolean().optional(),
   }).optional(),
   houseRules: optionalText(2000),
+  booking: z.object({
+    paymentMode: z.enum(['property', 'online']).optional(),
+    instantBook: z.boolean().optional(),
+  }).optional(),
   languages: z.array(z.enum(['it', 'en', 'de', 'fr', 'es'])).optional(),
   amenities: z.array(z.enum(AMENITY_KEYS)).optional(),
 });
